@@ -73,52 +73,63 @@
     /* ================= MÀN HÌNH CHÍNH (3 Ô VUÔNG) ================= */
     .screen { display: none; }
     .screen.hien { display: block; }
+    #screen-home {
+      padding: 16px 0 22px;
+      text-align: center;
+    }
     .hero-title {
       text-align: center;
-      font-size: 20px;
+      font-size: 19.5px;
       font-weight: 800;
       color: #1e3a8a;
-      margin: 12px 0 6px;
+      margin: 6px 0 6px;
       line-height: 1.35;
       text-transform: uppercase;
     }
-    .hero-sub { text-align: center; font-size: 13.5px; color: #64748b; margin: 0 0 22px; }
+    .hero-sub { text-align: center; font-size: 13.2px; color: #64748b; margin: 0 0 22px; }
     .subject-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 8px;
+      grid-template-columns: repeat(3, minmax(88px, 122px));
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin: 0 auto 10px;
     }
     .subject-card {
       aspect-ratio: 1 / 1;
-      border-radius: 16px;
+      width: 100%;
+      border-radius: 14px;
       border: 2px solid transparent;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 12px 8px;
+      padding: 10px 6px;
       text-align: center;
       color: #ffffff;
       transition: transform 0.18s ease, box-shadow 0.18s ease;
       box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
     }
-    .subject-card:hover { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(15, 23, 42, 0.18); }
+    .subject-card:hover { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(15, 23, 42, 0.2); }
     .subject-card:active { transform: scale(0.97); }
     .card-toan { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
     .card-ly { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
     .card-hoa { background: linear-gradient(135deg, #059669, #047857); }
-    .subject-icon { font-size: 34px; margin-bottom: 8px; line-height: 1; }
-    .subject-name { font-size: 16px; font-weight: 800; letter-spacing: 0.3px; }
+    .subject-icon { font-size: 26px; margin-bottom: 6px; line-height: 1; }
+    .subject-name { font-size: 14.5px; font-weight: 800; letter-spacing: 0.3px; }
     .subject-tag {
-      margin-top: 5px;
-      font-size: 10.5px;
-      padding: 2px 7px;
+      margin-top: 4px;
+      font-size: 9.6px;
+      padding: 2px 6px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.22);
       font-weight: 600;
+      line-height: 1.25;
     }
+    .heading-ly { color: #5b21b6; }
+    .heading-hoa { color: #047857; }
+    .muted-opt { font-weight: normal; color: #64748b; }
 
     /* ================= TIÊU ĐỀ & MENU CHƯƠNG ================= */
     .subject-header {
@@ -453,34 +464,147 @@
     @keyframes popIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
     @media (max-width: 440px) {
-      .subject-grid { gap: 8px; }
-      .subject-icon { font-size: 28px; }
-      .subject-name { font-size: 14.5px; }
-      .hero-title { font-size: 17.5px; }
+      .subject-grid { grid-template-columns: repeat(3, minmax(82px, 102px)); gap: 9px; }
+      .subject-icon { font-size: 22px; margin-bottom: 4px; }
+      .subject-name { font-size: 13px; }
+      .subject-tag { font-size: 8.6px; padding: 2px 5px; }
+      .hero-title { font-size: 17px; }
+      .top-actions { gap: 5px; }
+      .btn-mini { padding: 5px 7px; font-size: 11.5px; }
       .main-tab-btn, .ly-tab-btn, .hoa-tab-btn { font-size: 11.2px; padding: 8px 3px; }
     }
+
+    /* ================= CHẾ ĐỘ TỐI (DARK MODE - UPDATE 2.0.0 BETA) ================= */
+    body, .app, .hop-kq, input, select, textarea, .btn-mini, .btn-back {
+      transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+    }
+    body.dark {
+      background: linear-gradient(135deg, #090e1a 0%, #162033 100%);
+      color: #f1f5f9;
+    }
+    body.dark .app {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+    body.dark .top-bar { border-bottom-color: #273449; }
+    body.dark .brand { color: #60a5fa; }
+    body.dark .btn-mini, body.dark .btn-back {
+      background: #1e293b;
+      border-color: #334155;
+      color: #e2e8f0;
+    }
+    body.dark .btn-mini:hover, body.dark .btn-back:hover { background: #334155; }
+    body.dark .lang-switch { background: #1e293b; border-color: #334155; }
+    body.dark .lang-btn { color: #94a3b8; }
+    body.dark .lang-btn.active { background: #3b82f6; color: #ffffff; }
+    body.dark .hero-title { color: #93c5fd; }
+    body.dark .hero-sub { color: #94a3b8; }
+    body.dark .subject-card { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45); }
+    body.dark .subject-card:hover { box-shadow: 0 12px 26px rgba(0, 0, 0, 0.6); }
+    body.dark .subject-heading { color: #60a5fa; }
+    body.dark .subject-heading.heading-ly { color: #c4b5fd; }
+    body.dark .subject-heading.heading-hoa { color: #34d399; }
+    body.dark h3, body.dark label { color: #e2e8f0; }
+    body.dark .ghi-chu, body.dark .muted-opt { color: #94a3b8; }
+    body.dark input, body.dark select, body.dark textarea {
+      background: #1e293b;
+      color: #f8fafc;
+      border-color: #3b4b63;
+    }
+    body.dark input::placeholder, body.dark textarea::placeholder { color: #8496ad; }
+    body.dark input:focus, body.dark select:focus, body.dark textarea:focus {
+      outline: none;
+      border-color: #60a5fa;
+    }
+    body.dark .main-tab-btn, body.dark .ly-tab-btn, body.dark .hoa-tab-btn {
+      background: #1e293b;
+      border-color: #334155;
+      color: #cbd5e1;
+    }
+    body.dark .main-tab-btn:hover { background: #26354d; }
+    body.dark .ly-tab-btn:hover { background: #2e1b4d; }
+    body.dark .hoa-tab-btn:hover { background: #0c352a; }
+    body.dark .main-tab-btn.active { background: #2563eb; color: #ffffff; border-color: #3b82f6; }
+    body.dark .ly-tab-btn.active { background: #7c3aed; color: #ffffff; border-color: #8b5cf6; }
+    body.dark .hoa-tab-btn.active { background: #059669; color: #ffffff; border-color: #10b981; }
+    body.dark .main-tab-btn.tab-pro { background: #172554; border-color: #3b82f6; color: #93c5fd; }
+    body.dark .main-tab-btn.tab-pro.active { background: linear-gradient(90deg, #2563eb, #0284c7); color: #ffffff; }
+    body.dark .ly-tab-btn.ly-pro { background: #2e1065; border-color: #8b5cf6; color: #ddd6fe; }
+    body.dark .ly-tab-btn.ly-pro.active { background: linear-gradient(90deg, #7c3aed, #5b21b6); color: #ffffff; }
+    body.dark .hoa-tab-btn.hoa-pro { background: #022c22; border-color: #10b981; color: #6ee7b7; }
+    body.dark .hoa-tab-btn.hoa-pro.active { background: linear-gradient(90deg, #059669, #047857); color: #ffffff; }
+    body.dark .sub-tab-btn { background: #172554; border-color: #1d4ed8; color: #93c5fd; }
+    body.dark .sub-tab-btn.active { background: #2563eb; color: #ffffff; border-color: #3b82f6; }
+    body.dark .ly-sub-btn { background: #2e1065; border-color: #6d28d9; color: #ddd6fe; }
+    body.dark .ly-sub-btn.active { background: #7c3aed; color: #ffffff; border-color: #8b5cf6; }
+    body.dark .hoa-sub-btn { background: #022c22; border-color: #047857; color: #6ee7b7; }
+    body.dark .hoa-sub-btn.active { background: #059669; color: #ffffff; border-color: #10b981; }
+    body.dark .hop-kq {
+      background: #172033;
+      color: #e2e8f0;
+      border-left-color: #3b82f6;
+    }
+    body.dark #screen-ly .hop-kq { border-left-color: #8b5cf6; }
+    body.dark #screen-hoa .hop-kq { border-left-color: #10b981; }
+    body.dark .buoc { border-bottom-color: #2b394f; }
+    body.dark .ket-luan {
+      background: rgba(37, 99, 235, 0.16);
+      border-color: #1d4ed8;
+      color: #dbeafe;
+    }
+    body.dark #screen-ly .ket-luan {
+      background: rgba(124, 58, 237, 0.18);
+      border-color: #6d28d9;
+      color: #ede9fe;
+    }
+    body.dark #screen-hoa .ket-luan {
+      background: rgba(5, 150, 105, 0.18);
+      border-color: #047857;
+      color: #d1fae5;
+    }
+    body.dark .badge-dang { background: #1e3a8a; color: #bfdbfe; }
+    body.dark #screen-ly .badge-dang { background: #4c1d95; color: #ede9fe; }
+    body.dark #screen-hoa .badge-dang { background: #064e3b; color: #a7f3d0; }
+    body.dark .nut-mau { background: #172554; border-color: #1d4ed8; color: #93c5fd; }
+    body.dark .nut-mau:hover { background: #1e3a8a; }
+    body.dark #screen-ly .nut-mau { background: #2e1065; border-color: #6d28d9; color: #ddd6fe; }
+    body.dark #screen-ly .nut-mau:hover { background: #4c1d95; }
+    body.dark #screen-hoa .nut-mau { background: #022c22; border-color: #047857; color: #6ee7b7; }
+    body.dark #screen-hoa .nut-mau:hover { background: #065f46; }
+    body.dark details.huong-dan { background: #172033; border-color: #334155; }
+    body.dark details.huong-dan summary { color: #93c5fd; }
+    body.dark #screen-ly details.huong-dan summary { color: #c4b5fd; }
+    body.dark #screen-hoa details.huong-dan summary { color: #6ee7b7; }
+    body.dark details.huong-dan ul { color: #cbd5e1; }
+    body.dark table.bang-mini th { background: #1e3a8a; color: #dbeafe; border-color: #334155; }
+    body.dark #screen-hoa table.bang-mini th { background: #064e3b; color: #d1fae5; }
+    body.dark table.bang-mini td { border-color: #334155; color: #e2e8f0; }
+    body.dark .ao-cell { background: #0f172a; border-color: #10b981; color: #6ee7b7; }
+    body.dark .ao-lbl { color: #94a3b8; }
+    body.dark .coming-box { background: #1e293b; border-color: #475569; color: #cbd5e1; }
   </style>
 </head>
 <body>
 
-  <!-- ================= POPUP THÔNG BÁO UPDATE 1.4.0 ================= -->
+  <!-- ================= POPUP THÔNG BÁO UPDATE 2.0.0 BETA ================= -->
   <div id="updateModal" class="update-overlay da-tat" onclick="if(event.target === this) dongUpdate()">
     <div class="update-box">
       <div class="update-header" style="background: linear-gradient(90deg, #2563eb, #7c3aed, #059669);">
         <div class="update-title-wrap">
-          <span class="update-badge">1.4.0</span>
-          <span class="update-title" data-i18n="upd_title">📣📣 Update 1.4.0 – Trọn Bộ A00: Mở Khóa Hóa 10 🎉🎉🎉</span>
+          <span class="update-badge">2.0.0 β</span>
+          <span class="update-title" data-i18n="upd_title">📣📣 Update 2.0.0 beta – Sáng/Tối, Giao Diện Gọn & Full EN 🎉</span>
         </div>
         <button class="update-close" onclick="dongUpdate()" title="Đóng">✕</button>
       </div>
       <div class="update-body">
-        <p class="update-intro" data-i18n="upd_intro">Bản cập nhật này chúng ta sẽ có:</p>
+        <p class="update-intro" data-i18n="upd_intro">Bản cập nhật 2.0.0 beta này chúng ta sẽ có:</p>
         <ul class="update-list">
-          <li data-i18n="upd_1">Mở khóa trọn bộ 7 chương SGK Hóa học 10 (Kết nối tri thức) – hoàn thiện 100% khối A00!</li>
-          <li data-i18n="upd_2">Thêm Gia sư Hóa Học Offline Pro (16 dạng bài giải từng bước) & Máy tính Mol – Nồng độ – M</li>
-          <li data-i18n="upd_3">Đủ công cụ Hóa: Cấu hình e + Ô AO, Đồng vị, Bảng tuần hoàn, Liên kết, Cân bằng Oxi hóa–khử, Enthalpy ΔH, Van't Hoff & Halogen</li>
-          <li data-i18n="upd_4">Gộp chung trọn bộ Toán 10 + Vật lí 10 + Hóa học 10 trong duy nhất 1 file index.html</li>
-          <li data-i18n="upd_5">Không cần đăng nhập, đổi nhanh 2 ngôn ngữ VI/EN & chạy Offline 100%</li>
+          <li data-i18n="upd_1">Thêm chế độ Sáng / Tối (Light / Dark Mode) ngay trên thanh công cụ, tự động lưu lựa chọn</li>
+          <li data-i18n="upd_2">Giảm kích thước và căn giữa 3 ô vuông Toán – Lý – Hóa gọn gàng, cân đối trên mọi màn hình</li>
+          <li data-i18n="upd_3">Tối ưu 100% Tiếng Anh (EN): dịch toàn bộ giao diện, nhãn, hướng dẫn, bảng tra cứu & lời giải từng bước</li>
+          <li data-i18n="upd_4">Cả 3 Gia sư Pro (Toán – Lý – Hóa) đều có sẵn đề mẫu & nhận diện đề bài bằng Tiếng Anh lẫn Tiếng Việt</li>
+          <li data-i18n="upd_5">Gộp trọn bộ A00 (Toán + Lý + Hóa 10) trong duy nhất 1 file index.html — chạy Offline 100%</li>
         </ul>
         <label class="update-check">
           <input type="checkbox" id="chkKhongHienLai">
@@ -494,8 +618,9 @@
   <div class="app">
     <!-- THANH TRÊN CÙNG -->
     <div class="top-bar">
-      <div class="brand">CÔNG CỤ A00</div>
+      <div class="brand" data-i18n="brand">CÔNG CỤ A00</div>
       <div class="top-actions">
+        <button id="btn-theme" class="btn-mini" onclick="doiCheDoMau()">🌙 Tối</button>
         <button class="btn-mini" onclick="moUpdateThuCong()" data-i18n="btn_update">📢 Update</button>
         <div class="lang-switch">
           <button id="btn-vi" class="lang-btn active" onclick="doiNgonNgu('vi')">VI</button>
@@ -660,7 +785,7 @@
           <label>Số phần tử tập A — n(A):</label><input type="number" step="1" id="ven_na" placeholder="VD: 16">
           <label>Số phần tử tập B — n(B):</label><input type="number" step="1" id="ven_nb" placeholder="VD: 11">
           <label id="ven_n3_lbl">Số phần tử thuộc ít nhất 1 tập — n(A ∪ B):</label><input type="number" step="1" id="ven_n3" placeholder="VD: 24">
-          <label>Tổng số thành viên cả lớp / nhóm <span style="font-weight:normal; color:#64748b;">(không bắt buộc)</span>:</label><input type="number" step="1" id="ven_tong" placeholder="Để trống nếu đề không cho">
+          <label>Tổng số thành viên cả lớp / nhóm <span class="muted-opt">(không bắt buộc)</span>:</label><input type="number" step="1" id="ven_tong" placeholder="Để trống nếu đề không cho">
           <button class="nut-tinh" onclick="tinhVen()" data-i18n="btn_calc">Tính & Giải thích từng bước</button>
           <div id="ven_kq" class="hop-kq" data-i18n="res_wait">Kết quả và lời giải từng bước sẽ hiện ở đây...</div>
         </div>
@@ -697,7 +822,7 @@
           <h3>Bất phương trình bậc nhất hai ẩn: ax + by (≤, &lt;, ≥, &gt;) c</h3>
           <label>Nhập hệ số a, b, dấu và c:</label>
           <div class="hang-4"><input type="number" step="any" id="bpt_a" placeholder="a"><input type="number" step="any" id="bpt_b" placeholder="b"><select id="bpt_dau" class="w-xs"><option value="<=">≤</option><option value="<">&lt;</option><option value=">=">≥</option><option value=">">&gt;</option></select><input type="number" step="any" id="bpt_c" placeholder="c"></div>
-          <label>Kiểm tra điểm M(x₀; y₀) <span style="font-weight:normal; color:#64748b;">(tùy chọn)</span>:</label>
+          <label>Kiểm tra điểm M(x₀; y₀) <span class="muted-opt">(tùy chọn)</span>:</label>
           <div class="hang-2"><input type="number" step="any" id="bpt_x0" placeholder="x₀"><input type="number" step="any" id="bpt_y0" placeholder="y₀"></div>
           <button class="nut-tinh" onclick="giaiBPT2An()" data-i18n="btn_calc">Hướng dẫn vẽ miền nghiệm & Kiểm tra</button>
           <div id="bpt_kq" class="hop-kq" data-i18n="res_wait">Kết quả và lời giải từng bước sẽ hiện ở đây...</div>
@@ -791,7 +916,7 @@
           <h3>Mặt phẳng tọa độ Oxy (Trung điểm, Trọng tâm, Trực tâm H)</h3>
           <label>Điểm A = (xₐ; yₐ):</label><div class="hang-2"><input type="number" step="any" id="vt4_ax" placeholder="xₐ"><input type="number" step="any" id="vt4_ay" placeholder="yₐ"></div>
           <label>Điểm B = (x_b; y_b):</label><div class="hang-2"><input type="number" step="any" id="vt4_bx" placeholder="x_b"><input type="number" step="any" id="vt4_by" placeholder="y_b"></div>
-          <label>Điểm C = (x_c; y_c) <span style="font-weight:normal; color:#64748b;" data-i18n="opt_label">(không bắt buộc)</span>:</label><div class="hang-2"><input type="number" step="any" id="vt4_cx" placeholder="x_c"><input type="number" step="any" id="vt4_cy" placeholder="y_c"></div>
+          <label>Điểm C = (x_c; y_c) <span class="muted-opt" data-i18n="opt_label">(không bắt buộc)</span>:</label><div class="hang-2"><input type="number" step="any" id="vt4_cx" placeholder="x_c"><input type="number" step="any" id="vt4_cy" placeholder="y_c"></div>
           <button class="nut-tinh" onclick="tinhVT4()" data-i18n="btn_calc">Tính & Giải thích từng bước</button>
           <div id="vt4_kq" class="hop-kq" data-i18n="res_wait">Kết quả và lời giải từng bước sẽ hiện ở đây...</div>
         </div>
@@ -829,7 +954,7 @@
     <div id="screen-ly" class="screen">
       <div class="subject-header">
         <button class="btn-back" onclick="veTrangChu()" data-i18n="btn_back">← Quay lại</button>
-        <h2 class="subject-heading" data-i18n="ly_header" style="color:#5b21b6;">⚡ VẬT LÍ LỚP 10 (7 CHƯƠNG)</h2>
+        <h2 class="subject-heading heading-ly" data-i18n="ly_header">⚡ VẬT LÍ LỚP 10 (7 CHƯƠNG)</h2>
       </div>
 
       <div class="main-menu">
@@ -940,7 +1065,7 @@
             <label>Chọn dữ kiện đã biết:</label>
             <select id="ly_roi_kieu"><option value="t">Biết thời gian rơi t (s)</option><option value="h">Biết độ cao thả rơi h (m)</option><option value="v">Biết vận tốc chạm đất v (m/s)</option></select>
             <div class="hang-2"><div><label>Giá trị đã biết:</label><input type="number" step="any" id="ly_roi_val" placeholder="VD: 3.1"></div><div><label>Gia tốc g (m/s²):</label><input type="number" step="any" id="ly_roi_g" value="9.8"></div></div>
-            <label>Tính thêm quãng đường trong Δt giây cuối (s) <span style="font-weight:normal;color:#64748b;">(tùy chọn)</span>:</label>
+            <label>Tính thêm quãng đường trong Δt giây cuối (s) <span class="muted-opt">(tùy chọn)</span>:</label>
             <input type="number" step="any" id="ly_roi_cuoi" placeholder="VD: 0.5 hoặc 1">
           </div>
           <button class="nut-tinh" onclick="ly_tinhBDD()" data-i18n="btn_calc">Tính & Giải thích từng bước</button>
@@ -1009,11 +1134,11 @@
           </select>
           <div id="ly_f_hl">
             <div class="hang-3"><div><label>F₁ (N):</label><input type="number" step="any" id="ly_f1" placeholder="VD: 6"></div><div><label>F₂ (N):</label><input type="number" step="any" id="ly_f2" placeholder="VD: 8"></div><div><label>Góc α (°):</label><input type="number" step="any" id="ly_fgoc" value="90"></div></div>
-            <label>Khối lượng vật m (kg) <span style="font-weight:normal;color:#64748b;">(nhập để tính gia tốc a)</span>:</label><input type="number" step="any" id="ly_fm" placeholder="VD: 2">
+            <label>Khối lượng vật m (kg) <span class="muted-opt">(nhập để tính gia tốc a)</span>:</label><input type="number" step="any" id="ly_fm" placeholder="VD: 2">
           </div>
           <div id="ly_f_fa" class="an">
             <div class="hang-3"><div><label>KLR chất lỏng ρ (kg/m³):</label><input type="number" step="any" id="ly_fa_rho" value="1000"></div><div><label>Thể tích chìm V (m³):</label><input type="number" step="any" id="ly_fa_v" placeholder="VD: 0.02"></div><div><label>g (m/s²):</label><input type="number" step="any" id="ly_fa_g" value="9.8"></div></div>
-            <label>Khối lượng vật m (kg) <span style="font-weight:normal;color:#64748b;">(tùy chọn để so sánh nổi/chìm)</span>:</label><input type="number" step="any" id="ly_fa_m" placeholder="VD: 15">
+            <label>Khối lượng vật m (kg) <span class="muted-opt">(tùy chọn để so sánh nổi/chìm)</span>:</label><input type="number" step="any" id="ly_fa_m" placeholder="VD: 15">
           </div>
           <button class="nut-tinh" onclick="ly_tinhLuc()" data-i18n="btn_calc">Tính & Giải thích từng bước</button>
           <div id="ly_f_kq" class="hop-kq" data-i18n="res_wait">Kết quả và lời giải từng bước sẽ hiện ở đây...</div>
@@ -1074,7 +1199,7 @@
           <h3>Động năng, Thế năng & Bảo toàn Cơ năng (Bài 25–26)</h3>
           <div class="hang-2"><div><label>Khối lượng m (kg):</label><input type="number" step="any" id="ly_e_m" placeholder="VD: 2"></div><div><label>g (m/s²):</label><input type="number" step="any" id="ly_e_g" value="9.8"></div></div>
           <div class="hang-2"><div><label>Vận tốc vị trí 1 — v₁ (m/s):</label><input type="number" step="any" id="ly_e_v1" value="0"></div><div><label>Độ cao vị trí 1 — h₁ (m):</label><input type="number" step="any" id="ly_e_h1" placeholder="VD: 20"></div></div>
-          <label>Tìm vận tốc v₂ tại độ cao mới h₂ (m) <span style="font-weight:normal;color:#64748b;">(tùy chọn)</span>:</label>
+          <label>Tìm vận tốc v₂ tại độ cao mới h₂ (m) <span class="muted-opt">(tùy chọn)</span>:</label>
           <input type="number" step="any" id="ly_e_h2" placeholder="VD: 5 (để trống nếu chỉ tính tại vị trí 1)">
           <button class="nut-tinh" onclick="ly_tinhCoNang()" data-i18n="btn_calc">Tính & Giải thích từng bước</button>
           <div id="ly_e_kq" class="hop-kq" data-i18n="res_wait">Kết quả và lời giải từng bước sẽ hiện ở đây...</div>
@@ -1157,7 +1282,7 @@
     <div id="screen-hoa" class="screen">
       <div class="subject-header">
         <button class="btn-back" onclick="veTrangChu()" data-i18n="btn_back">← Quay lại</button>
-        <h2 class="subject-heading" data-i18n="hoa_header" style="color:#047857;">🧪 HÓA HỌC LỚP 10 (7 CHƯƠNG)</h2>
+        <h2 class="subject-heading heading-hoa" data-i18n="hoa_header">🧪 HÓA HỌC LỚP 10 (7 CHƯƠNG)</h2>
       </div>
 
       <div class="main-menu">
@@ -1611,7 +1736,7 @@
   </div>
   <script>
     const BAT_THONG_BAO_UPDATE = true;
-    const PHIEN_BAN_HIEN_TAI = "1.4.0";
+    const PHIEN_BAN_HIEN_TAI = "2.0.0-beta";
 
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
@@ -1621,13 +1746,14 @@
     let ngonNgu = "vi";
     const TU_DIEN = {
       vi: {
-        upd_title: "📣📣 Update 1.4.0 – Trọn Bộ A00: Mở Khóa Hóa 10 🎉🎉🎉",
-        upd_intro: "Bản cập nhật này chúng ta sẽ có:",
-        upd_1: "Mở khóa trọn bộ 7 chương SGK Hóa học 10 (Kết nối tri thức) – hoàn thiện 100% khối A00!",
-        upd_2: "Thêm Gia sư Hóa Học Offline Pro (16 dạng bài giải từng bước) & Máy tính Mol – Nồng độ – M",
-        upd_3: "Đủ công cụ Hóa: Cấu hình e + Ô AO, Đồng vị, Bảng tuần hoàn, Liên kết, Cân bằng Oxi hóa–khử, Enthalpy ΔH, Van't Hoff & Halogen",
-        upd_4: "Gộp chung trọn bộ Toán 10 + Vật lí 10 + Hóa học 10 trong duy nhất 1 file index.html",
-        upd_5: "Không cần đăng nhập, đổi nhanh 2 ngôn ngữ VI/EN & chạy Offline 100%",
+        brand: "CÔNG CỤ A00",
+        upd_title: "📣📣 Update 2.0.0 beta – Sáng/Tối, Giao Diện Gọn & Full EN 🎉",
+        upd_intro: "Bản cập nhật 2.0.0 beta này chúng ta sẽ có:",
+        upd_1: "Thêm chế độ Sáng / Tối (Light / Dark Mode) ngay trên thanh công cụ, tự động lưu lựa chọn",
+        upd_2: "Giảm kích thước và căn giữa 3 ô vuông Toán – Lý – Hóa gọn gàng, cân đối trên mọi màn hình",
+        upd_3: "Tối ưu 100% Tiếng Anh (EN): dịch toàn bộ giao diện, nhãn, hướng dẫn, bảng tra cứu & lời giải từng bước",
+        upd_4: "Cả 3 Gia sư Pro (Toán – Lý – Hóa) đều có sẵn đề mẫu & nhận diện đề bài bằng Tiếng Anh lẫn Tiếng Việt",
+        upd_5: "Gộp trọn bộ A00 (Toán + Lý + Hóa 10) trong duy nhất 1 file index.html — chạy Offline 100%",
         upd_dont_show: "Không hiện lại thông báo phiên bản này",
         upd_start: "Bắt đầu ngay",
         btn_update: "📢 Update",
@@ -1687,13 +1813,14 @@
         hoa_gs_hint: "Dán đề bài Hóa học 10 vào ô dưới (hoặc bấm thử các đề mẫu chuẩn SGK bên dưới):"
       },
       en: {
-        upd_title: "📣📣 Update 1.4.0 – Full A00 Suite: Chemistry 10 Unlocked 🎉🎉🎉",
-        upd_intro: "What's new in this update:",
-        upd_1: "Unlocked all 7 Chapters of Grade 10 Chemistry — complete A00 Trilogy!",
-        upd_2: "Added Offline Chemistry Tutor Pro (16 types) & Molar Mass / Mole / Concentration tool",
-        upd_3: "Full Chemistry tools: Electron Config + Orbitals, Isotopes, Periodic Table, Bonding, Redox Balancer, Enthalpy ΔH, Van't Hoff & Halogens",
-        upd_4: "All Grade 10 Math + Physics + Chemistry unified in a single index.html file",
-        upd_5: "No login required, instant VI/EN bilingual switcher & 100% Offline support",
+        brand: "A00 TOOLKIT",
+        upd_title: "📣📣 Update 2.0.0 beta – Dark Mode, Centered Cards & Full EN 🎉",
+        upd_intro: "What's new in 2.0.0 beta:",
+        upd_1: "Added Light / Dark Mode toggle right in the top bar with automatic preference saving",
+        upd_2: "Resized and centered the 3 Math – Physics – Chemistry cards for a sleek, balanced home screen",
+        upd_3: "100% English Optimization: every label, placeholder, guide, table & step-by-step solution translates seamlessly",
+        upd_4: "All 3 Offline Pro Tutors (Math, Physics & Chemistry) now include English sample problems & keyword support",
+        upd_5: "Complete Grade 10 A00 Suite (Math + Physics + Chemistry) in one single 100% Offline index.html file",
         upd_dont_show: "Don't show this version notice again",
         upd_start: "Get Started",
         btn_update: "📢 Update",
@@ -1725,7 +1852,7 @@
         vt2_comb: "Compute m·u + n·v", opt_label: "(optional)",
         tk_title: "Descriptive Statistics (Ungrouped Data)",
         bd_title: "🤖 Offline Grade 10 Math Tutor Pro (16 Types)",
-        bd_hint: "Paste a Vietnamese math problem below (or tap an advanced sample):",
+        bd_hint: "Type or paste a Grade 10 Math problem (EN or VI) below, or tap a sample:",
         pt_title: "Solve Quadratic Equation ax² + bx + c = 0", pt_a: "Coefficient a:", pt_b: "Coefficient b:", pt_c: "Coefficient c:",
         cb_title: "Basic Calculator (+ − × ÷, power, sqrt)", cb_num1: "First number (a):", cb_op: "Operation:", cb_num2: "Second number (b):",
         op_add: "Add (a + b)", op_sub: "Subtract (a − b)", op_mul: "Multiply (a × b)", op_div: "Divide (a ÷ b)",
@@ -1738,7 +1865,7 @@
         ly_s4a: "Momentum & Collision", ly_s4b: "Circular Motion",
         ly_s5a: "Hooke's Law (Spring)", ly_s5b: "Density & Fluid Press.",
         ly_gs_title: "🤖 Offline Grade 10 Physics Tutor Pro (16 Types)",
-        ly_gs_hint: "Paste a Vietnamese Physics 10 problem (auto-converts SI units) or tap a sample:",
+        ly_gs_hint: "Type or paste a Physics 10 problem (EN or VI, auto-converts SI units) or tap a sample:",
         tag_hoa_ready: "Tutor Pro + 7 Ch.",
         hoa_header: "🧪 GRADE 10 CHEMISTRY (7 CH.)",
         hoa_t0: "🤖 Tutor Pro", hoa_t1: "Ch. 1: Atom", hoa_t2: "Ch. 2: Periodic",
@@ -1750,7 +1877,7 @@
         hoa_s4a: "Oxidation State", hoa_s4b: "Eq. Balancer", hoa_s4c: "Enthalpy ΔH",
         hoa_s5a: "Rate & Van't Hoff", hoa_s5b: "Halogens & Halides",
         hoa_gs_title: "🤖 Offline Grade 10 Chemistry Tutor Pro (16 Types)",
-        hoa_gs_hint: "Paste a Vietnamese Chemistry 10 problem below (or tap a textbook sample):"
+        hoa_gs_hint: "Type or paste a Chemistry 10 problem (EN or VI) below, or tap a sample:"
       }
     };
 
@@ -1992,7 +2119,7 @@
 
     // ================= 🤖 GIA SƯ TOÁN 10 OFFLINE PRO (16 DẠNG) =================
     function napDeMau(loai) {
-      const mau = {
+      const mauVI = {
         ptb2: "Giải phương trình 2x^2 - 5x + 2 = 0 và tính tổng, tích các nghiệm.",
         tancot: "Cho góc α thỏa mãn tan a = 3. Tính giá trị biểu thức P = (2 sin a - 3 cos a) / (3 sin a + 2 cos a).",
         angten: "Trên nóc một tòa nhà có một cột ăng-ten cao 5 m. Từ một vị trí quan sát A cao 7 m so với mặt đất nhìn thấy đỉnh B và chân C của cột ăng-ten với các góc tương ứng là 50 độ và 40 độ. Tính chiều cao của tòa nhà.",
@@ -2006,7 +2133,21 @@
         ven2: "Một hội nghị huy động 35 người phiên dịch tiếng Anh, 30 người phiên dịch tiếng Pháp, trong đó có 16 người phiên dịch được cả hai thứ tiếng. Hỏi ban tổ chức đã huy động bao nhiêu người?",
         thongke: "Cho mẫu số liệu sĩ số 5 lớp khối 10: 43, 45, 46, 41, 40. Tính số trung bình, trung vị, tứ phân vị, phương sai và độ lệch chuẩn."
       };
-      document.getElementById("bd_debai").value = mau[loai] || "";
+      const mauEN = {
+        ptb2: "Solve quadratic equation 2x^2 - 5x + 2 = 0 and find the sum and product of roots.",
+        tancot: "Given angle α with tan a = 3. Compute P = (2 sin a - 3 cos a) / (3 sin a + 2 cos a).",
+        angten: "A rooftop antenna is 5 m tall on top of a building. From observation point A at height 7 m above ground, the angles of elevation to the top B and base C of the antenna are 50 degrees and 40 degrees. Find the height of the building.",
+        "2goc": "To measure the height of a mountain, from point A the angle of elevation to the peak is 30 degrees. Moving 200 m straight toward the base to point B gives an angle of 45 degrees. Find the mountain height.",
+        toado3: "In the Oxy plane, given three points A(-1; 2), B(8; -1), C(8; 8). Find the perimeter, area, centroid G and orthocenter H of triangle ABC.",
+        bao: "In 12 hours, a storm center moves uniformly in a straight line from A(13.8; 108.3) to B(14.1; 106.3). Find the coordinates of M after 9 hours.",
+        keodoc: "Find the pulling force required to pull a cannon weighing 22148 N up a slope inclined at 30 degrees to the horizontal. If each person pulls with 100 N, how many people are needed at minimum?",
+        thue: "Nam has a taxable income of 28 million VND/month and 1 dependent. Calculate his personal income tax for 1 year.",
+        duquay: "A Ferris wheel has a radius of 75 m, center height of 90 m, and completes 1 revolution in 30 minutes. A rider boards at the lowest point; find their height after 20 minutes.",
+        tauvt: "Two ships depart from port A along two directions forming a 60 degree angle. The first ship travels at 20 km/h and the second at 30 km/h. How far apart are they after 2 hours?",
+        ven2: "A conference hires 35 English interpreters and 30 French interpreters, including 16 who speak both languages. How many interpreters were hired in total?",
+        thongke: "Given the dataset of 5 class sizes: 43, 45, 46, 41, 40. Compute mean, median, quartiles, variance and standard deviation."
+      };
+      document.getElementById("bd_debai").value = (ngonNgu === "en" ? mauEN[loai] : mauVI[loai]) || "";
       giaiBaiDo();
     }
 
@@ -2037,7 +2178,7 @@
         .replace(/\b(m2|cm2|km2|dm2|mm2|m²|cm²|km²)\b/g, "donvi")
         .replace(/\b(thứ\s*nhất|thứ\s*1|tàu\s*1|loại\s*1)\b/g, "thu_nhat")
         .replace(/\b(thứ\s*hai|thứ\s*2|tàu\s*2|loại\s*2)\b/g, "thu_hai")
-        .replace(/\b(cả\s*2|hai\s*hướng|hai\s*tàu|hai\s*lực|2\s*hướng|2\s*tàu|2\s*lực|2\s*vị\s*trí|hai\s*vị\s*trí|1\s*vòng|một\s*vòng|1\s*năm|một\s*năm)\b/g, "cumtu");
+        .replace(/\b(cả\s*2|hai\s*hướng|hai\s*tàu|hai\s*lực|2\s*hướng|2\s*tàu|2\s*lực|2\s*vị\s*trí|hai\s*vị\s*trí|1\s*vòng|một\s*vòng|1\s*năm|một\s*năm|1\s*revolution|1\s*year|2\s*directions|two\s*directions|two\s*ships|5\s*class|grade\s*10)\b/g, "cumtu");
     }
 
     function tachHeSoBac2(expr) {
@@ -2070,7 +2211,7 @@
 
       // 1. PT Bậc 2
       const mEq = cleanEq.match(/([0-9.+\-^\sx]*x\^2[0-9.+\-^\sx]*=[0-9.+\-^\sx]+)/) || cleanEq.match(/([0-9.+\-^\sx]+=[0-9.+\-^\sx]*x\^2[0-9.+\-^\sx]*)/);
-      if (mEq && !low.includes("độ") && !low.includes("hình chữ nhật")) {
+      if (mEq && !low.includes("độ") && !low.includes("degree") && !low.includes("hình chữ nhật") && !low.includes("rectangle")) {
         const [lhsStr, rhsStr] = mEq[1].split("=");
         const L = tachHeSoBac2(lhsStr), R = tachHeSoBac2(rhsStr);
         const a = L.a - R.a, b = L.b - R.b, c = L.c - R.c;
@@ -2119,9 +2260,9 @@
       // 3-6. Tọa độ Oxy
       const pts = trichToaDo(gocDe);
       if (pts.length >= 2) {
-        if (low.includes("bão") || low.includes("vận tốc") || low.includes("khởi hành") || low.includes("di chuyển")) {
-          const dsGio = [...cleanEq.matchAll(/(\d+(?:\.\d+)?)\s*(?:giờ|h\b)/g)].map(x => parseFloat(x[1]));
-          if (low.includes("vận tốc") && dsGio.length >= 1) {
+        if (low.includes("bão") || low.includes("storm") || low.includes("vận tốc") || low.includes("velocity") || low.includes("khởi hành") || low.includes("di chuyển") || low.includes("moves")) {
+          const dsGio = [...cleanEq.matchAll(/(\d+(?:\.\d+)?)\s*(?:giờ|hours?|hrs?|h\b)/g)].map(x => parseFloat(x[1]));
+          if ((low.includes("vận tốc") || low.includes("velocity")) && dsGio.length >= 1) {
             const A = pts[0], v = pts[1], t = dsGio[dsGio.length - 1];
             hop.innerHTML = `<span class="badge-dang">DẠNG 5: CHUYỂN ĐỘNG THẲNG ĐỀU TRÊN Oxy (BÀI 4.19)</span>
               <div class="buoc">Xuất phát ${A.name}(${A.x}; ${A.y}), v⃗ = (${v.x}; ${v.y}), t = ${t} giờ ⇒ AM⃗ = (${lamTron(t * v.x)}; ${lamTron(t * v.y)})</div>
@@ -2142,7 +2283,7 @@
           return;
         }
         const u = pts[0], v = pts[1];
-        if (low.includes("vectơ") || low.includes("vecto") || low.includes("vô hướng") || low.includes("góc") || low.includes("vuông góc")) {
+        if (low.includes("vectơ") || low.includes("vecto") || low.includes("vector") || low.includes("vô hướng") || low.includes("dot product") || low.includes("góc") || low.includes("angle") || low.includes("vuông góc") || low.includes("perpendicular")) {
           const tvh = u.x * v.x + u.y * v.y, du = Math.hypot(u.x, u.y), dv = Math.hypot(v.x, v.y);
           const cosG = (du > 0 && dv > 0) ? gioiHanCos(tvh / (du * dv)) : 0, goc = (du > 0 && dv > 0) ? sangDo(Math.acos(cosG)) : 0;
           const det = u.x * v.y - u.y * v.x;
@@ -2161,7 +2302,7 @@
 
       // Sai số ±
       const mPM = cleanEq.match(/(-?\d+(?:\.\d+)?)\s*(?:±|\+-)\s*(\d+(?:\.\d+)?)/);
-      if (mPM || low.includes("độ chính xác") || low.includes("quy tròn")) {
+      if (mPM || low.includes("độ chính xác") || low.includes("precision") || low.includes("quy tròn") || low.includes("round")) {
         let a, d;
         if (mPM) { a = parseFloat(mPM[1]); d = parseFloat(mPM[2]); }
         else { const dsS = cleanEq.match(/-?\d+(?:\.\d+)?/g); if (dsS && dsS.length >= 2) { a = parseFloat(dsS[0]); d = parseFloat(dsS[1]); } }
@@ -2176,10 +2317,10 @@
       }
 
       // Thuế TNCN 7 bậc
-      if (low.includes("thuế thu nhập") || low.includes("thu nhập chịu thuế") || low.includes("người phụ thuộc")) {
-        const mTN = cleanEq.match(/(?:thu nhập|lương)[^0-9]{0,30}(\d+(?:\.\d+)?)\s*triệu/);
+      if (low.includes("thuế thu nhập") || low.includes("thu nhập chịu thuế") || low.includes("người phụ thuộc") || low.includes("income tax") || low.includes("dependent")) {
+        const mTN = cleanEq.match(/(?:thu nhập|lương|income)[^0-9]{0,30}(\d+(?:\.\d+)?)\s*(?:triệu|million)/);
         const word2num = { "không": 0, "một": 1, "hai": 2, "ba": 3, "bốn": 4, "năm": 5, "sáu": 6 };
-        const mPT = cleanEq.match(/(?:có|gồm)\s*(\d+|không|một|hai|ba|bốn|năm|sáu)\s*người phụ thuộc/);
+        const mPT = cleanEq.match(/(?:có|gồm|and|with|has)\s*(\d+|không|một|hai|ba|bốn|năm|sáu)\s*(?:người phụ thuộc|dependents?)/);
         const thuNhap = mTN ? parseFloat(mTN[1]) : parseFloat((cleanEq.match(/\d+(?:\.\d+)?/) || [0])[0]);
         const soPT = mPT ? (word2num[mPT[1]] !== undefined ? word2num[mPT[1]] : parseInt(mPT[1], 10)) : 0;
         if (thuNhap > 0) {
@@ -2202,10 +2343,10 @@
 
       const deSach = lamSachSoTuVanBan(gocDe);
       const so = (deSach.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
-      const dsGoc = [...cleanEq.matchAll(/(\d+(?:\.\d+)?)\s*(?:độ|°)/g)].map(x => parseFloat(x[1]));
+      const dsGoc = [...cleanEq.matchAll(/(\d+(?:\.\d+)?)\s*(?:độ|degrees?|deg|°)/g)].map(x => parseFloat(x[1]));
 
       // Lãi kép
-      if (low.includes("lãi suất") || low.includes("tiết kiệm") || low.includes("lãi kép")) {
+      if (low.includes("lãi suất") || low.includes("tiết kiệm") || low.includes("lãi kép") || low.includes("compound interest") || low.includes("interest rate")) {
         if (so.length >= 3) {
           const mRate = cleanEq.match(/(\d+(?:\.\d+)?)\s*%/), r = mRate ? parseFloat(mRate[1]) : so[1];
           const mThang = cleanEq.match(/(\d+(?:\.\d+)?)\s*tháng/), mNam = cleanEq.match(/(\d+(?:\.\d+)?)\s*năm/);
@@ -2219,7 +2360,7 @@
       }
 
       // Đu quay
-      if (low.includes("đu quay") || low.includes("cabin")) {
+      if (low.includes("đu quay") || low.includes("cabin") || low.includes("ferris")) {
         if (so.length >= 4) {
           const R = so[0], hTam = so[1], T = so[2], t = so[3], gQ = (t / T) * 360;
           const h = hTam - R * Math.cos(sangRadian(gQ));
@@ -2231,10 +2372,10 @@
       }
 
       // Kéo vật lên dốc
-      if (low.includes("dốc") || low.includes("pháo") || low.includes("mặt phẳng nghiêng")) {
+      if (low.includes("dốc") || low.includes("pháo") || low.includes("mặt phẳng nghiêng") || low.includes("cannon") || low.includes("slope") || low.includes("inclined")) {
         if (dsGoc.length >= 1 && so.length >= 2) {
           const goc = dsGoc[0], cl = so.filter(x => x !== goc), P = cl[0], F = P * Math.sin(sangRadian(goc));
-          const dn = (cl.length >= 2 && (low.includes("người") || low.includes("mỗi"))) ? `<br>• Số người tối thiểu: <strong>${Math.ceil(F / cl[cl.length - 1])} người</strong>` : "";
+          const dn = (cl.length >= 2 && (low.includes("người") || low.includes("mỗi") || low.includes("people") || low.includes("person"))) ? `<br>• Số người tối thiểu: <strong>${Math.ceil(F / cl[cl.length - 1])} người</strong>` : "";
           hop.innerHTML = `<span class="badge-dang">DẠNG 9: KÉO VẬT LÊN DỐC NGHIÊNG (SGK TR.54)</span>
             <div class="ket-luan">Lực kéo tối thiểu F = P·sin(${goc}°) = ${P}·sin(${goc}°) ≈ <strong>${lamTron(F)} N</strong>${dn}</div>`;
           return;
@@ -2242,7 +2383,7 @@
       }
 
       // Công cơ học
-      if ((low.includes("công") && low.includes("lực")) && (low.includes("dịch chuyển") || low.includes("quãng đường") || low.includes("mét") || low.includes(" m"))) {
+      if (((low.includes("công") && low.includes("lực")) || (low.includes("work") && low.includes("force"))) && (low.includes("dịch chuyển") || low.includes("quãng đường") || low.includes("displacement") || low.includes("mét") || low.includes(" m"))) {
         if (so.length >= 2) {
           const goc = dsGoc.length ? dsGoc[0] : 0, cl = dsGoc.length ? so.filter(x => x !== goc) : so;
           hop.innerHTML = `<span class="badge-dang">DẠNG 10: CÔNG SINH BỞI LỰC</span>
@@ -2252,7 +2393,7 @@
       }
 
       // Tổng hợp 2 lực
-      if (low.includes("lực") || low.includes("hợp lực")) {
+      if (low.includes("lực") || low.includes("hợp lực") || low.includes("force") || low.includes("resultant")) {
         if (so.length >= 3) {
           const goc = dsGoc.length ? dsGoc[0] : so[2], cl = dsGoc.length ? so.filter(x => x !== goc) : [so[0], so[1]];
           const F = Math.sqrt(Math.max(0, cl[0] * cl[0] + cl[1] * cl[1] + 2 * cl[0] * cl[1] * Math.cos(sangRadian(goc))));
@@ -2263,8 +2404,8 @@
       }
 
       // Đo chiều cao 3 cấp độ
-      if (low.includes("ăng-ten") || low.includes("ang-ten") || low.includes("nóc") || low.includes("chiều cao") || low.includes("góc nâng") || low.includes("tháp") || low.includes("ngọn núi")) {
-        if ((low.includes("ăng-ten") || low.includes("ang-ten") || low.includes("nóc")) && dsGoc.length >= 2) {
+      if (low.includes("ăng-ten") || low.includes("ang-ten") || low.includes("antenna") || low.includes("nóc") || low.includes("rooftop") || low.includes("chiều cao") || low.includes("height") || low.includes("góc nâng") || low.includes("elevation") || low.includes("tháp") || low.includes("ngọn núi") || low.includes("mountain")) {
+        if ((low.includes("ăng-ten") || low.includes("ang-ten") || low.includes("antenna") || low.includes("nóc") || low.includes("rooftop")) && dsGoc.length >= 2) {
           const beta = Math.max(dsGoc[0], dsGoc[1]), alpha = Math.min(dsGoc[0], dsGoc[1]);
           const cl = so.filter(x => x !== beta && x !== alpha), bc = cl[0], hMat = cl.length >= 2 ? cl[1] : 0;
           const ah = bc / (Math.tan(sangRadian(beta)) - Math.tan(sangRadian(alpha))), ch = ah * Math.tan(sangRadian(alpha));
@@ -2292,9 +2433,9 @@
       }
 
       // 2 tàu / 2 hướng Côsin
-      if (low.includes("tàu") || low.includes("hướng") || low.includes("cách nhau")) {
+      if (low.includes("tàu") || low.includes("ship") || low.includes("hướng") || low.includes("direction") || low.includes("cách nhau") || low.includes("apart")) {
         const dsVT = [...cleanEq.matchAll(/(\d+(?:\.\d+)?)\s*km\/h/g)].map(x => parseFloat(x[1]));
-        const mGio = cleanEq.match(/(\d+(?:\.\d+)?)\s*(?:giờ|h\b)/), mPhut = cleanEq.match(/(\d+(?:\.\d+)?)\s*phút/);
+        const mGio = cleanEq.match(/(\d+(?:\.\d+)?)\s*(?:giờ|hours?|hrs?|h\b)/), mPhut = cleanEq.match(/(\d+(?:\.\d+)?)\s*(?:phút|minutes?|mins?)/);
         if (dsVT.length >= 2 && dsGoc.length >= 1) {
           const t = mGio ? parseFloat(mGio[1]) : (mPhut ? parseFloat(mPhut[1]) / 60 : 1);
           const b = dsVT[0] * t, c = dsVT[1] * t, goc = dsGoc[0];
@@ -2314,8 +2455,8 @@
       }
 
       // Biểu đồ Ven
-      if ((low.includes("cả hai") || low.includes("ít nhất một") || low.includes("phiên dịch") || low.includes("tham gia")) && so.length >= 3) {
-        const timHop = low.includes("trong đó có") && (low.includes("cả hai") || low.includes("đều"));
+      if ((low.includes("cả hai") || low.includes("both") || low.includes("ít nhất một") || low.includes("phiên dịch") || low.includes("interpreter") || low.includes("tham gia") || low.includes("venn")) && so.length >= 3) {
+        const timHop = (low.includes("trong đó có") || low.includes("including")) && (low.includes("cả hai") || low.includes("đều") || low.includes("both"));
         if (timHop) {
           const nA = so[0], nB = so[1], g0 = so[2], hp = nA + nB - g0;
           hop.innerHTML = `<span class="badge-dang">DẠNG 13: BIỂU ĐỒ VEN – TÌM HỢP</span>
@@ -2329,7 +2470,7 @@
       }
 
       // Hình chữ nhật
-      if ((low.includes("chu vi") && low.includes("diện tích")) || low.includes("hình chữ nhật")) {
+      if ((low.includes("chu vi") && low.includes("diện tích")) || low.includes("hình chữ nhật") || low.includes("rectangle")) {
         if (so.length >= 2) {
           if (low.includes("hơn") && low.includes("diện tích") && !low.includes("chu vi")) {
             const d = so[0], S = so[1], dl = d * d + 4 * S, r = (-d + Math.sqrt(dl)) / 2;
@@ -2345,14 +2486,14 @@
       }
 
       // Giải tam giác
-      if (low.includes("tam giác") && so.length >= 3) {
+      if ((low.includes("tam giác") || low.includes("triangle")) && so.length >= 3) {
         if (dsGoc.length >= 2) { hop.innerHTML = `<span class="badge-dang">DẠNG 8: GIẢI TAM GIÁC</span>` + taoHTMLGiaiTamGiac("gcg", so.find(x => x !== dsGoc[0] && x !== dsGoc[1]), dsGoc[0], dsGoc[1]); return; }
         if (dsGoc.length === 1) { const cl = so.filter(x => x !== dsGoc[0]); hop.innerHTML = `<span class="badge-dang">DẠNG 8: GIẢI TAM GIÁC</span>` + taoHTMLGiaiTamGiac("cgc", cl[0], cl[1], dsGoc[0]); return; }
         hop.innerHTML = `<span class="badge-dang">DẠNG 8: GIẢI TAM GIÁC</span>` + taoHTMLGiaiTamGiac("ccc", so[0], so[1], so[2]); return;
       }
 
       // Thống kê
-      if (low.includes("mẫu số liệu") || low.includes("trung vị") || low.includes("phương sai") || low.includes("độ lệch chuẩn") || low.includes("tứ phân vị") || low.includes("khoảng biến thiên") || so.length >= 4) {
+      if (low.includes("mẫu số liệu") || low.includes("dataset") || low.includes("trung vị") || low.includes("median") || low.includes("phương sai") || low.includes("variance") || low.includes("độ lệch chuẩn") || low.includes("tứ phân vị") || low.includes("khoảng biến thiên") || so.length >= 4) {
         let nguonSo = deSach;
         if (gocDe.includes(":")) {
           const sau = lamSachSoTuVanBan(gocDe.slice(gocDe.indexOf(":") + 1));
@@ -2985,7 +3126,7 @@
 
     // ================= 🤖 GIA SƯ VẬT LÍ 10 OFFLINE PRO (16 DẠNG) =================
     function ly_napMau(loai) {
-      const mau = {
+      const mauVI = {
         bdd: "Một vận động viên đua xe đạp vượt qua vạch đích với tốc độ 10 m/s. Sau đó đi chậm dần đều thêm 20 m mới dừng lại. Tính gia tốc và thời gian để dừng lại.",
         roitudo: "Một người thả một hòn bi rơi tự do từ trên cao xuống đất và đo được thời gian rơi là 3,1 s. Lấy g = 9,8 m/s². Tính độ cao thả rơi, vận tốc chạm đất và quãng đường rơi trong 0,5 s cuối.",
         nemngang: "Một máy bay chở hàng đang bay ngang ở độ cao 490 m với vận tốc 100 m/s thì thả một gói hàng cứu trợ. Lấy g = 9,8 m/s². Tính thời gian rơi, tầm xa và vận tốc chạm đất.",
@@ -3001,7 +3142,23 @@
         loxo: "Treo một vật khối lượng 500 g vào đầu dưới một lò xo có độ cứng k = 100 N/m. Lấy g = 9,8 m/s². Tính độ dãn của lò xo khi vật cân bằng.",
         apsuat: "Tính áp suất chất lỏng và áp suất tuyệt đối ở độ sâu 10 m dưới mặt nước biển có khối lượng riêng 1030 kg/m³. Lấy g = 9,8 m/s²."
       };
-      document.getElementById("ly_debai").value = mau[loai] || "";
+      const mauEN = {
+        bdd: "A cyclist crosses the finish line at 10 m/s and decelerates uniformly over 20 m until coming to a stop. Find the acceleration and stopping time.",
+        roitudo: "A marble is dropped in free fall and takes 3.1 s to reach the ground (g = 9.8 m/s²). Find the drop height, impact velocity, and distance fallen in the last 0.5 s.",
+        nemngang: "A cargo plane flying horizontally at height 490 m with speed 100 m/s drops a relief package (g = 9.8 m/s²). Find the fall time, horizontal range, and impact speed.",
+        nemxien: "A long jumper launches at initial speed 7.5 m/s at an angle of 30 degrees above horizontal (g = 9.8 m/s²). Find max height, flight time, and range.",
+        congv: "A boat moves in still water at 18 km/h. If it crosses a river perpendicularly with a 5 m/s current, what is its resultant velocity relative to the shore?",
+        masatngang: "A worker pushes a 50 kg crate across a horizontal floor with a force of 180 N. The coefficient of friction is 0.25 (g = 9.8 m/s²). Find the crate's acceleration.",
+        docnghieng: "A wooden box slides from rest down a 2 m ramp inclined at 30 degrees with coefficient of friction 0.2 (g = 9.8 m/s²). Find the acceleration and time to reach the bottom.",
+        bapbenh: "On a balanced seesaw, an older sister weighing 300 N sits 1 m from the pivot, while her younger sibling weighs 200 N. How far from the pivot must the sibling sit?",
+        congsuat: "A person lifts a 15 kg bucket of water steadily from an 8 m deep well in 10 s (g = 10 m/s²). Calculate the mechanical work and power.",
+        conang: "An object of mass 2 kg is released from a height of 20 m (g = 10 m/s²). Find its mechanical energy and impact speed.",
+        vacham: "A 2 kg block moving at 6 m/s undergoes an inelastic collision and sticks to a stationary 4 kg block. Find their common velocity after collision.",
+        trondeu: "A 2 kg object moves in uniform circular motion of radius 0.5 m at 4 m/s. Find angular speed, period, centripetal acceleration, and centripetal force.",
+        loxo: "A 500 g mass is hung from a vertical spring of spring constant k = 100 N/m (g = 9.8 m/s²). Find the spring extension at equilibrium.",
+        apsuat: "Calculate the hydrostatic fluid pressure and absolute pressure at a depth of 10 m under seawater of density 1030 kg/m³ (g = 9.8 m/s²)."
+      };
+      document.getElementById("ly_debai").value = (ngonNgu === "en" ? mauEN[loai] : mauVI[loai]) || "";
       ly_giaiBaiDo();
     }
 
@@ -3018,14 +3175,14 @@
       const mG = clean.match(/g\s*=\s*(\d+(?:\.\d+)?)/), g = mG ? parseFloat(mG[1]) : 9.8;
 
       const dsV = ly_layDonVi(clean, /(-?\d+(?:\.\d+)?)\s*(km\/h|m\/s)\b/g).map(x => ({ ...x, si: x.unit === "km/h" ? x.val / 3.6 : x.val }));
-      const dsM = ly_layDonVi(clean, /(\d+(?:\.\d+)?)\s*(tấn|kg|g)\b/g).map(x => ({ ...x, si: x.unit === "g" ? x.val / 1000 : (x.unit === "tấn" ? x.val * 1000 : x.val) }));
+      const dsM = ly_layDonVi(clean, /(\d+(?:\.\d+)?)\s*(tấn|tons?|kg|g)\b/g).map(x => ({ ...x, si: x.unit === "g" ? x.val / 1000 : ((x.unit === "tấn" || x.unit.startsWith("ton")) ? x.val * 1000 : x.val) }));
       const dsL = ly_layDonVi(clean, /(\d+(?:\.\d+)?)\s*(km|cm|mm|m)\b(?![\/\^2²3³])/g).map(x => ({ ...x, si: x.unit === "cm" ? x.val / 100 : (x.unit === "mm" ? x.val / 1000 : (x.unit === "km" ? x.val * 1000 : x.val)) }));
-      const dsT = ly_layDonVi(clean, /(\d+(?:\.\d+)?)\s*(phút|giờ|s|giây)\b/g).map(x => ({ ...x, si: x.unit === "phút" ? x.val * 60 : (x.unit === "giờ" ? x.val * 3600 : x.val) }));
+      const dsT = ly_layDonVi(clean, /(\d+(?:\.\d+)?)\s*(phút|minutes?|mins?|giờ|hours?|hrs?|s|giây|seconds?|secs?)\b/g).map(x => ({ ...x, si: (x.unit === "phút" || x.unit.startsWith("min")) ? x.val * 60 : ((x.unit === "giờ" || x.unit.startsWith("h")) ? x.val * 3600 : x.val) }));
       const dsF = ly_layDonVi(clean, /(\d+(?:\.\d+)?)\s*(kn|n)\b(?!\/m|\.)/g).map(x => ({ ...x, si: x.unit === "kn" ? x.val * 1000 : x.val }));
-      const dsGoc = ly_layDonVi(clean, /(\d+(?:\.\d+)?)\s*(?:độ|°)/g).map(x => x.val);
+      const dsGoc = ly_layDonVi(clean, /(\d+(?:\.\d+)?)\s*(?:độ|degrees?|deg|°)/g).map(x => x.val);
 
-      if (clean.includes("rơi tự do") || (clean.includes("thả") && clean.includes("rơi") && !clean.includes("máy bay") && !clean.includes("ngang") && !clean.includes("cơ năng"))) {
-        const tRoi = dsT.length ? dsT[0].si : null, hRoi = dsL.length ? dsL[0].si : null, tCuoi = dsT.length >= 2 && clean.includes("cuối") ? dsT[1].si : null;
+      if (clean.includes("rơi tự do") || clean.includes("free fall") || (clean.includes("thả") && clean.includes("rơi") && !clean.includes("máy bay") && !clean.includes("ngang") && !clean.includes("cơ năng"))) {
+        const tRoi = dsT.length ? dsT[0].si : null, hRoi = dsL.length ? dsL[0].si : null, tCuoi = dsT.length >= 2 && (clean.includes("cuối") || clean.includes("last")) ? dsT[1].si : null;
         let t, h, v;
         if (tRoi) { t = tRoi; h = 0.5 * g * t * t; v = g * t; } else if (hRoi) { h = hRoi; t = Math.sqrt(2 * h / g); v = g * t; }
         if (t) {
@@ -3035,7 +3192,7 @@
           return;
         }
       }
-      if (clean.includes("ném xiên") || clean.includes("nhảy xa") || (clean.includes("xiên") && dsV.length >= 1 && dsGoc.length >= 1)) {
+      if (clean.includes("ném xiên") || clean.includes("nhảy xa") || clean.includes("long jump") || clean.includes("angled") || ((clean.includes("xiên") || clean.includes("above horizontal")) && dsV.length >= 1 && dsGoc.length >= 1)) {
         const v0 = dsV[0].si, goc = dsGoc[0], rad = sangRadian(goc), v0x = v0 * Math.cos(rad), v0y = v0 * Math.sin(rad);
         const H = (v0y * v0y) / (2 * g), tLen = v0y / g, L = (v0 * v0 * Math.sin(2 * rad)) / g;
         hop.innerHTML = `<span class="badge-dang">DẠNG 5: NÉM XIÊN (BÀI 12)</span>
@@ -3043,32 +3200,32 @@
           <div class="ket-luan">Thời gian lên t₁ = ${lamTron(tLen)} s | Tổng thời gian bay t = <strong>${lamTron(2 * tLen)} s</strong> | Tầm xa L = <strong>${lamTron(L)} m</strong></div>`;
         return;
       }
-      if (clean.includes("ném ngang") || (clean.includes("bay ngang") && dsV.length >= 1 && dsL.length >= 1)) {
+      if (clean.includes("ném ngang") || ((clean.includes("bay ngang") || clean.includes("flying horizontally") || clean.includes("horizontal projectile")) && dsV.length >= 1 && dsL.length >= 1)) {
         const v0 = dsV[0].si, H = dsL[0].si, t = Math.sqrt(2 * H / g), L = v0 * t, v = Math.hypot(v0, g * t);
         hop.innerHTML = `<span class="badge-dang">DẠNG 4: NÉM NGANG (BÀI 12)</span>
           <div class="buoc">Thời gian rơi t = √(2H/g) ≈ <strong>${lamTron(t)} s</strong> | Tầm xa L = v₀·t ≈ <strong>${lamTron(L)} m</strong></div>
           <div class="ket-luan">Vận tốc chạm đất v = √(v₀² + (gt)²) ≈ <strong>${lamTron(v)} m/s</strong></div>`;
         return;
       }
-      if ((clean.includes("xuôi dòng") || clean.includes("ngược dòng") || clean.includes("qua sông") || clean.includes("vận tốc tổng hợp") || clean.includes("so với bờ") || clean.includes("so với mặt đường")) && dsV.length >= 2) {
+      if ((clean.includes("xuôi dòng") || clean.includes("downstream") || clean.includes("ngược dòng") || clean.includes("upstream") || clean.includes("qua sông") || clean.includes("river") || clean.includes("vận tốc tổng hợp") || clean.includes("resultant velocity") || clean.includes("so với bờ") || clean.includes("relative to") || clean.includes("so với mặt đường")) && dsV.length >= 2) {
         const v1 = dsV[0].si, v2 = dsV[1].si;
         let v13, kieu, goc = "";
-        if (clean.includes("vuông góc") || clean.includes("qua sông") || clean.includes("ngang")) { v13 = Math.hypot(v1, v2); kieu = "Vuông góc"; goc = ` (lệch ≈ ${lamTron(sangDo(Math.atan2(v2, v1)), 2)}°)`; }
-        else if (clean.includes("ngược") || clean.includes("cuối tàu")) { v13 = Math.abs(v1 - v2); kieu = "Ngược chiều"; }
+        if (clean.includes("vuông góc") || clean.includes("perpendicular") || clean.includes("qua sông") || clean.includes("ngang")) { v13 = Math.hypot(v1, v2); kieu = "Vuông góc"; goc = ` (lệch ≈ ${lamTron(sangDo(Math.atan2(v2, v1)), 2)}°)`; }
+        else if (clean.includes("ngược") || clean.includes("upstream") || clean.includes("opposite") || clean.includes("cuối tàu")) { v13 = Math.abs(v1 - v2); kieu = "Ngược chiều"; }
         else { v13 = v1 + v2; kieu = "Cùng chiều"; }
         hop.innerHTML = `<span class="badge-dang">DẠNG 1: TỔNG HỢP VẬN TỐC (BÀI 5)</span>
           <div class="buoc">Quy đổi SI: v₁₂ = ${lamTron(v1)} m/s ; v₂₃ = ${lamTron(v2)} m/s (${kieu})</div>
           <div class="ket-luan">v₁₃ ≈ <strong>${lamTron(v13)} m/s</strong> (${lamTron(v13 * 3.6)} km/h)${goc}</div>`;
         return;
       }
-      if (clean.includes("lò xo") || clean.includes("độ cứng") || clean.includes("đàn hồi")) {
+      if (clean.includes("lò xo") || clean.includes("spring") || clean.includes("độ cứng") || clean.includes("hooke") || clean.includes("đàn hồi")) {
         const mK = clean.match(/(\d+(?:\.\d+)?)\s*n\/m/), k = mK ? parseFloat(mK[1]) : null;
         const F = dsF.length ? dsF[0].si : (dsM.length ? dsM[0].si * g : null), dl = dsL.length ? dsL[0].si : null;
         if (k && F) { const r = F / k; hop.innerHTML = `<span class="badge-dang">DẠNG 16: LÒ XO – HOOKE</span><div class="ket-luan">F = ${lamTron(F)} N ⇒ |Δl| = F/k = <strong>${lamTron(r, 5)} m = ${lamTron(r * 100, 2)} cm</strong></div>`; return; }
         if (F && dl) { hop.innerHTML = `<span class="badge-dang">DẠNG 16: LÒ XO – HOOKE</span><div class="ket-luan">k = F/|Δl| = <strong>${lamTron(F / dl)} N/m</strong></div>`; return; }
         if (k && dl) { hop.innerHTML = `<span class="badge-dang">DẠNG 16: LÒ XO – HOOKE</span><div class="ket-luan">F_đh = k·|Δl| = <strong>${lamTron(k * dl)} N</strong></div>`; return; }
       }
-      if (clean.includes("áp suất") && (clean.includes("độ sâu") || clean.includes("nước") || clean.includes("chất lỏng"))) {
+      if ((clean.includes("áp suất") || clean.includes("pressure")) && (clean.includes("độ sâu") || clean.includes("depth") || clean.includes("nước") || clean.includes("water") || clean.includes("chất lỏng") || clean.includes("fluid"))) {
         const mRho = clean.match(/(\d+(?:\.\d+)?)\s*kg\/m/), rho = mRho ? parseFloat(mRho[1]) : 1000, h = dsL.length ? dsL[0].si : null;
         if (h !== null) {
           const dp = rho * g * h, p0 = 101325;
@@ -3078,7 +3235,7 @@
           return;
         }
       }
-      if (clean.includes("tròn đều") || clean.includes("hướng tâm") || clean.includes("bán kính quỹ đạo")) {
+      if (clean.includes("tròn đều") || clean.includes("circular") || clean.includes("hướng tâm") || clean.includes("centripetal") || clean.includes("bán kính quỹ đạo")) {
         const r = dsL.length ? dsL[0].si : null, m = dsM.length ? dsM[0].si : null, v = dsV.length ? dsV[0].si : null;
         const mW = clean.match(/(\d+(?:\.\d+)?)\s*rad\/s/), mHz = clean.match(/(\d+(?:\.\d+)?)\s*(?:hz|vòng\/s)/);
         if (r) {
@@ -3096,14 +3253,14 @@
           }
         }
       }
-      if ((clean.includes("va chạm") || clean.includes("dính vào") || clean.includes("động lượng")) && dsM.length >= 2) {
+      if ((clean.includes("va chạm") || clean.includes("collision") || clean.includes("dính vào") || clean.includes("sticks") || clean.includes("động lượng") || clean.includes("momentum")) && dsM.length >= 2) {
         const m1 = dsM[0].si, m2 = dsM[1].si, v1 = dsV.length >= 1 ? dsV[0].si : 0;
-        const v2 = dsV.length >= 2 ? (clean.includes("ngược chiều") ? -Math.abs(dsV[1].si) : dsV[1].si) : 0;
+        const v2 = dsV.length >= 2 ? ((clean.includes("ngược chiều") || clean.includes("opposite")) ? -Math.abs(dsV[1].si) : dsV[1].si) : 0;
         hop.innerHTML = `<span class="badge-dang">DẠNG 14: BẢO TOÀN ĐỘNG LƯỢNG – VA CHẠM MỀM</span>
           <div class="ket-luan">v = (m₁v₁ + m₂v₂)/(m₁ + m₂) = <strong>${lamTron((m1 * v1 + m2 * v2) / (m1 + m2))} m/s</strong></div>`;
         return;
       }
-      if (clean.includes("bập bênh") || clean.includes("moment") || clean.includes("đòn bẩy") || clean.includes("cánh tay đòn")) {
+      if (clean.includes("bập bênh") || clean.includes("seesaw") || clean.includes("moment") || clean.includes("torque") || clean.includes("đòn bẩy") || clean.includes("lever") || clean.includes("pivot") || clean.includes("cánh tay đòn")) {
         if (dsF.length >= 2 && dsL.length >= 1) {
           const f1 = dsF[0].si, f2 = dsF[1].si, d1 = dsL[0].si;
           hop.innerHTML = `<span class="badge-dang">DẠNG 9: QUY TẮC MOMENT LỰC</span><div class="ket-luan">d₂ = (${f1}·${d1})/${f2} = <strong>${lamTron(f1 * d1 / f2)} m</strong></div>`;
@@ -3114,15 +3271,15 @@
           return;
         }
       }
-      if ((clean.includes("nghiêng") || clean.includes("dốc")) && clean.includes("ma sát") && dsGoc.length >= 1) {
-        const alpha = dsGoc[0], mMu = clean.match(/(?:ma sát|μ)[^0-9]{0,20}(\d+(?:\.\d+)?)/), mu = mMu ? parseFloat(mMu[1]) : 0;
+      if ((clean.includes("nghiêng") || clean.includes("dốc") || clean.includes("inclined") || clean.includes("ramp")) && (clean.includes("ma sát") || clean.includes("friction")) && dsGoc.length >= 1) {
+        const alpha = dsGoc[0], mMu = clean.match(/(?:ma sát|friction|μ)[^0-9]{0,20}(\d+(?:\.\d+)?)/), mu = mMu ? parseFloat(mMu[1]) : 0;
         const rad = sangRadian(alpha), a = g * (Math.sin(rad) - mu * Math.cos(rad)), L = dsL.length ? dsL[0].si : null;
         hop.innerHTML = `<span class="badge-dang">DẠNG 7: TRƯỢT MẶT PHẲNG NGHIÊNG (BÀI 20)</span>
           <div class="ket-luan">a = g(sin ${alpha}° − ${mu}·cos ${alpha}°) ≈ <strong>${lamTron(a)} m/s²</strong>${(L && a > 0) ? ` | t = √(2L/a) ≈ <strong>${lamTron(Math.sqrt(2 * L / a))} s</strong>` : ""}</div>`;
         return;
       }
-      if (clean.includes("ma sát") && dsM.length >= 1) {
-        const m = dsM[0].si, mMu = clean.match(/(?:hệ số ma sát|μ)[^0-9]{0,25}(\d+(?:\.\d+)?)/);
+      if ((clean.includes("ma sát") || clean.includes("friction")) && dsM.length >= 1) {
+        const m = dsM[0].si, mMu = clean.match(/(?:hệ số ma sát|coefficient of friction|friction|μ)[^0-9]{0,25}(\d+(?:\.\d+)?)/);
         if (mMu && dsF.length >= 1) {
           const mu = parseFloat(mMu[1]), F = dsF[0].si, Fms = mu * m * g;
           hop.innerHTML = `<span class="badge-dang">DẠNG 6: MA SÁT MẶT NGANG (BÀI 20)</span>
@@ -3131,7 +3288,7 @@
           return;
         }
       }
-      if ((clean.includes("động năng") || clean.includes("thế năng") || clean.includes("cơ năng")) && dsM.length >= 1) {
+      if ((clean.includes("động năng") || clean.includes("thế năng") || clean.includes("cơ năng") || clean.includes("mechanical energy") || clean.includes("kinetic energy") || clean.includes("potential energy")) && dsM.length >= 1) {
         const m = dsM[0].si, v1 = dsV.length ? dsV[0].si : 0, h1 = dsL.length ? dsL[0].si : 0;
         const wd = 0.5 * m * v1 * v1, wt = m * g * h1, W = wd + wt;
         hop.innerHTML = `<span class="badge-dang">DẠNG 12: ĐỘNG NĂNG, THẾ NĂNG & CƠ NĂNG</span>
@@ -3139,7 +3296,7 @@
           <div class="ket-luan">v chạm đất (h=0) ≈ <strong>${lamTron(Math.sqrt(2 * W / m))} m/s</strong> | h_max = <strong>${lamTron(W / (m * g))} m</strong></div>`;
         return;
       }
-      if (clean.includes("công suất") || clean.includes("tính công") || clean.includes("kéo thùng") || clean.includes("nâng ô tô")) {
+      if (clean.includes("công suất") || clean.includes("power") || clean.includes("tính công") || clean.includes("mechanical work") || clean.includes("kéo thùng") || clean.includes("lifts a") || clean.includes("nâng ô tô")) {
         const F = dsF.length ? dsF[0].si : (dsM.length ? dsM[0].si * g : null), d = dsL.length ? dsL[0].si : null, goc = dsGoc.length ? dsGoc[0] : 0, t = dsT.length ? dsT[0].si : null;
         if (F && d) {
           const A = F * d * Math.cos(sangRadian(goc));
@@ -3148,8 +3305,8 @@
           return;
         }
       }
-      if (dsV.length >= 1 && (clean.includes("gia tốc") || clean.includes("chậm dần") || clean.includes("nhanh dần") || clean.includes("dừng lại") || clean.includes("hãm phanh"))) {
-        const v0 = dsV[0].si, vt = dsV.length >= 2 ? dsV[1].si : (clean.includes("dừng") ? 0 : null), t = dsT.length ? dsT[0].si : null, s = dsL.length ? dsL[0].si : null;
+      if (dsV.length >= 1 && (clean.includes("gia tốc") || clean.includes("acceleration") || clean.includes("chậm dần") || clean.includes("decelerat") || clean.includes("nhanh dần") || clean.includes("dừng lại") || clean.includes("stop") || clean.includes("hãm phanh") || clean.includes("brak"))) {
+        const v0 = dsV[0].si, vt = dsV.length >= 2 ? dsV[1].si : ((clean.includes("dừng") || clean.includes("stop")) ? 0 : null), t = dsT.length ? dsT[0].si : null, s = dsL.length ? dsL[0].si : null;
         if (vt !== null && s) {
           const a = (vt * vt - v0 * v0) / (2 * s);
           hop.innerHTML = `<span class="badge-dang">DẠNG 2: CHUYỂN ĐỘNG THẲNG BĐĐ</span>
@@ -3163,7 +3320,7 @@
           return;
         }
       }
-      if (clean.includes("archimedes") || clean.includes("ác-si-mét") || clean.includes("lực đẩy")) {
+      if (clean.includes("archimedes") || clean.includes("ác-si-mét") || clean.includes("lực đẩy") || clean.includes("buoyan")) {
         const mRho = clean.match(/(\d+(?:\.\d+)?)\s*kg\/m/), mV = clean.match(/(\d+(?:\.\d+)?)\s*m(?:\^3|³)/);
         if (mV) {
           const rho = mRho ? parseFloat(mRho[1]) : 1000, V = parseFloat(mV[1]);
@@ -3171,7 +3328,7 @@
           return;
         }
       }
-      if (clean.includes("hiệu suất")) {
+      if (clean.includes("hiệu suất") || clean.includes("efficiency")) {
         const nums = (clean.match(/\d+(?:\.\d+)?/g) || []).map(Number);
         if (nums.length >= 2) {
           const ci = Math.min(nums[0], nums[1]), tp = Math.max(nums[0], nums[1]);
@@ -4014,7 +4171,7 @@
 
     // ================= 🤖 GIA SƯ HÓA HỌC 10 OFFLINE PRO (16 DẠNG) =================
     function hoa_napMau(loai) {
-      const mau = {
+      const mauVI = {
         tonghat: "Tổng số hạt proton, neutron và electron trong nguyên tử X là 58. Số hạt mang điện nhiều hơn số hạt không mang điện là 18. Xác định nguyên tố X.",
         tonghat_pt: "Nguyên tử của nguyên tố X có tổng số hạt cơ bản là 49, trong đó số hạt không mang điện bằng 53,125% số hạt mang điện. Xác định Z, N, A và nguyên tố X.",
         dongvi_tb: "Trong tự nhiên, chlorine có hai đồng vị bền là 35Cl chiếm 75,77% và 37Cl chiếm 24,23%. Tính nguyên tử khối trung bình của chlorine.",
@@ -4030,7 +4187,23 @@
         vanthoff: "Ở 20 độ C, tốc độ phản ứng là 0,05 mol/(L.min). Ở 30 độ C, tốc độ phản ứng là 0,15 mol/(L.min). Tính hệ số nhiệt độ Van't Hoff và tốc độ ở 40 độ C.",
         halide: "Hòa tan hoàn toàn 22,15 g hỗn hợp NaX và NaY (2 halogen kế tiếp) vào nước rồi cho tác dụng với AgNO3 dư thu được 43,05 g kết tủa. Xác định X và Y."
       };
-      document.getElementById("hoa_debai").value = mau[loai] || "";
+      const mauEN = {
+        tonghat: "The total number of protons, neutrons and electrons in atom X is 58. Charged particles exceed uncharged particles by 18. Identify element X.",
+        tonghat_pt: "An atom of element X has a total of 49 subatomic particles, where uncharged particles equal 53.125% of charged particles. Find Z, N, A and element X.",
+        dongvi_tb: "In nature, chlorine has two stable isotopes: 35Cl (75.77%) and 37Cl (24.23%). Calculate the average atomic mass of chlorine.",
+        dongvi_pt: "The average atomic mass of copper (Cu) is 63.546. Copper has 2 isotopes: 63Cu and 65Cu. Calculate the percentage abundance of each isotope.",
+        cauhinh: "Write the electron configuration, draw orbital boxes, and determine the periodic table position for element with Z = 17.",
+        "2nt": "Two elements A and B are consecutive in the same period of the periodic table and the sum of their atomic numbers is 25. Identify A, B and compare their properties.",
+        sosanh: "Rank the elements Ca, Mg, P, S in increasing order of electronegativity and atomic radius.",
+        lienket: "Using electronegativity, classify the bond type in NaCl and HCl.",
+        sooxh: "Determine the oxidation states of all elements in KMnO4.",
+        canbang: "Balance the redox chemical equation: NH3 + O2 -> NO + H2O",
+        enthalpy_f: "Calculate standard reaction enthalpy from standard formation enthalpies: CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)",
+        enthalpy_eb: "Calculate standard reaction enthalpy from bond energies: H2(g) + Cl2(g) -> 2HCl(g)",
+        vanthoff: "At 20 °C, the reaction rate is 0.05 mol/(L.min). At 30 °C, the rate is 0.15 mol/(L.min). Find the Van't Hoff coefficient and predict the rate at 40 °C.",
+        halide: "Dissolve 22.15 g of a mixture of NaX and NaY (2 consecutive halogens) in water and react with excess AgNO3 to get 43.05 g of precipitate. Identify X and Y."
+      };
+      document.getElementById("hoa_debai").value = (ngonNgu === "en" ? mauEN[loai] : mauVI[loai]) || "";
       hoa_giaiBaiDo();
     }
 
@@ -4041,7 +4214,7 @@
       const nums = (clean.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
 
       // 1. Enthalpy theo năng lượng liên kết
-      if ((low.includes("enthalpy") || low.includes("biến thiên")) && low.includes("năng lượng liên kết")) {
+      if ((low.includes("enthalpy") || low.includes("biến thiên")) && (low.includes("năng lượng liên kết") || low.includes("bond energ"))) {
         if (goc.includes("H2") && goc.includes("Cl2")) {
           document.getElementById("hoa_dh_mode").value = "eb";
           document.getElementById("hoa_eb_cd").value = "1*H-H, 1*Cl-Cl";
@@ -4061,7 +4234,7 @@
       }
 
       // 2. Enthalpy theo nhiệt tạo thành (tự đọc PTHH có trạng thái)
-      if ((low.includes("enthalpy") || low.includes("nhiệt tạo thành")) && (goc.includes("->") || goc.includes("→"))) {
+      if ((low.includes("enthalpy") || low.includes("nhiệt tạo thành") || low.includes("formation")) && (goc.includes("->") || goc.includes("→"))) {
         const mEq = goc.match(/([A-Za-z0-9()+\s.\/]+(?:->|→)[A-Za-z0-9()+\s.\/]+)/);
         if (mEq) {
           const [lSide, rSide] = mEq[1].split(/->|→/);
@@ -4084,7 +4257,7 @@
       }
 
       // 3. Cân bằng PTHH / Oxi hóa - khử
-      if (goc.includes("->") || goc.includes("→") || (low.includes("cân bằng") && goc.includes("="))) {
+      if (goc.includes("->") || goc.includes("→") || ((low.includes("cân bằng") || low.includes("balance")) && goc.includes("="))) {
         const idx = goc.indexOf(":");
         const eq = idx !== -1 ? goc.slice(idx + 1).trim() : goc;
         const res = hoa_canBangExact(eq);
@@ -4098,7 +4271,7 @@
 
       // 4. Bài toán 2 muối Halide + AgNO3
       if ((low.includes("halogen") || low.includes("nax") || low.includes("kx")) && low.includes("agno3") && nums.length >= 2) {
-        const dsGam = [...clean.matchAll(/(\d+(?:\.\d+)?)\s*g(?:am)? /g)].map(x => parseFloat(x[1]));
+        const dsGam = [...clean.matchAll(/(\d+(?:\.\d+)?)\s*g(?:am)?\b/g)].map(x => parseFloat(x[1]));
         const mM = dsGam.length >= 2 ? dsGam[0] : Math.min(nums[0], nums[nums.length - 1]);
         const mKT = dsGam.length >= 2 ? dsGam[1] : Math.max(nums[0], nums[nums.length - 1]);
         document.getElementById("hoa_hal_kl").value = low.includes("kx") ? "39" : "23";
@@ -4110,8 +4283,8 @@
       }
 
       // 5. Hệ số nhiệt độ Van't Hoff
-      if (low.includes("van't hoff") || low.includes("vant hoff") || (low.includes("tốc độ") && (low.includes("độ c") || low.includes("°c")))) {
-        const temps = [...clean.matchAll(/(\d+(?:\.\d+)?)\s*(?:độ\s*c|°c)/g)].map(x => parseFloat(x[1]));
+      if (low.includes("van't hoff") || low.includes("vant hoff") || ((low.includes("tốc độ") || low.includes("rate")) && (low.includes("độ c") || low.includes("°c") || low.includes("degrees c")))) {
+        const temps = [...clean.matchAll(/(\d+(?:\.\d+)?)\s*(?:độ\s*c|degrees?\s*c|°c)/g)].map(x => parseFloat(x[1]));
         const vs = [...clean.matchAll(/(\d+(?:\.\d+)?)\s*mol\//g)].map(x => parseFloat(x[1]));
         if (temps.length >= 2 && vs.length >= 2) {
           const gam = Math.pow(vs[1] / vs[0], 10 / (temps[1] - temps[0]));
@@ -4124,7 +4297,7 @@
       }
 
       // 6. Bài toán Tổng số hạt
-      if (low.includes("tổng số hạt")) {
+      if (low.includes("tổng số hạt") || (low.includes("total") && low.includes("particle")) || (low.includes("protons") && low.includes("neutrons") && low.includes("electrons"))) {
         if (clean.includes("%") && nums.length >= 2) {
           document.getElementById("hoa_hat_mode").value = "tongtyle";
           document.getElementById("hoa_h_s").value = nums[0];
@@ -4133,7 +4306,7 @@
           hop.innerHTML = `<span class="badge-dang">DẠNG 2: BÀI TOÁN TỔNG SỐ HẠT (TỈ LỆ %)</span>` + document.getElementById("hoa_hat_kq").innerHTML;
           return;
         }
-        if ((low.includes("nhiều hơn") || low.includes("hơn")) && nums.length >= 2) {
+        if ((low.includes("nhiều hơn") || low.includes("hơn") || low.includes("exceed") || low.includes("more than") || low.includes("difference")) && nums.length >= 2) {
           document.getElementById("hoa_hat_mode").value = "tonghieu";
           document.getElementById("hoa_h_s").value = nums[0];
           document.getElementById("hoa_h_d").value = nums[1];
@@ -4151,9 +4324,9 @@
       }
 
       // 7. Đồng vị & Nguyên tử khối trung bình
-      if (low.includes("đồng vị") || low.includes("nguyên tử khối trung bình")) {
+      if (low.includes("đồng vị") || low.includes("isotope") || low.includes("nguyên tử khối trung bình") || low.includes("average atomic mass")) {
         const pcts = [...clean.matchAll(/(\d+(?:\.\d+)?)\s*%/g)].map(x => parseFloat(x[1]));
-        const mAtb = clean.match(/(?:trung bình[^0-9]{0,25})(\d+(?:\.\d+)?)/);
+        const mAtb = clean.match(/(?:trung bình|average atomic mass|atomic mass)[^0-9]{0,25}(\d+(?:\.\d+)?)/);
         if (pcts.length >= 2) {
           const allA = nums.filter(x => !pcts.includes(x) && x >= 1 && x <= 260);
           if (allA.length >= pcts.length) {
@@ -4180,18 +4353,18 @@
       }
 
       // 8. Hai nguyên tố kế tiếp (chu kì / nhóm A)
-      if ((low.includes("kế tiếp") || low.includes("liên tiếp")) && (low.includes("điện tích hạt nhân") || low.includes("số hiệu")) && nums.length >= 1) {
+      if ((low.includes("kế tiếp") || low.includes("liên tiếp") || low.includes("consecutive")) && (low.includes("điện tích hạt nhân") || low.includes("số hiệu") || low.includes("atomic number")) && nums.length >= 1) {
         const sum = nums[nums.length - 1];
         document.getElementById("hoa_ss_mode").value = "2nt";
         document.getElementById("hoa_2nt_sum").value = sum;
-        document.getElementById("hoa_2nt_rel").value = low.includes("nhóm") ? "nhom" : "ck";
+        document.getElementById("hoa_2nt_rel").value = (low.includes("nhóm") || low.includes("group")) ? "nhom" : "ck";
         hoa_tinhSoSanh();
         hop.innerHTML = `<span class="badge-dang">DẠNG 7: HAI NGUYÊN TỐ KẾ TIẾP TRONG BẢNG TUẦN HOÀN</span>` + document.getElementById("hoa_ss_kq").innerHTML;
         return;
       }
 
       // 9. Xác định Số oxi hóa
-      if (low.includes("số oxi hóa") || low.includes("số oxi hoá")) {
+      if (low.includes("số oxi hóa") || low.includes("số oxi hoá") || low.includes("oxidation")) {
         const cands = goc.match(/\b([A-Z][a-z]?(?:\d+)?(?:\([A-Za-z0-9]+\)\d*|[A-Z][a-z]?\d*)+(?:\^?\d*[+-])?)\b/g) || [];
         if (cands.length) {
           const htmls = cands.map(c => {
@@ -4204,7 +4377,7 @@
       }
 
       // 10. Phân loại liên kết (hiệu độ âm điện)
-      if (low.includes("loại liên kết") || low.includes("liên kết ion") || low.includes("phân cực")) {
+      if (low.includes("loại liên kết") || low.includes("bond type") || low.includes("liên kết ion") || low.includes("phân cực") || low.includes("classify the bond")) {
         const cands = goc.match(/\b([A-Z][a-z]?\d*[A-Z][a-z]?\d*)\b/g) || [];
         const kqs = [];
         for (const f of cands) {
@@ -4226,7 +4399,7 @@
       }
 
       // 11. So sánh bán kính / độ âm điện
-      if (low.includes("sắp xếp") || low.includes("so sánh")) {
+      if (low.includes("sắp xếp") || low.includes("so sánh") || low.includes("rank") || low.includes("compare")) {
         const syms = (goc.match(/\b[A-Z][a-z]?\b/g) || []).filter(s => hoa_timNT(s));
         const uniq = [...new Set(syms)];
         if (uniq.length >= 2) {
@@ -4240,7 +4413,7 @@
 
       // 12. Cấu hình electron / Vị trí BTH từ Z = ...
       const mZ = clean.match(/z\s*=\s*(\d+)/);
-      if (mZ || low.includes("cấu hình electron") || low.includes("vị trí")) {
+      if (mZ || low.includes("cấu hình electron") || low.includes("electron config") || low.includes("vị trí") || low.includes("position")) {
         const target = mZ ? mZ[1] : ((goc.match(/\b[A-Z][a-z]?\b/g) || []).find(s => hoa_timNT(s)) || nums[0]);
         if (target && hoa_timNT(target)) {
           document.getElementById("hoa_ch_in").value = target;
@@ -4253,6 +4426,153 @@
 
       hop.innerHTML = `<strong>Chưa nhận diện đủ dữ kiện của đề Hóa học này.</strong><br>Mẹo: Hãy bấm thử 14 nút đề mẫu phía trên hoặc chọn trực tiếp công cụ theo từng Chương ở thanh menu nhé!`;
     }
+
+
+    // =========================================================================
+    // 🌓 UPDATE 2.0.0 BETA: SÁNG / TỐI (LIGHT/DARK) & TỐI ƯU 100% TIẾNG ANH
+    // =========================================================================
+    let cheDoToi = false;
+
+    function capNhatNutTheme() {
+      const btn = document.getElementById("btn-theme");
+      if (!btn) return;
+      if (ngonNgu === "en") {
+        btn.textContent = cheDoToi ? "☀️ Light" : "🌙 Dark";
+      } else {
+        btn.textContent = cheDoToi ? "☀️ Sáng" : "🌙 Tối";
+      }
+    }
+
+    function apDungCheDoMau(isDark) {
+      cheDoToi = !!isDark;
+      document.body.classList.toggle("dark", cheDoToi);
+      localStorage.setItem("a00_theme", cheDoToi ? "dark" : "light");
+      capNhatNutTheme();
+    }
+
+    function doiCheDoMau() {
+      apDungCheDoMau(!cheDoToi);
+    }
+
+    // Bộ dịch toàn diện 100% UI + Placeholder + Bảng + Lời giải từng bước (TreeWalker an toàn DOM)
+    const EN_PHRASES = [["VD: Một người thả một hòn bi từ trên cao xuống đất và đo được thời gian rơi là 3,1 s. Lấy g = 9,8 m/s². Tính độ cao, vận tốc chạm đất và quãng đường rơi trong 0,5 s cuối...", "e.g., A marble is dropped in free fall and takes 3.1 s to reach the ground (g = 9.8 m/s²). Find height, impact velocity, and distance in the last 0.5 s..."], ["VD: Tổng số hạt proton, neutron và electron trong nguyên tử X là 58. Số hạt mang điện nhiều hơn số hạt không mang điện là 18. Xác định X...", "e.g., Total protons, neutrons and electrons in atom X is 58. Charged particles exceed uncharged ones by 18. Identify element X..."], ["Quy luật: Trong 1 chu kì (trái → phải): R giảm, χ và tính phi kim tăng. Trong 1 nhóm A (trên → dưới): R và tính kim loại tăng, χ giảm.", "Trend: Across a period (left → right): R decreases, χ & nonmetallic character increase. Down a group A: R & metallic character increase, χ decreases."], ["Dán đề bài Toán 10 vào đây (VD: Cho A(2; 1), B(-2; 5), C(-5; 2). Tính diện tích, trọng tâm và trực tâm H...)", "Paste a Grade 10 Math problem here (e.g., Given A(2; 1), B(-2; 5), C(-5; 2). Find area, centroid and orthocenter H...)"], ["Mẹo: Hãy bấm thử 14 nút đề mẫu phía trên hoặc chọn trực tiếp công cụ theo từng Chương ở thanh menu nhé!", "Tip: Try the 14 sample buttons above or select a Chapter tool directly from the menu!"], ["Vì 0,4 ≤ |Δχ| < 1,7 nên cặp electron dùng chung bị hút lệch về phía nguyên tử có độ âm điện lớn hơn là", "Since 0.4 ≤ |Δχ| < 1.7, the shared pair shifts toward the more electronegative atom:"], ["0 ≤ |Δχ| < 0,4: CHT không phân cực | 0,4 ≤ |Δχ| < 1,7: CHT phân cực | |Δχ| ≥ 1,7: Liên kết ion.", "0 ≤ |Δχ| < 0.4: Nonpolar covalent | 0.4 ≤ |Δχ| < 1.7: Polar covalent | |Δχ| ≥ 1.7: Ionic bond."], ["Phương trình chưa đủ chất hoặc có vô số cách cân bằng độc lập. Kiểm tra lại công thức 2 vế!", "Equation is underdetermined or missing species. Check both sides!"], ["Biết 2Z+N và hiệu (2Z−N), hoặc tỉ lệ % hạt không mang điện, hoặc chỉ biết tổng hạt S ≤ 82.", "Given 2Z+N & difference (2Z−N), neutron %, or only total S ≤ 82."], ["Số liệu không khớp với cặp 2 halogen kế tiếp nào. Kiểm tra lại khối lượng muối và kết tủa!", "Values do not match any consecutive halogen pair. Check salt & precipitate masses!"], ["Nhập các số cách nhau bằng dấu phẩy hoặc dấu cách (số thập phân dùng dấu chấm, VD: 7.5):", "Enter numbers separated by commas or spaces (use dot for decimals, e.g., 7.5):"], ["Vì 0 ≤ |Δχ| < 0,4 nên cặp electron dùng chung hầu như không lệch về phía nguyên tử nào.", "Since 0 ≤ |Δχ| < 0.4, the shared electron pair is evenly distributed."], ["(tự tra Bảng 12.2: H-H, Cl-Cl, H-Cl, C-C, C=C, C#C, C-H, C=O, O=O, N#N, N-H, O-H) hoặc", "(auto-lookup Table 12.2: H-H, Cl-Cl, H-Cl, C-C, C=C, C#C, C-H, C=O, O=O, N#N, N-H, O-H) or"], ["Công thức chưa đúng định dạng (nhớ viết hoa chữ cái đầu nguyên tố, VD: NaCl, Ca(OH)2).", "Invalid formula syntax (capitalize element symbols, e.g., NaCl, Ca(OH)2)."], ["Máy bay thả hàng, ném vật từ độ cao H → thời gian rơi, tầm xa L, vận tốc chạm đất.", "Plane drop, launch from height H → fall time, range L, impact speed."], ["Tạo liên kết hydrogen mạnh giữa các phân tử H₂O → nhiệt độ sôi 100°C, nước đá nổi.", "Strong H-bonding between H₂O molecules → bp 100°C, ice floats."], ["Nhập 3 trong 4 đại lượng (T₁, T₂, γ, tỉ lệ v₂/v₁) — hoặc nhập cả v₁, v₂ để tính:", "Enter 3 of 4 quantities (T₁, T₂, γ, ratio v₂/v₁) — or enter both v₁, v₂ to solve:"], ["Công thức: F_đh = k · |Δl| = k · |l − l₀|. Khi treo vật cân bằng: k·|Δl| = m·g.", "Formula: F_el = k · |Δl| = k · |l − l₀|. At equilibrium when hanging a mass: k·|Δl| = m·g."], ["Tính độ cao h, thời gian t, vận tốc chạm đất & quãng đường trong Δt giây cuối.", "Find height h, fall time t, impact velocity & distance in last Δt seconds."], ["Nhập số hiệu nguyên tử Z (1 → 36) hoặc kí hiệu nguyên tố (VD: 17, Cl, Fe, Cu):", "Enter atomic number Z (1–36) or symbol (e.g., 17, Cl, Fe, Cu):"], ["Có công thức viết chưa đúng (nhớ viết đúng chữ hoa/thường như Fe, Cl, Mn, Na).", "Invalid formula detected (check capitalization like Fe, Cl, Mn, Na)."], ["Không cân bằng được với hệ số dương. Kiểm tra lại sản phẩm hoặc chất tham gia!", "Cannot balance with positive integers. Check reactants and products!"], ["có độ âm điện rất lớn, không xét oxide/hydroxide hóa trị cao nhất theo nhóm).", "has extreme electronegativity; no standard group-valence oxide/hydroxide)."], ["Biết Ā và A₁, A₂ (như bài Cu 63,546) hoặc biết Ā, A₁, x₁% (như bài V 50,94).", "Given Ā and A₁, A₂ (e.g., Cu 63.546) or Ā, A₁, x₁% (e.g., V 50.94)."], ["KHÔNG có liên kết hydrogen (giữa các phân tử chỉ có tương tác van der Waals)", "NO hydrogen bonding (only van der Waals forces)"], ["Vui lòng nhập Z từ 1 đến 36 hoặc kí hiệu nguyên tố (VD: 14, Si, Cl, Fe, Cu).", "Please enter Z (1–36) or symbol (e.g., 14, Si, Cl, Fe, Cu)."], ["Nhập 2 nguyên tố hợp lệ có độ âm điện trong Bảng 6.2 (VD: Na và Cl, H và O).", "Enter 2 valid elements from Table 6.2 (e.g., Na & Cl, H & O)."], ["Ý nghĩa Bảng tuần hoàn: Vị trí ↔ Cấu hình ↔ Oxide & Hydroxide (Bài 5, 7, 8)", "Periodic Table: Position ↔ Config ↔ Oxides & Hydroxides (Lessons 5, 7, 8)"], ["Cạnh, góc, nhận dạng tam giác, diện tích, trọng tâm G, trực tâm H, đỉnh D.", "Sides, angles, triangle type, area, centroid G, orthocenter H, vertex D."], ["Công thức chưa hợp lệ (nhớ viết hoa chữ đầu nguyên tố, VD: KMnO4, SO4^2-).", "Invalid formula (capitalize element symbols, e.g., KMnO4, SO4^2-)."], ["Nhập các phần tử cách nhau bằng dấu phẩy hoặc chấm phẩy (VD: 1, 2, 3, 6).", "Enter elements separated by commas or semicolons (e.g., 1, 2, 3, 6)."], ["\"P khi và chỉ khi Q\" (điều kiện cần và đủ). Đúng khi cả 2 chiều đều đúng.", "\"P if and only if Q\" (necessary & sufficient). True when both directions are true."], ["Công thức Lewis, Liên kết σ–π, Xen phủ AO & Liên kết Hydrogen (Bài 10–13)", "Lewis Structure, σ–π Bonds, Orbital Overlap & H-Bonding"], ["Chọn phân tử chuẩn SGK hoặc gõ công thức (VD: CO2, NH3, C2H4, C2H2, H2O):", "Pick a textbook molecule or type formula (e.g., CO2, NH3, C2H4, C2H2, H2O):"], ["Xe/tàu/ca nô xuôi dòng, ngược dòng, qua sông vuông góc, máy bay gặp gió.", "Boats downstream/upstream, crossing perpendicularly, planes in wind."], ["Viết cấu hình e, sơ đồ AO, số e độc thân, kim loại/phi kim cho Z = 1–36.", "Write e⁻ config, orbital boxes, unpaired e⁻, metal/nonmetal for Z = 1–36."], ["14. Biến thiên Enthalpy Δ_r H° theo năng lượng liên kết E_b (Bảng 12.2):", "14. Standard Enthalpy Δ_r H° from Bond Energies E_b (Table 12.2):"], ["Trường hợp đặc biệt (X là F, Y là Cl — vì AgF tan, chỉ có AgCl kết tủa):", "Special case (X = F, Y = Cl — AgF is soluble, only AgCl precipitates):"], ["Tính Phân tử khối (M), Số mol (n), Khối lượng, Thể tích (đkc) & Nồng độ", "Molar Mass (M), Moles (n), Mass, Gas Volume (STP) & Concentration"], ["Bài toán 2 muối Halide (NaX, NaY hoặc KX, KY) + AgNO₃ dư (Câu 6 tr.118)", "Two Halide Salts (NaX, NaY or KX, KY) + Excess AgNO₃"], ["Tạo liên kết hydrogen mạnh (H−F···H−F) nên nhiệt độ sôi cao bất thường.", "Strong H-bonding (H−F···H−F) causes anomalously high boiling point."], ["Liên kết CHT không cực, CHT phân cực, Liên kết ion (Bảng 6.2 & 12.1).", "Nonpolar covalent, polar covalent, ionic bonds (Tables 6.2 & 12.1)."], ["So sánh tính chất tuần hoàn & Bài toán 2 nguyên tố kế tiếp (Bài 6, 9)", "Periodic Trends & Two Consecutive Elements (Lessons 6, 9)"], ["Kim loại chuyển tiếp (nhóm B) — thường có nhiều số oxi hóa khác nhau.", "Transition metal (Group B) — typically exhibits multiple oxidation states."], ["C=O phân cực nhưng cấu tạo thẳng triệt tiêu → phân tử không phân cực.", "C=O bonds are polar, but linear geometry cancels dipoles → nonpolar."], ["trong bảng SGK. Hãy nhập trực tiếp dạng hệ_số:giá_trị (VD: 1:-285.8).", "not in textbook table. Enter directly as coef:value (e.g., 1:-285.8)."], ["Quy đổi Mol – Khối lượng – Thể tích khí (đkc 24,79 L/mol) – Nồng độ:", "Convert Moles – Mass – Gas Volume (24.79 L/mol) – Concentration:"], ["Tính Nhiệt lượng tỏa/thu theo số mol, khối lượng hoặc thể tích (đkc)", "Compute heat released/absorbed from moles, mass, or gas volume (STP)"], ["Chỉ nguyên tử H gắn với O tạo liên kết hydrogen (H gắn C không tạo).", "Only the H bonded to O forms H-bonds (C−H hydrogens do not)."], ["Góc nghiêng α, ma sát μ, chiều dài dốc L → gia tốc a & thời gian t.", "Incline angle α, friction μ, ramp length L → acceleration a & time t."], ["Vui lòng nhập công thức phân tử hoặc ion (VD: H2SO4, KMnO4, NH4+).", "Please enter a formula or ion (e.g., H2SO4, KMnO4, NH4+)."], ["Vui lòng nhập Z (1–36) hoặc kí hiệu nguyên tố (VD: S, Al, Ca, Cl).", "Please enter Z (1–36) or symbol (e.g., S, Al, Ca, Cl)."], ["Nhóm Halogen (VIIA) & Bài toán Muối Halide (Chương 7 – Bài 21–23)", "Halogens (Group VIIA) & Halide Salts (Ch. 7 – Lessons 21–23)"], ["So sánh & Sắp xếp dãy nguyên tố (Bán kính R, Độ âm điện χ, KL/PK)", "Compare & Rank Elements (Radius R, Electronegativity χ, Metal/Nonmetal)"], ["Tìm 2 nguyên tố kế tiếp (trong chu kì hoặc nhóm A) biết Z_A + Z_B", "Find 2 consecutive elements (period or group A) given Z_A + Z_B"], ["Theo Nhiệt tạo thành chuẩn (Bảng 17.1): ΣΔ_f H°(sp) − ΣΔ_f H°(cđ)", "From Standard Formation Enthalpy (Table 17.1): ΣΔ_f H°(prod) − ΣΔ_f H°(react)"], ["Lưu ý dấu: vận tốc đi ngược chiều dương thì nhập số âm (VD: -3).", "Sign note: enter a negative number for velocity in the opposite direction (e.g., -3)."], ["1 góc nâng, 2 góc nâng từ 2 vị trí, và cột ăng-ten trên nóc nhà.", "1 elevation angle, 2 angles from 2 positions, and rooftop antenna."], ["13. Biến thiên Enthalpy Δ_r H° theo nhiệt tạo thành (Bảng 17.1):", "13. Standard Enthalpy Δ_r H° from Formation Enthalpies (Table 17.1):"], ["Không có liên kết H nên t_s = −60,75°C (thấp hơn H₂O rất nhiều).", "No H-bonding → bp −60.75°C (much lower than H₂O)."], ["Nhảy xa, bắn bi góc α → tầm cao H, thời gian lên/bay, tầm xa L.", "Long jump, launch at angle α → max height H, flight time, range L."], ["Xác định ô, chu kì, nhóm, oxide cao nhất & hydroxide tương ứng.", "Determine cell, period, group, highest oxide & corresponding hydroxide."], ["Nhập Z (1 → 36) hoặc kí hiệu nguyên tố (VD: 16, S, Al, Ca, Cl):", "Enter Z (1–36) or element symbol (e.g., 16, S, Al, Ca, Cl):"], ["Phân loại Liên kết theo hiệu độ âm điện |Δχ| (Bảng 6.2 & 12.1)", "Bond Classification by Electronegativity Difference |Δχ|"], ["Cân bằng PTHH & Phân tích Oxi hóa – Khử (Thăng bằng electron)", "Chemical Equation Balancer & Redox Analysis"], ["Theo Năng lượng liên kết E_b (Bảng 12.2): ΣE_b(cđ) − ΣE_b(sp)", "From Bond Energies E_b (Table 12.2): ΣE_b(react) − ΣE_b(prod)"], ["CÓ khả năng tạo liên kết hydrogen (chứa nhóm −OH / −NH / H−F)", "CAN form hydrogen bonds (contains −OH / −NH / H−F)"], ["Nhập công thức phân tử hoặc ion (ion ghi điện tích cuối, VD:", "Enter molecular or ion formula (write charge at end, e.g.,"], ["Tổng, hiệu, tích vô hướng, góc và xét vuông góc/cùng phương.", "Sum, difference, dot product, angle & perpendicular/collinear check."], ["Nhập 2 đến 6 nguyên tố (kí hiệu hoặc Z, cách nhau dấu phẩy):", "Enter 2 to 6 elements (symbols or Z, comma-separated):"], ["Liên kết C−Cl phân cực nhưng phân tử đối xứng nên không cực.", "C−Cl bonds are polar, but tetrahedral symmetry cancels polarity."], ["Chọn 1 phân tử mẫu hoặc nhập công thức (VD: CO2, C2H4, NH3).", "Select a sample molecule or enter a formula (e.g., CO2, C2H4, NH3)."], ["Để trống đúng 2 ô chưa biết (đơn vị vận tốc chọn bên dưới):", "Leave exactly 2 unknown fields blank (select velocity unit below):"], ["Bán kính r, chu kì T / tần số f / tốc độ v → ω, a_ht, F_ht.", "Radius r, period T / frequency f / speed v → ω, a_c, F_c."], ["16. Halogen, Muối Halide + AgNO₃ & Muối biển/Khử trùng Cl₂:", "16. Halogens & Halide Salts + AgNO₃:"], ["Các ràng buộc ax + by (≤ / ≥) c (bỏ trống dòng không dùng):", "Constraints ax + by (≤ / ≥) c (leave unused rows blank):"], ["Tổng số hạt S = 2Z + N & Hiệu (mang điện − không mang điện)", "Total S = 2Z + N & Difference (charged − uncharged)"], ["Tìm p, n, e, số khối A từ điện tích hạt nhân hoặc kí hiệu.", "Find p, n, e, mass number A from nuclear charge or notation."], ["Tự tính số oxi hóa của mọi nguyên tố trong hợp chất & ion.", "Auto-compute oxidation numbers in compounds & ions."], ["Thành phần nguyên tử & Giải bài toán Tổng số hạt (Bài 1–2)", "Atomic Composition & Total Particles Solver (Lessons 1–2)"], ["Vô nghiệm (v₀² + 2ad < 0). Kiểm tra lại dấu của gia tốc a.", "No real solution (v₀² + 2ad < 0). Check sign of a."], ["Nhập phương trình cần cân bằng (VD: NH3 + O2 -> NO + H2O).", "Enter an equation to balance (e.g., NH3 + O2 -> NO + H2O)."], ["📚 Xem danh sách 16 dạng bài Gia sư Toán Offline giải được", "📚 View all 16 problem types supported by Offline Math Tutor"], ["A = F·s·cos α hoặc nâng khối lượng m lên cao h (A = mgh).", "A = F·s·cos α or lifting mass m to height h (A = mgh)."], ["10. Công thức Lewis, số liên kết σ–π & Liên kết Hydrogen:", "10. Lewis Structure, σ–π Bonds & Hydrogen Bonding:"], ["Khí hiếm (hầu như không tạo hợp chất ở điều kiện thường).", "Noble gas (generally unreactive at normal conditions)."], ["Ví dụ điển hình về liên kết cộng hóa trị kiểu cho – nhận.", "Classic example of a coordinate covalent bond."], ["Vui lòng nhập hoặc dán đề bài Hóa học 10 vào ô phía trên.", "Please type or paste a Grade 10 Chemistry problem above."], ["Tính v_tb, hệ số γ, tốc độ ở T₂ hoặc nhiệt độ cần chỉnh.", "Compute average rate, γ, rate at T₂ or required temperature."], ["Bất phương trình bậc nhất hai ẩn: ax + by (≤, <, ≥, >) c", "Linear Inequality in Two Variables: ax + by (≤, <, ≥, >) c"], ["Mặt phẳng tọa độ Oxy (Trung điểm, Trọng tâm, Trực tâm H)", "Oxy Coordinate Plane (Midpoint, Centroid, Orthocenter H)"], ["Tốc độ phản ứng & Quy tắc Van't Hoff (Chương 6 – Bài 19)", "Reaction Rate & Van't Hoff Rule (Ch. 6 – Lesson 19)"], ["Sự rơi tự do (Bài 10 — có tính quãng đường Δt giây cuối)", "Free fall (Lesson 10 — includes last Δt s distance)"], ["Tạo liên kết hydrogen (N−H···N), tan rất tốt trong nước.", "Forms H-bonds (N−H···N), highly water-soluble."], ["Vui lòng nhập hoặc dán đề bài Vật lí 10 vào ô phía trên.", "Please type or paste a Grade 10 Physics problem above."], ["📚 Xem 16 dạng bài Gia sư Hóa Học 10 giải được (Offline)", "📚 View all 16 problem types supported by Offline Chemistry Tutor"], ["Biết chu vi & diện tích, hoặc dài hơn rộng & diện tích.", "Given perimeter & area, or length-width difference & area."], ["p = mv, xung lượng F·Δt, va chạm dính nhau tìm v chung.", "p = mv, impulse F·Δt, perfectly inelastic collision final velocity."], ["Nhập công thức hóa học (hỗ trợ ngoặc & muối ngậm nước):", "Enter chemical formula (supports parentheses & hydrates):"], ["Vui lòng nhập công thức hóa học (VD: H2SO4, Al2(SO4)3).", "Please enter a chemical formula (e.g., H2SO4, Al2(SO4)3)."], ["📚 Xem 16 dạng bài Gia sư Vật Lí 10 giải được (Offline)", "📚 View all 16 problem types supported by Offline Physics Tutor"], ["Tính F_A = ρ·g·V khi biết khối lượng riêng & thể tích.", "Compute F_A = ρ·g·V from fluid density & submerged volume."], ["Biết Ā, A₁ và % đồng vị 1 → Tìm số khối đồng vị 2 (A₂)", "Given Ā, A₁ & % of isotope 1 → Find mass number A₂"], ["Bảng tổng hợp & Nhận biết nhanh Halogen (F, Cl, Br, I)", "Halogens (F, Cl, Br, I) Summary & Identification Table"], ["nhận electron tạo anion — hút nhau bằng lực tĩnh điện.", "gains e⁻ to form an anion — held by electrostatic attraction."], ["Hãy để trống đúng 1 đại lượng cần tìm (v₂, γ hoặc T₂).", "Leave exactly 1 target blank (v₂, γ, or T₂)."], ["Gõ -oo cho âm vô cực (−∞), +oo cho dương vô cực (+∞).", "Type -oo for negative infinity (−∞), +oo for positive infinity (+∞)."], ["Hỗ trợ cả quãng đường lẫn vận tốc (km/h) + thời gian.", "Supports both distances and speeds (km/h) + travel time."], ["Tổng hợp lực, Định luật 2 Newton & Lực đẩy Archimedes", "Force Composition, Newton's 2nd Law & Buoyancy"], ["Biết 1 GTLG (sin, cos, tan, cot) → Tìm 3 GTLG còn lại", "Given 1 trig value → Find the other 3"], ["Lực đẩy Archimedes (F_A = ρ·g·V) & Trọng lượng P = mg", "Archimedes Buoyancy (F_A = ρ·g·V) & Weight P = mg"], ["Khối lượng riêng (ρ = m/V) & Áp suất bề mặt (p = F/S)", "Density (ρ = m/V) & Surface pressure (p = F/S)"], ["Tính nguyên tử khối trung bình Ā từ danh sách đồng vị", "Calculate average atomic mass Ā from isotope list"], ["Hệ số nhiệt độ Van't Hoff: v₂ / v₁ = γ^((T₂ − T₁)/10)", "Van't Hoff Temp. Coefficient: v₂ / v₁ = γ^((T₂ − T₁)/10)"], ["DẠNG 14: ENTHALPY THEO NĂNG LƯỢNG LIÊN KẾT (CHƯƠNG 5)", "TYPE 14: ENTHALPY FROM BOND ENERGIES"], ["Tính W_đ, W_t, W, vận tốc chạm đất & độ cao cực đại.", "Compute KE, PE, total E, impact velocity & max height."], ["Cấu hình Electron & Biểu diễn Ô Orbital (AO) (Bài 3)", "Electron Configuration & Orbital Diagrams (Lesson 3)"], ["Nhập góc α (0° ≤ α ≤ 180°) → Tính sin, cos, tan, cot", "Enter angle α (0° ≤ α ≤ 180°) → Compute sin, cos, tan, cot"], ["Bảng tần số dạng giá_trị:tần_số (VD: 1:3, 2:5, 3:15)", "Frequency table value:freq (e.g., 1:3, 2:5, 3:15)"], ["Tổng hợp 2 lực F₁, F₂ & Định luật 2 Newton (a = F/m)", "Resultant of F₁, F₂ & Newton's 2nd Law (a = F/m)"], ["Tốc độ trung bình: v_tb = ±(1/a)·(C₂ − C₁)/(t₂ − t₁)", "Average rate: v_avg = ±(1/a)·(C₂ − C₁)/(t₂ − t₁)"], ["Định luật tác dụng khối lượng: v = k · C_A^a · C_B^b", "Rate Law: v = k · C_A^a · C_B^b"], ["Cạnh phải > 0 và góc xen giữa phải thuộc (0°; 180°).", "Sides must be > 0 and included angle in (0°; 180°)."], ["𝒫 = A/t = F·v (kéo nước giếng, thang máy, động cơ).", "𝒫 = A/t = F·v (lifting water, elevators, engines)."], ["Tìm A, B khi biết tổng Z_A + Z_B (như Câu 6 tr.47).", "Find A, B given Z_A + Z_B (e.g., Ex. 6 p.47)."], ["Hệ BPT bậc nhất hai ẩn & Tìm GTLN, GTNN của F(x; y)", "System of Linear Inequalities & Max/Min of F(x; y)"], ["Công cơ học, Công suất & Hiệu suất (Bài 23, 24, 27)", "Mechanical Work, Power & Efficiency (Lessons 23, 24, 27)"], ["Quy tắc cân bằng đòn bẩy / bập bênh (F₁·d₁ = F₂·d₂)", "Lever / Seesaw Equilibrium (F₁·d₁ = F₂·d₂)"], ["Động lượng & Xung lượng của lực (F·Δt = m(v₂ − v₁))", "Momentum & Impulse (F·Δt = m(v₂ − v₁))"], ["Nhập ít nhất 2 nguyên tố hợp lệ (VD: Ca, Mg, P, S).", "Enter at least 2 valid elements (e.g., Ca, Mg, P, S)."], ["Nhập các số cách nhau bằng dấu phẩy hoặc dấu cách:", "Enter numbers separated by commas or spaces:"], ["15. Tốc độ trung bình & Hệ số nhiệt độ Van't Hoff:", "15. Average Reaction Rate & Van't Hoff Coefficient:"], ["Động năng, Thế năng & Bảo toàn Cơ năng (Bài 25–26)", "Kinetic, Potential & Mechanical Energy Conservation (Lessons 25–26)"], ["Biến dạng đàn hồi lò xo — Định luật Hooke (Bài 33)", "Elastic Spring Deformation — Hooke's Law (Lesson 33)"], ["Biểu thức cần tìm GTLN / GTNN: F(x; y) = p·x + q·y", "Objective function for Max / Min: F(x; y) = p·x + q·y"], ["Cho ā = a ± d → Đánh giá sai số & Tự động quy tròn", "Given ā = a ± d → Error analysis & Auto-rounding"], ["Nhập giá trị các lần đo (cách nhau dấu phẩy/cách):", "Enter trial values (comma or space separated):"], ["DẠNG 5: DỰ BÁO VỊ TRÍ TÂM BÃO TRÊN Oxy (SGK TR.64)", "TYPE 5: STORM CENTER FORECAST IN Oxy"], ["DẠNG 2: TỔNG SỐ HẠT (ĐIỀU KIỆN BỀN 1 ≤ N/Z ≤ 1,52)", "TYPE 2: TOTAL PARTICLES (STABILITY 1 ≤ N/Z ≤ 1.52)"], ["DẠNG 7: HAI NGUYÊN TỐ KẾ TIẾP TRONG BẢNG TUẦN HOÀN", "TYPE 7: TWO CONSECUTIVE PERIODIC ELEMENTS"], ["DẠNG 13: ENTHALPY THEO NHIỆT TẠO THÀNH (BẢNG 17.1)", "TYPE 13: ENTHALPY FROM FORMATION ENTHALPIES"], ["Bước 3 (Trung điểm, Trọng tâm G & Hình bình hành):", "Step 3 (Midpoint, Centroid G & Parallelogram):"], ["Tự sắp xếp và giải thích theo quy luật tuần hoàn.", "Auto-rank and explain via periodic trends."], ["Giá trị lượng giác của góc từ 0° đến 180° (Bài 5)", "Trigonometric Values for Angles 0°–180° (Lesson 5)"], ["Bài toán Động lực học có Ma sát (Bài 18 & Bài 20)", "Dynamics with Friction (Lessons 18 & 20)"], ["Chuyển động thẳng biến đổi đều (Nhập 3 trong 5 ô)", "Uniformly accelerated linear motion (Enter 3 of 5)"], ["Phép đo trực tiếp (nhiều lần đo + sai số dụng cụ)", "Direct measurement (trials + instrument error)"], ["Kéo / Đẩy vật trên mặt phẳng ngang (có góc kéo β)", "Pull / Push on horizontal surface (pull angle β)"], ["Biết Ā và A₁, A₂ → Tìm % số nguyên tử mỗi đồng vị", "Given Ā and A₁, A₂ → Find % abundance of each isotope"], ["DẠNG 5: CHUYỂN ĐỘNG THẲNG ĐỀU TRÊN Oxy (BÀI 4.19)", "TYPE 5: UNIFORM MOTION IN Oxy"], ["DẠNG 12: CÂN BẰNG PTHH & OXI HÓA – KHỬ (CHƯƠNG 4)", "TYPE 12: EQUATION BALANCER & REDOX"], ["Phân tử đối xứng không phân cực, t_s = −161,58°C.", "Symmetric nonpolar molecule, bp −161.58°C."], ["gồm NH₄⁺ (N = −3) và NO₃⁻ (N = +5); trung bình +1", "has NH₄⁺ (N = −3) & NO₃⁻ (N = +5); average +1"], ["Nhập khối lượng 2 muối và khối lượng kết tủa > 0.", "Enter salt mixture mass and precipitate mass > 0."], ["(chú ý viết đúng chữ hoa/thường như Fe, Cl, Mn):", "(mind capitalization like Fe, Cl, Mn):"], ["8. So sánh Bán kính R, Độ âm điện χ, Tính KL/PK:", "8. Compare Radius R, Electronegativity χ, Metallic/Nonmetallic:"], ["Cân bằng tự động, chỉ rõ chất khử, chất oxi hóa.", "Auto-balances equations, identifies reducing & oxidizing agents."], ["Thực hành tính Sai số phép đo (Bài 3 – Chương I)", "Lab Measurement Error Analysis (Lesson 3 – Ch. I)"], ["Moment lực, Ngẫu lực & Cân bằng vật rắn (Bài 21)", "Torque, Force Couple & Rigid Body Equilibrium (Lesson 21)"], ["Động lượng, Xung lượng & Va chạm mềm (Bài 28–29)", "Momentum, Impulse & Inelastic Collision (Lessons 28–29)"], ["Chuyển động tròn đều & Lực hướng tâm (Bài 31–32)", "Uniform Circular Motion & Centripetal Force (Lessons 31–32)"], ["Nhập thử mệnh đề toán học để lập phủ định nhanh:", "Build a math statement for quick negation:"], ["DẠNG 14: THUẾ THU NHẬP CÁ NHÂN 7 BẬC (SGK TR.95)", "TYPE 14: 7-BRACKET PERSONAL INCOME TAX"], ["Bước 4 (Trực tâm H — AH⃗·BC⃗ = 0 & BH⃗·AC⃗ = 0):", "Step 4 (Orthocenter H — AH⃗·BC⃗ = 0 & BH⃗·AC⃗ = 0):"], ["Đẩy/kéo vật có hệ số ma sát μ, hãm phanh tìm μ.", "Push/pull with friction μ, braking to find μ."], ["Xác định Số oxi hóa theo 4 quy tắc SGK (Bài 15)", "Determine Oxidation States via 4 Textbook Rules (Lesson 15)"], ["Tính Công (A = F·d·cos α) & Công suất (𝒫 = A/t)", "Compute Work (A = F·d·cos α) & Power (𝒫 = A/t)"], ["Áp suất chất lỏng (Δp = ρ·g·h ; p = p₀ + ρ·g·h)", "Hydrostatic pressure (Δp = ρ·g·h ; p = p₀ + ρ·g·h)"], ["Trường hợp cả 2 muối đều tạo kết tủa với AgNO₃:", "Case where both salts precipitate with AgNO₃:"], ["3 số này không thỏa mãn bất đẳng thức tam giác.", "These 3 lengths do not satisfy the triangle inequality."], ["Nhập dạng giá_trị:tần_số (VD: 1:3, 2:5, 3:15):", "Enter as value:frequency (e.g., 1:3, 2:5, 3:15):"], ["3 cạnh, 2 cạnh + góc xen giữa, 1 cạnh + 2 góc.", "3 sides, 2 sides + included angle, or 1 side + 2 angles."], ["Tăng tốc, hãm phanh dừng lại, tính a, t, v, s.", "Accelerating, braking to a stop, finding a, t, v, s."], ["Tính Hiệu suất H = (Có ích / Toàn phần) × 100%", "Compute Efficiency H = (Useful / Total) × 100%"], ["DẠNG 7: HAI TÀU CHẠY 2 HƯỚNG (VẬN TỐC + CÔSIN)", "TYPE 7: TWO SHIPS (SPEED + COSINE LAW)"], ["DẠNG 3: NGUYÊN TỬ KHỐI TRUNG BÌNH Ā (CHƯƠNG 1)", "TYPE 3: AVERAGE ATOMIC MASS Ā"], ["DẠNG 5–6: CẤU HÌNH ELECTRON, Ô AO & VỊ TRÍ BTH", "TYPE 5–6: ELECTRON CONFIG, ORBITALS & PERIODIC POS."], ["DẠNG 8: SO SÁNH TÍNH CHẤT TUẦN HOÀN (CHƯƠNG 2)", "TYPE 8: PERIODIC TRENDS COMPARISON"], ["Bước 2 (Tính chất, Chu vi, Diện tích & 3 góc):", "Step 2 (Properties, Perimeter, Area & 3 Angles):"], ["Áp dụng 4 quy tắc xác định số oxi hóa (Bài 15)", "Using the 4 oxidation-state rules"], ["Phân tích Oxi hóa – Khử (Thăng bằng electron):", "Redox Analysis (Electron Balance):"], ["Vui lòng nhập hoặc dán đề bài vào ô phía trên.", "Please type or paste a math problem above."], ["Cạnh phải > 0 và tổng 2 góc phải nhỏ hơn 180°.", "Side must be > 0 and sum of 2 angles < 180°."], ["Hãy dùng dấu -> hoặc = giữa 2 vế phương trình.", "Use -> or = between the two sides of the equation."], ["Bạn hãy bấm thử 12 đề mẫu ở trên hoặc xem mục", "Try tapping one of the 12 sample problems above or open"], ["Chưa nhận diện đủ dữ kiện của đề Hóa học này.", "Could not detect enough data from this Chemistry problem."], ["Chuyển động thẳng biến đổi đều & Sự rơi tự do", "Uniformly Accelerated Motion & Free Fall"], ["Khối lượng riêng & Áp suất chất lỏng (Bài 34)", "Density & Hydrostatic Fluid Pressure (Lesson 34)"], ["Đồng vị & Nguyên tử khối trung bình Ā (Bài 2)", "Isotopes & Average Atomic Mass Ā (Lesson 2)"], ["Tìm số phần tử thuộc ÍT NHẤT MỘT tập n(A ∪ B)", "Find elements in AT LEAST ONE set n(A ∪ B)"], ["Tính Moment lực / Moment ngẫu lực (M = F · d)", "Compute Torque / Couple Moment (M = F · d)"], ["DẠNG 3: ĐO CHIỀU CAO TỪ 2 VỊ TRÍ (2 GÓC NÂNG)", "TYPE 3: HEIGHT FROM 2 POSITIONS (2 ANGLES)"], ["DẠNG 9: PHÂN LOẠI LIÊN KẾT THEO Δχ (CHƯƠNG 3)", "TYPE 9: BOND CLASSIFICATION BY Δχ"], ["DẠNG 15: HỆ SỐ NHIỆT ĐỘ VAN'T HOFF (CHƯƠNG 6)", "TYPE 15: VAN'T HOFF TEMPERATURE COEFFICIENT"], ["Không tồn tại hình chữ nhật thỏa mãn (Δ < 0).", "No valid rectangle exists (Δ < 0)."], ["Điện tích ion không hợp lệ (số electron ≤ 0).", "Invalid ion charge (electrons ≤ 0)."], ["Chưa nhận diện đủ dữ kiện của đề Vật lí này.", "Could not detect enough data from this Physics problem."], ["9. Tổng hợp 2 lực & Kéo vật lên dốc nghiêng:", "9. Resultant of 2 Forces & Inclined Plane:"], ["Tính thêm quãng đường trong Δt giây cuối (s)", "Also find distance in last Δt seconds (s)"], ["Tổng số hạt S = 2Z + N & Tỉ lệ % (hoặc N/2Z)", "Total S = 2Z + N & Ratio % (or N/2Z)"], ["Chỉ biết Tổng số hạt S (dùng 1 ≤ N/Z ≤ 1,52)", "Only Total S known (uses 1 ≤ N/Z ≤ 1.52)"], ["Kế tiếp trong cùng 1 nhóm A (ΔZ = 8 hoặc 18)", "Consecutive in the same group A (ΔZ = 8 or 18)"], ["Ethanoic acid tạo liên kết hydrogen rất bền.", "Ethanoic acid forms very strong hydrogen bonds."], ["12. Động năng, Thế năng & Bảo toàn cơ năng:", "12. Kinetic, Potential & Mechanical Energy:"], ["Tổng và Hiệu của hai vectơ (Bài 8 & Bài 10)", "Sum and Difference of Two Vectors (Lessons 8 & 10)"], ["Tích vô hướng & Góc giữa hai vectơ (Bài 11)", "Dot Product & Angle Between Vectors (Lesson 11)"], ["Tổng hợp vận tốc v⃗₁₃ = v⃗₁₂ + v⃗₂₃ (Bài 5)", "Relative Velocity Addition v⃗₁₃ = v⃗₁₂ + v⃗₂₃ (Lesson 5)"], ["Dãy số liệu thường (VD: 43, 45, 46, 41, 40)", "Raw data list (e.g., 43, 45, 46, 41, 40)"], ["Vuông góc (ca nô qua sông / gió thổi ngang)", "Perpendicular (crossing river / crosswind)"], ["Không mang điện bằng bao nhiêu % mang điện:", "Uncharged as % of charged particles:"], ["DẠNG 9: KÉO VẬT LÊN DỐC NGHIÊNG (SGK TR.54)", "TYPE 9: PULLING UP AN INCLINED PLANE"], ["DẠNG 16: HAI MUỐI HALIDE + AgNO₃ (CHƯƠNG 7)", "TYPE 16: TWO HALIDE SALTS + AgNO₃"], ["Mẫu số bằng 0 nên biểu thức không xác định.", "Denominator is 0; expression is undefined."], ["Biểu diễn ô orbital (AO) theo Pauli & Hund:", "Orbital Diagram (Pauli & Hund's Rules):"], ["Tập hợp không hợp lệ (đầu trái ≥ đầu phải).", "Invalid interval (left endpoint ≥ right endpoint)."], ["Số phần tử thuộc ít nhất 1 tập — n(A ∪ B):", "Elements in at least 1 set — n(A ∪ B):"], ["Va chạm mềm 2 vật (m₁v₁ + m₂v₂ = (m₁+m₂)v)", "Inelastic collision (m₁v₁ + m₂v₂ = (m₁+m₂)v)"], ["DẠNG 3: CỘT ĂNG-TEN TRÊN NÓC NHÀ (BÀI 3.9)", "TYPE 3: ROOFTOP ANTENNA HEIGHT"], ["DẠNG 14: BẢO TOÀN ĐỘNG LƯỢNG – VA CHẠM MỀM", "TYPE 14: MOMENTUM CONSERVATION – INELASTIC COLLISION"], ["DẠNG 2: BÀI TOÁN TỔNG SỐ HẠT (TỔNG – HIỆU)", "TYPE 2: TOTAL PARTICLES (SUM & DIFFERENCE)"], ["DẠNG 14: ENTHALPY THEO NĂNG LƯỢNG LIÊN KẾT", "TYPE 14: ENTHALPY FROM BOND ENERGIES"], ["Kiểm tra giá trị bất thường (Biểu đồ hộp):", "Outlier Check (Box Plot):"], ["Không có H nên không có liên kết hydrogen.", "No H atoms → no hydrogen bonding."], ["Nhiệt độ nóng chảy, nhiệt độ sôi đơn chất", "Melting & boiling points of elements"], ["Chuyển động Ném ngang & Ném xiên (Bài 12)", "Horizontal & Angled Projectile Motion (Lesson 12)"], ["Ngược chiều (ngược dòng / đi về cuối tàu)", "Opposite direction (upstream / backward)"], ["DẠNG 4: HÌNH HỌC TỌA ĐỘ ΔABC & TRỰC TÂM H", "TYPE 4: ΔABC COORDINATE GEOMETRY & ORTHOCENTER H"], ["DẠNG 3: SỰ RƠI TỰ DO (CHƯƠNG II – BÀI 10)", "TYPE 3: FREE FALL MOTION"], ["F có độ âm điện lớn nhất nên F(−1), O(+2)", "F is most electronegative → F(−1), O(+2)"], ["Tính Ā từ % các đồng vị (Cl, Ne, Mg...).", "Compute Ā from isotope abundances (Cl, Ne, Mg...)."], ["12. Cân bằng PTHH & Thăng bằng electron:", "12. Equation Balancer & Redox Electron Balance:"], ["Tự tra Δ_f H° và kết luận tỏa/thu nhiệt.", "Auto-lookup Δ_f H° and classify exothermic/endothermic."], ["(NaBr khử H₂SO₄ đặc ra SO₂; NaI ra H₂S).", "(NaBr reduces conc. H₂SO₄ to SO₂; NaI to H₂S)."], ["Quy tắc Mệnh đề & Phủ định nhanh (Bài 1)", "Logic Rules & Quick Negation (Lesson 1)"], ["Tìm số phần tử thuộc CẢ HAI tập n(A ∩ B)", "Find elements in BOTH sets n(A ∩ B)"], ["Chuyển động ném xiên (từ mặt đất, góc α)", "Angled launch (from ground, angle α)"], ["Tìm độ biến dạng Δl (biết k và F hoặc m)", "Find deformation Δl (given k and F or m)"], ["Tìm p, n, e, A (Nhập 2 trong 3: Z, N, A)", "Find p, n, e, A (Enter 2 of 3: Z, N, A)"], ["DẠNG 6: HAI VECTƠ TỌA ĐỘ & TÍCH VÔ HƯỚNG", "TYPE 6: TWO VECTORS & DOT PRODUCT"], ["DẠNG 7: TRƯỢT MẶT PHẲNG NGHIÊNG (BÀI 20)", "TYPE 7: INCLINED PLANE SLIDING"], ["Áp dụng điều kiện bền hạt nhân (Z ≤ 82):", "Nuclear stability condition (Z ≤ 82):"], ["3 LK CHT thường + 1 LK cho–nhận (N → H⁺)", "3 covalent + 1 coordinate bond (N → H⁺)"], ["Biểu thức định luật tác dụng khối lượng:", "Rate Law Expression:"], ["Chưa nhận diện được mẫu câu của đề này.", "Could not recognize this math problem pattern."], ["7. Hai nguyên tố kế tiếp (chu kì/nhóm):", "7. Two Consecutive Elements (Period/Group):"], ["Tìm 2 halogen kế tiếp, tính m muối/Cl₂.", "Identify 2 consecutive halogens from AgX precipitate."], ["Hydrogen halide (HX) & Ion halide (X⁻):", "Hydrogen Halides (HX) & Halide Ions (X⁻):"], ["Số gần đúng, Sai số & Quy tròn (Bài 12)", "Approximations, Errors & Rounding (Lesson 12)"], ["Sai số dụng cụ ΔA_dc (thường = ½ ĐCNN):", "Instrument error ΔA_inst (usually ½ scale div):"], ["Vật trượt xuống mặt phẳng nghiêng góc α", "Sliding down inclined plane (angle α)"], ["Lực kéo/đẩy F (N) (để trống tìm F đều):", "Applied force F (N) (blank = uniform motion F):"], ["Chọn đại lượng đã biết và nhập giá trị:", "Select known quantity & enter value:"], ["DẠNG 16: SỐ GẦN ĐÚNG, SAI SỐ & QUY TRÒN", "TYPE 16: APPROXIMATION, ERRORS & ROUNDING"], ["DẠNG 11: XÁC ĐỊNH SỐ OXI HÓA (CHƯƠNG 4)", "TYPE 11: OXIDATION STATES"], ["hoặc bấm thử 14 nút đề mẫu ở trên nhé!", "or try the 14 sample buttons above!"], ["16. Lò xo (Hooke) & Áp suất chất lỏng:", "16. Spring (Hooke's Law) & Fluid Pressure:"], ["Cùng chiều (xuôi dòng / đi về đầu tàu)", "Same direction (downstream / forward)"], ["DẠNG 2: BIỂU THỨC LƯỢNG GIÁC (BÀI 3.4)", "TYPE 2: TRIGONOMETRIC EXPRESSION"], ["DẠNG 12: ĐỘNG NĂNG, THẾ NĂNG & CƠ NĂNG", "TYPE 12: KINETIC, POTENTIAL & MECHANICAL ENERGY"], ["DẠNG 2: BÀI TOÁN TỔNG SỐ HẠT (TỈ LỆ %)", "TYPE 2: TOTAL PARTICLES (PERCENT RATIO)"], ["KHÔNG (chỉ có tương tác van der Waals)", "NO (van der Waals interactions only)"], ["Có nhóm −OH nên tạo liên kết hydrogen.", "Has −OH group → forms hydrogen bonds."], ["Gia tốc a = 0 (chuyển động thẳng đều).", "Acceleration a = 0 (uniform motion)."], ["Cần nhập M > 0 để đổi từ gam sang mol.", "Enter M > 0 to convert grams to moles."], ["(tự tra Bảng 17.1, đơn chất = 0) hoặc", "(auto-lookup Table 17.1, elements = 0) or"], ["Nhập 2 trong 3 ô, để trống ô còn lại:", "Enter 2 of 3 fields, leave the unknown blank:"], ["Nhập 3 trong 4 ô, để trống ô cần tìm:", "Enter 3 of 4 fields, leave the unknown blank:"], ["Mẹo: Nhớ ghi rõ đơn vị sau các con số", "Tip: Include units after numbers"], ["2. Biểu thức lượng giác theo tan/cot:", "2. Trig Expressions via tan/cot:"], ["Hợp lực, F = P·sin α và số người kéo.", "Resultant force, F = P·sin α, and minimum people needed."], ["Tích của một vectơ với một số (Bài 9)", "Scalar Multiplication of a Vector (Lesson 9)"], ["Số phần tử thuộc cả 2 tập — n(A ∩ B):", "Elements in both sets — n(A ∩ B):"], ["Chọn GTLG đề bài cho và nhập giá trị:", "Select given trig function & enter value:"], ["DẠNG 11: BÀI TOÁN ĐU QUAY (SGK TR.37)", "TYPE 11: FERRIS WHEEL HEIGHT"], ["Độ âm điện χ & Tính phi kim tăng dần:", "Increasing Electronegativity χ & Nonmetallic:"], ["nhường electron tạo cation, nguyên tử", "loses e⁻ to form a cation, while atom"], ["Ethane — không tạo liên kết hydrogen.", "Ethane — cannot form hydrogen bonds."], ["Không tìm thấy cặp nguyên tố thỏa mãn", "No matching element pair found for"], ["6. Vị trí Bảng tuần hoàn & Hợp chất:", "6. Periodic Table Position & Compounds:"], ["Tìm vận tốc v₂ tại độ cao mới h₂ (m)", "Find velocity v₂ at new height h₂ (m)"], ["Mang điện nhiều hơn không mang điện:", "Charged minus uncharged particles:"], ["Kế tiếp trong cùng 1 chu kì (ΔZ = 1)", "Consecutive in the same period (ΔZ = 1)"], ["(để trống nếu chỉ tính tại vị trí 1)", "(blank to compute pos. 1 only)"], ["DẠNG 1: PHƯƠNG TRÌNH BẬC HAI & VI-ÉT", "TYPE 1: QUADRATIC EQUATION & VIETA"], ["Liên kết CỘNG HÓA TRỊ KHÔNG PHÂN CỰC", "NONPOLAR COVALENT BOND"], ["2 liên kết đôi (mỗi đôi gồm 1σ + 1π)", "2 double bonds (each has 1σ + 1π)"], ["liên kết đơn σ hoàn toàn tương đương", "equivalent single σ bonds"], ["Nhập góc ném xiên α trong (0°; 90°).", "Enter launch angle α in (0°; 90°)."], ["Nhập đúng 3 ô, để trống 1 ô cần tìm.", "Enter exactly 3 fields, leave 1 unknown blank."], ["4. Tọa độ 3 điểm A, B, C trong Oxy:", "4. 3 Points A, B, C in Oxy:"], ["7. Tàu thuyền / 2 hướng đi (Côsin):", "7. Ships / 2 Directions (Law of Cosines):"], ["Điện phân dung dịch (có màng ngăn):", "Brine electrolysis (with diaphragm):"], ["Chuyển động ném ngang (từ độ cao H)", "Horizontal launch (from height H)"], ["Góc ném α so với phương ngang (độ):", "Launch angle α above horizontal (deg):"], ["Tìm lực đàn hồi F_đh (biết k và Δl)", "Find elastic force F_el (given k and Δl)"], ["Tìm độ cứng k (biết F hoặc m và Δl)", "Find spring constant k (given F or m and Δl)"], ["Tổng số hiệu nguyên tử (Z_A + Z_B):", "Sum of atomic numbers (Z_A + Z_B):"], ["DẠNG 4: ĐOẠN THẲNG & TRUNG ĐIỂM Oxy", "TYPE 4: SEGMENT & MIDPOINT IN Oxy"], ["DẠNG 7: KHOẢNG CÁCH 2 HƯỚNG (CÔSIN)", "TYPE 7: DISTANCE IN 2 DIRECTIONS (COSINE LAW)"], ["DẠNG 16: ÁP SUẤT CHẤT LỎNG (BÀI 34)", "TYPE 16: HYDROSTATIC FLUID PRESSURE"], ["Bước 1 (Phân tích vận tốc ban đầu):", "Step 1 (Initial Velocity Components):"], ["trong danh sách mẫu 25 phân tử SGK.", "among the 25 textbook molecules."], ["Phosphine, tuân theo quy tắc octet.", "Phosphine, obeys the octet rule."], ["Ethene (Câu 4 tr.61 SGK: 5σ và 1π).", "Ethene (5σ and 1π bonds)."], ["Vui lòng nhập giá trị dương hợp lệ.", "Please enter a valid positive value."], ["Cần nhập M > 0 khi chọn đơn vị gam.", "Enter M > 0 when using grams."], ["Nhập dạng Số_khối:% (VD: 35:75.77).", "Enter as MassNumber:% (e.g., 35:75.77)."], ["Nhập ít nhất 2 trong 3 ô (Z, N, A).", "Enter at least 2 of 3 fields (Z, N, A)."], ["Nhập tổng số hiệu nguyên tử hợp lệ.", "Enter a valid sum of atomic numbers."], ["Nhập cặp (m, V) hoặc (F, S) hợp lệ.", "Enter a valid (m, V) or (F, S) pair."], ["9. Moment lực & Cân bằng bập bênh:", "9. Torque & Seesaw Equilibrium:"], ["Phép đo gián tiếp tốc độ v = s / t", "Indirect speed measurement v = s / t"], ["DẠNG 4: TÌM % SỐ NGUYÊN TỬ ĐỒNG VỊ", "TYPE 4: ISOTOPE ABUNDANCE %"], ["Không vuông góc, không cùng phương", "Neither perpendicular nor collinear"], ["Bước 1 (Giải hệ phương trình hạt):", "Step 1 (Solve particle equations):"], ["Hợp chất ứng với hóa trị cao nhất:", "Highest-Valence Compounds:"], ["Thiếu chất tham gia hoặc sản phẩm.", "Missing reactants or products."], ["Cần nhập nhiệt độ ban đầu T₁ (°C).", "Please enter initial temperature T₁ (°C)."], ["5. Chuyển động đều / Tâm bão Oxy:", "5. Uniform Motion / Storm Center in Oxy:"], ["Tự phân biệt tìm giao và tìm hợp.", "Auto-detects intersection vs. union."], ["5. Cấu hình electron & Ô orbital:", "5. Electron Configuration & Orbitals:"], ["Lập mệnh đề phủ định & giải thích", "Build Negation & Explain"], ["Làm tròn số a đến một hàng cụ thể", "Round number a to a specific place"], ["Lực F (N) (hoặc để trống nhập m):", "Force F (N) (or leave blank & enter m):"], ["DẠNG 3: ĐO CHIỀU CAO (1 GÓC NÂNG)", "TYPE 3: HEIGHT MEASUREMENT (1 ANGLE)"], ["DẠNG 6: MA SÁT MẶT NGANG (BÀI 20)", "TYPE 6: HORIZONTAL FRICTION"], ["Bước 4 (Đường cao & Trung tuyến):", "Step 4 (Altitudes & Medians):"], ["Miền nghiệm là nửa mặt phẳng bờ d", "Solution region is the half-plane bounded by d"], ["Lực kéo để vật trượt đều (góc β =", "Force for uniform sliding (angle β ="], ["Kiểm tra nhanh liên kết Hydrogen:", "Quick Hydrogen-bond check:"], ["Không có sự thay đổi số oxi hóa →", "No change in oxidation states →"], ["Không phải phản ứng oxi hóa – khử", "Not a redox reaction"], ["Phương trình hóa học đã cân bằng:", "Balanced Chemical Equation:"], ["Nhập tỉ lệ % hợp lệ (VD: 53.125).", "Enter a valid % ratio (e.g., 53.125)."], ["14. Thuế thu nhập cá nhân 7 bậc:", "14. 7-Bracket Personal Income Tax:"], ["7. Trượt trên mặt phẳng nghiêng:", "7. Inclined Plane Motion:"], ["Tổng số thành viên cả lớp / nhóm", "Total class / group size"], ["DẠNG 1: TỔNG HỢP VẬN TỐC (BÀI 5)", "TYPE 1: RELATIVE VELOCITY ADDITION"], ["CÓ (do có H gắn với F, O hoặc N)", "YES (H bonded to F, O, or N)"], ["Chưa có sẵn cấu tạo chi tiết của", "Detailed structure not in preset list for"], ["Quặng pyrite FeS₂: Fe(+2), S(−1)", "Pyrite ore FeS₂: Fe(+2), S(−1)"], ["12. Hình chữ nhật (PT bậc hai):", "12. Rectangle (Quadratic):"], ["16. Thống kê & Sai số quy tròn:", "16. Statistics & Rounding Errors:"], ["3. Nguyên tử khối trung bình Ā:", "3. Average Atomic Mass Ā:"], ["(tương tác van der Waals tăng).", "(van der Waals forces increase)."], ["Chiều dài dốc L (m) (tùy chọn):", "Ramp length L (m) (optional):"], ["Khối lượng treo m (kg) (g=9.8):", "Hanging mass m (kg) (g=9.8):"], ["Liên kết hình thành (sản phẩm):", "Bonds formed (products):"], ["DẠNG 13: BIỂU ĐỒ VEN – TÌM GIAO", "TYPE 13: VENN DIAGRAM – INTERSECTION"], ["DẠNG 15: LÃI SUẤT KÉP NGÂN HÀNG", "TYPE 15: COMPOUND INTEREST"], ["Bước 1 (Vectơ & Độ dài 3 cạnh):", "Step 1 (Vectors & 3 Side Lengths):"], ["Bước 2 (Tầm cao H & Thời gian):", "Step 2 (Max Height H & Time):"], ["Thể tích khí (đkc 25°C, 1 bar):", "Gas volume (25°C, 1 bar):"], ["Acidic oxide / Acid mạnh (HNO₃)", "Acidic oxide / Strong acid (HNO₃)"], ["Cần ít nhất 2 bất phương trình.", "At least 2 inequalities are required."], ["6. ĐL 2 Newton & Ma sát ngang:", "6. Newton's 2nd Law & Horizontal Friction:"], ["4. Tìm % đồng vị / Số khối A₂:", "4. Find Isotope % / Mass Number A₂:"], ["9. Phân loại liên kết theo Δχ:", "9. Bond Classification by Δχ:"], ["Tra cứu nhanh 25+ phân tử SGK.", "Quick lookup for 25+ textbook molecules."], ["(tùy chọn để so sánh nổi/chìm)", "(optional to check float/sink)"], ["Liên kết bị phá vỡ (chất đầu):", "Bonds broken (reactants):"], ["Khoảng thời gian Δt = t₂ − t₁:", "Time interval Δt = t₂ − t₁:"], ["DẠNG 13: BIỂU ĐỒ VEN – TÌM HỢP", "TYPE 13: VENN DIAGRAM – UNION"], ["Tứ phân vị & Khoảng tứ phân vị", "Quartiles & Interquartile Range"], ["Bước 1 (Hệ quả Định lí Côsin):", "Step 1 (Law of Cosines):"], ["Bước 3 (Vận tốc lúc chạm đất):", "Step 3 (Impact Velocity):"], ["Bước 2 (Sai số ngẫu nhiên TB):", "Step 2 (Mean Random Error):"], ["Acidic oxide / Acid trung bình", "Acidic oxide / Medium acid"], ["Liên kết CỘNG HÓA TRỊ PHÂN CỰC", "POLAR COVALENT BOND"], ["Số liên kết σ, π & Xen phủ AO:", "σ, π Bonds & Orbital Overlap:"], ["1 trục p–p (σ) + 1 bên p–p (π)", "1 axial p–p (σ) + 1 lateral p–p (π)"], ["1 trục p–p (σ) + 2 bên p–p (π)", "1 axial p–p (σ) + 2 lateral p–p (π)"], ["1 nối đôi C=C và 4 nối đơn C−H", "1 C=C double bond and 4 C−H single bonds"], ["1 nối đơn C−C và 6 nối đơn C−H", "1 C−C and 6 C−H single bonds"], ["Vui lòng nhập giá trị cần đổi.", "Please enter a value to convert."], ["Vui lòng nhập v₀ ≥ 0 và g > 0.", "Please enter v₀ ≥ 0 and g > 0."], ["Nhập số hợp lệ hoặc -oo / +oo.", "Enter valid numbers or -oo / +oo."], ["10. Công cơ học sinh bởi lực:", "10. Mechanical Work by a Force:"], ["Tính độ cao cabin sau t phút.", "Calculate cabin height after t minutes."], ["14. Động lượng & Va chạm mềm:", "14. Momentum & Inelastic Collision:"], ["Đổi đơn vị Vật Lí hệ SI nhanh", "Quick SI Physics Unit Converter"], ["Áp suất: atm / bar / kPa → Pa", "Pressure: atm / bar / kPa → Pa"], ["Biết vận tốc chạm đất v (m/s)", "Given impact velocity v (m/s)"], ["DẠNG 16: THỐNG KÊ MẪU SỐ LIỆU", "TYPE 16: DESCRIPTIVE STATISTICS"], ["DẠNG 2: CHUYỂN ĐỘNG THẲNG BĐĐ", "TYPE 2: UNIFORMLY ACCELERATED MOTION"], ["DẠNG 15: CHUYỂN ĐỘNG TRÒN ĐỀU", "TYPE 15: UNIFORM CIRCULAR MOTION"], ["Thẳng nhanh dần đều (a·v > 0)", "Uniformly accelerating (a·v > 0)"], ["Vật không lên tới độ cao h₂ =", "Object cannot reach height h₂ ="], ["1 nối ba C≡C và 2 nối đơn C−H", "1 C≡C triple bond and 2 C−H single bonds"], ["C ở tâm liên kết đơn với 4 Cl", "Central C single-bonded to 4 Cl"], ["Quá trình oxi hóa (nhường e):", "Oxidation (loses e⁻):"], ["2 halogen kế tiếp thỏa mãn là", "The 2 consecutive halogens are"], ["Nhập danh sách liên kết dạng", "Enter bonds as"], ["cách nhau bằng dấu phẩy (VD:", "separated by commas (e.g.,"], ["8. Giải tam giác từ văn bản:", "8. Text-based Triangle Solver:"], ["13. Biểu đồ Ven (2 tập hợp):", "13. Venn Diagram (2 Sets):"], ["Mẫu SGK: Mua thịt (Min tiền)", "Sample: Meat Mix (Min Cost)"], ["Năng lượng / Công toàn phần:", "Total Energy / Work:"], ["Vận tốc vị trí 1 — v₁ (m/s):", "Velocity at pos. 1 — v₁ (m/s):"], ["Diện tích S (m²) (tùy chọn):", "Area S (m²) (optional):"], ["DẠNG 10–11: CÔNG & CÔNG SUẤT", "TYPE 10–11: WORK & POWER"], ["Không phải tập con của nhau.", "Neither is a subset of the other."], ["Thẳng chậm dần đều (a·v < 0)", "Uniformly decelerating (a·v < 0)"], ["Bước 3 (Tuyệt đối & Tỉ đối):", "Step 3 (Absolute & Relative Error):"], ["Oxide & Hydroxide lưỡng tính", "Amphoteric oxide & hydroxide"], ["Acidic oxide / Acid rất mạnh", "Acidic oxide / Very strong acid"], ["C ở tâm liên kết đơn với 4 H", "Central C single-bonded to 4 H"], ["Đơn chất / ion đơn nguyên tử", "Elemental / monatomic ion"], ["15. Lãi suất kép ngân hàng:", "15. Compound Interest:"], ["10. Công cơ học & Nâng vật:", "10. Mechanical Work & Lifting:"], ["Quy luật biến đổi từ F → I:", "Periodic Trends from F → I:"], ["Bán kính tăng; độ âm điện &", "Radius increases; electronegativity &"], ["HF cao bất thường (+19,5°C)", "HF is anomalously high (+19.5°C)"], ["Nhận biết ion X⁻ bằng AgNO₃", "Identify X⁻ via AgNO₃"], ["Mẫu SGK: Điều hòa (Max lãi)", "Sample: AC Units (Max Profit)"], ["Biến thiên Enthalpy chuẩn Δ", "Standard Reaction Enthalpy Δ"], ["Công suất: kW / MW / HP → W", "Power: kW / MW / HP → W"], ["Thời gian t (s) (tùy chọn):", "Time t (s) (optional):"], ["V dung dịch (L) (tùy chọn):", "Solution V (L) (optional):"], ["m dung dịch (g) (tùy chọn):", "Solution mass (g) (optional):"], ["Khối lượng kết tủa AgX (g):", "AgX precipitate mass (g):"], ["Không có giá trị bất thường", "No outliers detected"], ["(không tạo thành tam giác).", "(do not form a triangle)."], ["Phương trình vô nghiệm thực", "No real solutions"], ["Dữ kiện rơi tự do (v₀ = 0):", "Free fall data (v₀ = 0):"], ["Đổi đơn vị vận tốc sang m/s", "Convert speed to m/s"], ["Tính khối lượng mol phân tử", "Molar Mass Calculation"], ["Các nghiệm nguyên thỏa mãn:", "Valid integer solutions:"], ["Vì |Δχ| ≥ 1,7 nên nguyên tử", "Since |Δχ| ≥ 1.7, atom"], ["Vô nghiệm (v_t² − 2ad < 0).", "No real solution (v_t² − 2ad < 0)."], ["Nhập các giá trị đo hợp lệ.", "Enter valid measurement values."], ["📚 Xem danh sách 16 dạng bài", "📚 View the 16 problem types"], ["Nhập phương trình dùng dấu", "Enter equation using"], ["Nhập hệ số a, b, dấu và c:", "Enter coefficients a, b, sign and c:"], ["Góc: độ (°) ↔ radian (rad)", "Angle: degrees (°) ↔ radians (rad)"], ["Hợp nhau góc α bất kì (độ)", "Arbitrary angle α (degrees)"], ["Thời gian tác dụng Δt (s):", "Contact time Δt (s):"], ["Áp suất khí quyển p₀ (Pa):", "Atmospheric pressure p₀ (Pa):"], ["Tổng số hạt S = p + n + e:", "Total particles S = p + n + e:"], ["Hệ số của chất trong PTHH:", "Stoichiometric coefficient:"], ["DẠNG 10: CÔNG SINH BỞI LỰC", "TYPE 10: MECHANICAL WORK BY A FORCE"], ["DẠNG 4: NÉM NGANG (BÀI 12)", "TYPE 4: HORIZONTAL PROJECTILE"], ["DẠNG 8: LỰC ĐẨY ARCHIMEDES", "TYPE 8: ARCHIMEDES BUOYANCY"], ["DẠNG 9: QUY TẮC MOMENT LỰC", "TYPE 9: PRINCIPLE OF MOMENTS"], ["(mọi giá trị đều xuất hiện", "(all values appear"], ["Vật không tự trượt (a = 0)", "Does not slide (a = 0)"], ["Bước 2 (Vị trí & So sánh):", "Step 2 (Position & Comparison):"], ["1 nối đôi C=O và 6 nối đơn", "1 C=O double bond and 6 single bonds"], ["Số oxi hóa từng nguyên tố:", "Oxidation State of Each Element:"], ["Hệ số nhiệt độ Van't Hoff:", "Van't Hoff Temp. Coefficient:"], ["Quãng đường d phải khác 0.", "Displacement d must be nonzero."], ["Nhập tổng số hạt S hợp lệ.", "Enter a valid total particles S."], ["3. Đo chiều cao 3 mức độ:", "3. Height Measurement (3 levels):"], ["6. Hai vectơ tọa độ u, v:", "6. Two Coordinate Vectors u, v:"], ["Đọc dãy số liệu hoặc dạng", "Parses data arrays or"], ["1. Tốc độ & Cộng vận tốc:", "1. Speed & Relative Velocity:"], ["2. Chuyển động thẳng BĐĐ:", "2. Uniformly Accelerated Motion:"], ["15. Chuyển động tròn đều:", "15. Uniform Circular Motion:"], ["Tính khử ion X⁻ tăng dần:", "Reducing power of X⁻ increases:"], ["Biết độ cao thả rơi h (m)", "Given drop height h (m)"], ["Vận tốc ban đầu v₀ (m/s):", "Initial speed v₀ (m/s):"], ["v₁₂ (vật so với hệ động):", "v₁₂ (object rel. to moving frame):"], ["v₂₃ (hệ động so với đất):", "v₂₃ (moving frame rel. to ground):"], ["Năng lượng / Công có ích:", "Useful Energy / Work:"], ["Độ cao vị trí 1 — h₁ (m):", "Height at pos. 1 — h₁ (m):"], ["Khối lượng mol M (g/mol):", "Molar mass M (g/mol):"], ["Khối lượng chất tan m (g)", "Solute mass m (g)"], ["Δ_r H° của phản ứng (kJ):", "Reaction Δ_r H° (kJ):"], ["Để trống nếu đề không cho", "Leave blank if not given"], ["DẠNG 5: NÉM XIÊN (BÀI 12)", "TYPE 5: ANGLED PROJECTILE"], ["Số proton = số electron =", "Protons = Electrons ="], ["Ā phải nằm giữa A₁ và A₂.", "Ā must lie between A₁ and A₂."], ["Nhập giá trị đã biết > 0.", "Enter a known value > 0."], ["1. Phương trình bậc hai:", "1. Quadratic Equations:"], ["1. Thành phần nguyên tử:", "1. Atomic Composition:"], ["2. Bài toán Tổng số hạt:", "2. Total Subatomic Particles:"], ["11. Xác định Số oxi hóa:", "11. Oxidation State Determination:"], ["Tính ΔH & tỏa/thu nhiệt.", "Computes ΔH & exothermic/endothermic classification."], ["do có liên kết hydrogen;", "due to hydrogen bonding;"], ["Số phần tử tập A — n(A):", "Elements in set A — n(A):"], ["Số phần tử tập B — n(B):", "Elements in set B — n(B):"], ["Khối lượng: g / tấn → kg", "Mass: g / ton → kg"], ["Độ dài: cm / mm / km → m", "Length: cm / mm / km → m"], ["Biết thời gian rơi t (s)", "Given fall time t (s)"], ["(nhập để tính gia tốc a)", "(enter to find acceleration a)"], ["KLR chất lỏng ρ (kg/m³):", "Fluid density ρ (kg/m³):"], ["Góc kéo chếch lên β (°):", "Upward pull angle β (°):"], ["Góc α giữa F⃗ và d⃗ (°):", "Angle α between F⃗ and d⃗ (°):"], ["Áp lực F (N) (tùy chọn):", "Normal force F (N) (optional):"], ["Thể tích khí V ở đkc (L)", "Gas volume V at STP (L)"], ["DẠNG 9: TỔNG HỢP HAI LỰC", "TYPE 9: RESULTANT OF TWO FORCES"], ["Thành phần % khối lượng:", "Mass % Composition:"], ["Số khối đồng vị còn lại:", "Remaining isotope mass number:"], ["Acidic oxide / Acid mạnh", "Acidic oxide / Strong acid"], ["mỗi Cl còn 3 cặp e riêng", "each Cl has 3 lone pairs"], ["mỗi Br còn 3 cặp e riêng", "each Br has 3 lone pairs"], ["nên 2 halogen kế tiếp là", "so the 2 consecutive halogens are"], ["Không tìm thấy nguyên tố", "Element not found:"], ["Tổng phần trăm phải > 0.", "Total percentage must be > 0."], ["Nhập đầy đủ 3 ô số liệu.", "Enter all 3 input fields."], ["Nhập phần tử cho A và B.", "Enter elements for A and B."], ["Nhập góc α ∈ [0°; 180°].", "Enter angle α ∈ [0°; 180°]."], ["Kiểm tra điểm M(x₀; y₀)", "Test point M(x₀; y₀)"], ["Độ chính xác d (d > 0):", "Precision d (d > 0):"], ["Chọn hàng cần làm tròn:", "Select rounding place:"], ["Hàng phần nghìn (0,001)", "Thousandths (0.001)"], ["Hướng giữa hai vận tốc:", "Relative direction:"], ["Bán kính quỹ đạo r (m):", "Orbital radius r (m):"], ["Chọn đại lượng cần tìm:", "Select target quantity:"], ["Độ biến dạng |Δl| (cm):", "Deformation |Δl| (cm):"], ["Chọn đại lượng đã biết:", "Select known quantity:"], ["Các chất sản phẩm (sp):", "Products:"], ["M (g/mol) nếu dùng gam:", "M (g/mol) if using grams:"], ["Chất đầu (nồng độ giảm)", "Reactant (conc. decreases)"], ["Sản phẩm (nồng độ tăng)", "Product (conc. increases)"], ["Bước 1 (Định lí Côsin):", "Step 1 (Law of Cosines):"], ["KHÔNG thuộc miền nghiệm", "NOT in solution region"], ["Bước 1 (Thời gian rơi):", "Step 1 (Fall Time):"], ["Thời gian trượt hết dốc", "Time down ramp"], ["Basic oxide / Base mạnh", "Basic oxide / Strong base"], ["Acidic oxide / Acid yếu", "Acidic oxide / Weak acid"], ["Tính kim loại giảm dần:", "Decreasing Metallic Character:"], ["mỗi F còn 3 cặp e riêng", "each F has 3 lone pairs"], ["mỗi O còn 2 cặp e riêng", "each O has 2 lone pairs"], ["mỗi N còn 1 cặp e riêng", "each N has 1 lone pair"], ["Quá trình khử (nhận e):", "Reduction (gains e⁻):"], ["cho dương vô cực (+∞).", "for positive infinity (+∞)."], ["Tính theo tháng & năm.", "Computes monthly & annual tax."], ["8. Lực đẩy Archimedes:", "8. Archimedes Buoyant Force:"], ["Tóm tắt nhanh cần nhớ:", "Quick Reference Summary:"], ["Mệnh đề đảo của P ⇒ Q.", "Converse of P ⇒ Q."], ["Nhập số đo góc α (độ):", "Enter angle α (degrees):"], ["km/h (tự đổi sang m/s)", "km/h (auto-convert to m/s)"], ["Góc nghiêng dốc α (°):", "Incline angle α (°):"], ["Tần số f (Hz / vòng/s)", "Frequency f (Hz / rev/s)"], ["% của đồng vị 1 (x₁%):", "% of isotope 1 (x₁%):"], ["-- Chọn phân tử mẫu --", "-- Select sample molecule --"], ["Chọn phương pháp tính:", "Select calculation method:"], ["Vai trò chất theo dõi:", "Tracked species role:"], ["Lượng chất ban đầu C₁:", "Initial concentration C₁:"], ["Lượng chất lúc sau C₂:", "Final concentration C₂:"], ["Khối lượng 2 muối (g):", "Mass of 2 salts (g):"], ["Tự điền khi bấm Tính M", "Auto-filled on Calc M"], ["DẠNG 12: HÌNH CHỮ NHẬT", "TYPE 12: RECTANGLE PROBLEM"], ["DẠNG 16: LÒ XO – HOOKE", "TYPE 16: SPRING – HOOKE'S LAW"], ["Thuế 1 năm (12 tháng):", "Annual tax (12 months):"], ["Bước 2 (Tầm bay xa L):", "Step 2 (Horizontal Range L):"], ["Bước 3 (Tầm bay xa L):", "Step 3 (Horizontal Range L):"], ["Công thức cộng vận tốc", "Relative velocity formula"], ["Áp suất cột chất lỏng:", "Hydrostatic column pressure:"], ["N liên kết đơn với 3 H", "N single-bonded to 3 H"], ["N liên kết đơn với 3 F", "N single-bonded to 3 F"], ["P liên kết đơn với 3 H", "P single-bonded to 3 H"], ["Tìm tọa độ sau t giờ.", "Find coordinates after t hours."], ["11. Bài toán Đu quay:", "11. Ferris Wheel Problem:"], ["Rơi tự do (giây cuối)", "Free Fall (Last s)"], ["2 muối Halide + AgNO₃", "2 Halides + AgNO₃"], ["Hàng phần trăm (0,01)", "Hundredths (0.01)"], ["Nhập giá trị cần đổi:", "Enter value to convert:"], ["Chọn dữ kiện đã biết:", "Select known quantity:"], ["Thể tích chìm V (m³):", "Submerged volume V (m³):"], ["Khối lượng vật m (kg)", "Object mass m (kg)"], ["Độ dịch chuyển d (m):", "Displacement d (m):"], ["Hệ số trong PTHH (a):", "Equation coefficient (a):"], ["Hoặc gõ: C2H4, CO2...", "Or type: C2H4, CO2..."], ["DẠNG 8: GIẢI TAM GIÁC", "TYPE 8: TRIANGLE SOLVER"], ["Bước 1 (Định lí Sin):", "Step 1 (Law of Sines):"], ["Chia cả tử và mẫu cho", "Divide numerator and denominator by"], ["Không thuộc cả 2 tập:", "In neither set:"], ["Miền nghiệm rỗng (∅).", "Empty solution region (∅)."], ["Vận tốc lúc chạm đất:", "Impact velocity:"], ["Quãng đường rơi trong", "Distance fallen in"], ["Số electron độc thân:", "Unpaired electrons:"], ["trong Bảng tuần hoàn:", "in the Periodic Table:"], ["Tăng giảm khối lượng:", "Mass-change method:"], ["Không thể chia cho 0.", "Cannot divide by 0."], ["Thời gian t phải > 0.", "Time t must be > 0."], ["Cân bằng Oxi hóa–khử", "Redox Balancer"], ["Điểm B = (x_b; y_b):", "Point B = (x_b; y_b):"], ["Hàng phần mười (0,1)", "Tenths (0.1)"], ["Chọn nhóm đại lượng:", "Select quantity category:"], ["s̄ (quãng đường TB):", "s̄ (mean distance):"], ["Cánh tay đòn d₁ (m):", "Lever arm d₁ (m):"], ["Cánh tay đòn d₂ (m):", "Lever arm d₂ (m):"], ["Tốc độ góc ω (rad/s)", "Angular speed ω (rad/s)"], ["Vế trái (VD: x² + 1)", "LHS (e.g., x² + 1)"], ["Để trống nếu cần tìm", "Blank to solve"], ["Phương sai (chia n):", "Variance (÷n):"], ["(Tham khảo chia n−1:", "(Sample ref ÷(n−1):"], ["Đỉnh hình bình hành:", "Parallelogram vertex:"], ["Không phải nộp thuế.", "No tax payable."], ["Bậc 3 (10–18tr, 15%)", "Bracket 3 (10–18M, 15%)"], ["Bậc 4 (18–32tr, 20%)", "Bracket 4 (18–32M, 20%)"], ["Bậc 5 (32–52tr, 25%)", "Bracket 5 (32–52M, 25%)"], ["Bậc 6 (52–80tr, 30%)", "Bracket 6 (52–80M, 30%)"], ["Khoảng cách ngang AH", "Horizontal distance AH"], ["Khối lượng chất tan:", "Solute mass:"], ["Không có nghiệm bền.", "No stable solution found."], ["là x (%) ⇒ % đồng vị", "be x (%) ⇒ % of isotope"], ["Số e lớp ngoài cùng:", "Valence (outer) e⁻:"], ["Số AO chứa electron:", "Occupied orbitals:"], ["Hydroxide tương ứng:", "Corresponding hydroxide:"], ["Bán kính R tăng dần:", "Increasing Atomic Radius R:"], ["không trao đổi nhiệt", "thermoneutral"], ["trong cơ sở dữ liệu.", "in database."], ["Số hạt không hợp lệ.", "Invalid particle count."], ["Nhập số liệu hợp lệ.", "Enter valid values."], ["Nhập a, b, c hợp lệ.", "Enter valid a, b, c."], ["cho âm vô cực (−∞),", "for negative infinity (−∞),"], ["Cho tan a = 3, tính", "Given tan a = 3, compute"], ["Phủ định của P. Đổi", "Negation of P. Flip"], ["\"Nếu P thì Q\". P là", "\"If P then Q\". P is the"], ["Tính acid tăng dần:", "Acidity increases:"], ["Phản ứng cần thuộc:", "Key Reactions to Remember:"], ["Điều chế Cl₂ (PTN):", "Lab Cl₂ preparation:"], ["Đo núi (2 góc nâng)", "Mountain (2 Angles)"], ["Ném ngang (máy bay)", "Horizontal Drop"], ["Đẩy thùng có ma sát", "Box w/ Friction"], ["2 NT kế tiếp (Z=25)", "2 Consec. (Z=25)"], ["(Chương 5 – Bài 17)", "(Ch. 5 – Lesson 17)"], ["Điểm C = (x_c; y_c)", "Point C = (x_c; y_c)"], ["Vận tốc: km/h ↔ m/s", "Velocity: km/h ↔ m/s"], ["Đơn vị của v₀, v_t:", "Unit of v₀, v_t:"], ["Cánh tay đòn d (m):", "Lever arm d (m):"], ["Nguyên tố thứ nhất:", "First element:"], ["(Liên kết cho–nhận)", "(Coordinate bond)"], ["(Không cực toàn PT)", "(Nonpolar molecule)"], ["Lượng chất thực tế:", "Actual substance amount:"], ["Giá trị bất thường:", "Outliers:"], ["Sắp xếp mẫu số liệu", "Sorted Data"], ["Thu nhập tính thuế:", "Taxable income:"], ["Bậc 2 (5–10tr, 10%)", "Bracket 2 (5–10M, 10%)"], ["Số người tối thiểu:", "Minimum people needed:"], ["Lực đẩy Archimedes:", "Archimedes Buoyancy:"], ["Nhiệt lượng tỏa ra:", "Heat dissipated:"], ["Điện tích hạt nhân:", "Nuclear charge:"], ["Phân loại nguyên tử", "Classification of"], ["Hợp chất khí với H:", "Gaseous hydride:"], ["Ngoại lệ chu kì 2 (", "Period 2 exception ("], ["Bước 1 (Lập hệ PT):", "Step 1 (Set up system):"], ["Liên kết ba rất bền", "Very strong triple bond"], ["(hệ số trong PTHH =", "(equation coef ="], ["Áp dụng Van't Hoff:", "Apply Van't Hoff:"], ["Nhiệt độ cần thiết:", "Required temperature:"], ["3 trong 5 đại lượng", "3 of the 5 quantities"], ["kế tiếp cùng chu kì", "consecutive in same period"], ["kế tiếp cùng nhóm A", "consecutive in same group A"], ["Nhập dãy số hợp lệ.", "Enter a valid number list."], ["ngay bên dưới nhé!", "right below!"], ["Ném xiên (nhảy xa)", "Angled Jump"], ["Cộng vận tốc ca nô", "Boat Velocity"], ["Tìm % đồng vị (Cu)", "Isotope % (Cu)"], ["Loại liên kết (Δχ)", "Bond Type (Δχ)"], ["ΔH nhiệt tạo thành", "ΔH Formation"], ["không chia hết cho", "is not divisible by"], ["m và u = (x₁; y₁):", "m and u = (x₁; y₁):"], ["n và v = (x₂; y₂):", "n and v = (x₂; y₂):"], ["Điểm A = (xₐ; yₐ):", "Point A = (xₐ; yₐ):"], ["Cách nhập số liệu:", "Data input format:"], ["Quãng đường d (m):", "Displacement d (m):"], ["Chọn loại phép đo:", "Select measurement type:"], ["t̄ (thời gian TB):", "t̄ (mean time):"], ["Nguyên tố thứ hai:", "Second element:"], ["Các chất đầu (cđ):", "Reactants:"], ["Cách đọc / Ý nghĩa", "Reading / Meaning"], ["DẠNG 9: MOMENT LỰC", "TYPE 9: TORQUE / MOMENT"], ["DẠNG 13: HIỆU SUẤT", "TYPE 13: EFFICIENCY"], ["Khoảng tứ phân vị:", "Interquartile range:"], ["Khoảng biến thiên:", "Range:"], ["Ba điểm thẳng hàng", "The 3 points are collinear"], ["Bước 3 (Bán kính):", "Step 3 (Radii):"], ["Bậc 7 (>80tr, 35%)", "Bracket 7 (>80M, 35%)"], ["Chiều cao tòa nhà:", "Building height:"], ["Tổng thời gian bay", "Total flight time"], ["Kết quả đo tốc độ:", "Speed Measurement Result:"], ["P > F_A → Vật chìm", "P > F_A → Object sinks"], ["Gia tốc trượt dốc:", "Incline acceleration:"], ["Gia tốc hướng tâm:", "Centripetal acceleration:"], ["Nồng độ phần trăm:", "Mass % conc.:"], ["Kí hiệu nguyên tử:", "Atomic notation:"], ["% đồng vị còn lại:", "Remaining isotope %:"], ["Cấu hình electron:", "Electron Configuration:"], ["Basic oxide / Base", "Basic oxide / Base"], ["CHT không phân cực", "Nonpolar covalent"], ["Công thức cấu tạo:", "Structural formula:"], ["Liên kết Hydrogen:", "Hydrogen Bonding:"], ["còn 3 cặp e riêng)", "has 3 lone pairs)"], ["còn 2 cặp e riêng)", "has 2 lone pairs)"], ["còn 1 cặp e riêng)", "has 1 lone pair)"], ["TỎA NHIỆT (ΔH < 0)", "EXOTHERMIC (ΔH < 0)"], ["THU NHIỆT (ΔH > 0)", "ENDOTHERMIC (ΔH > 0)"], ["(mol/(L·đơn vị t))", "(mol/(L·time unit))"], ["Nhập độ cao H > 0.", "Enter height H > 0."], ["Nhập từng vế dạng", "Enter each side as"], ["số_lượng*Liên_kết", "count*Bond"], ["→ Giải Δ & Vi-ét.", "→ Solves via Δ & Vieta's formulas."], ["tính oxi hóa giảm", "oxidizing power decrease"], ["Biểu thức sin/cos", "sin/cos Expression"], ["ΔABC & Trực tâm H", "ΔABC & Orthocenter H"], ["Trượt dốc nghiêng", "Inclined Ramp"], ["Áp suất chất lỏng", "Fluid Pressure"], ["Hàng nghìn (1000)", "Thousands (1000)"], ["Gia tốc a (m/s²):", "Acceleration a (m/s²):"], ["Gia tốc g (m/s²):", "Gravity g (m/s²):"], ["Độ cao ném H (m):", "Launch height H (m):"], ["Khối lượng m (kg)", "Mass m (kg)"], ["Độ lớn lực F (N):", "Force magnitude F (N):"], ["v₁ ban đầu (m/s):", "Initial v₁ (m/s):"], ["v₂ lúc sau (m/s):", "Final v₂ (m/s):"], ["NTK trung bình Ā:", "Avg atomic mass Ā:"], ["Vị trí tương đối:", "Relative position:"], ["L khí (đkc 24,79)", "L gas (STP 24.79)"], ["Nhiệt độ T₁ (°C):", "Temperature T₁ (°C):"], ["Nhiệt độ T₂ (°C):", "Temperature T₂ (°C):"], ["Hệ số a (chất A):", "Order a (species A):"], ["Hệ số b (chất B):", "Order b (species B):"], ["Xu thế trung tâm:", "Central Tendency:"], ["Vuông góc (u ⊥ v)", "Perpendicular (u ⊥ v)"], ["Sai số tuyệt đối:", "Absolute error:"], ["Bậc 1 (0–5tr, 5%)", "Bracket 1 (0–5M, 5%)"], ["Lực kéo tối thiểu", "Minimum pulling force"], ["Chiều cao cần tìm", "Target height"], ["THUỘC miền nghiệm", "IN solution region"], ["Thời gian rơi t =", "Fall time t ="], ["P = F_A → Lơ lửng", "P = F_A → Neutrally buoyant"], ["P < F_A → Vật nổi", "P < F_A → Object floats"], ["Chiếu Ox (a = 0):", "Along Ox (a = 0):"], ["Áp suất tuyệt đối", "Absolute pressure"], ["Khối lượng riêng:", "Density:"], ["(làm tròn nguyên:", "(rounded integer:"], ["e lớp ngoài cùng)", "outer e⁻)"], ["Trong cùng chu kì", "In the same period"], ["tính kim loại của", "metallic character of"], ["Tổng số oxi hóa =", "Sum of oxidation states ="], ["Số không hợp lệ ở", "Invalid number in"], ["Nhập hiệu số hạt.", "Enter the particle difference."], ["Nhập số không âm.", "Enter non-negative numbers."], ["3. Sự rơi tự do:", "3. Free Fall:"], ["Trạng thái & Màu", "State & Color"], ["PT Bậc 2 & Vi-ét", "Quadratic & Vieta"], ["Kéo pháo lên dốc", "Cannon on Incline"], ["Công & Công suất", "Work & Power"], ["Bảo toàn cơ năng", "Energy Conserv."], ["Chuyển động tròn", "Circular Motion"], ["ΔH năng lượng LK", "ΔH Bond Energy"], ["Hệ số Van't Hoff", "Van't Hoff γ"], ["Căn bậc hai (√a)", "Square root (√a)"], ["Thời gian t (s):", "Time t (s):"], ["Giá trị đã biết:", "Known value:"], ["Chọn tình huống:", "Select scenario:"], ["Độ cứng k (N/m):", "Spring constant k (N/m):"], ["Thể tích V (m³):", "Volume V (m³):"], ["(Ethanol – LK H)", "(Ethanol – H-bond)"], ["Nồng độ C_A (M):", "Concentration C_A (M):"], ["Nồng độ C_B (M):", "Concentration C_B (M):"], ["Trống nếu tìm v₂", "Blank to find v₂"], ["(không bắt buộc)", "(optional)"], ["Chọn ẩn cần tìm:", "Select unknown:"], ["Phân tích 3 điểm", "Analyze 3 points"], ["Trung điểm I của", "Midpoint I of"], ["Tọa độ trực tâm:", "Orthocenter coordinates:"], ["Sai số tương đối", "Relative error"], ["Vận tốc chạm đất", "Impact velocity"], ["(v_min tại đỉnh)", "(v_min at apex)"], ["Acid yếu (H₃BO₃)", "Weak acid (H₃BO₃)"], ["Hiệu độ âm điện:", "Electronegativity difference:"], ["CHT phân cực yếu", "Weakly polar covalent"], ["Công thức Lewis:", "Lewis structure:"], ["ô. Hãy nhập đúng", "fields. Please enter exactly"], ["Nhập đủ cả 2 số.", "Enter both numbers."], ["m<sub>muối</sub>", "m<sub>salt</sub>"], ["hệ_số*Công_thức", "coef*Formula"], ["Ăng-ten nóc nhà", "Rooftop Antenna"], ["2 tàu (vận tốc)", "2 Ships (Speed)"], ["Moment bập bênh", "Seesaw Torque"], ["Tổng hạt (S=58)", "Particles (S=58)"], ["Cấu hình e & AO", "e⁻ Config & AO"], ["Hàng trăm (100)", "Hundreds (100)"], ["Hàng đơn vị (1)", "Ones (1)"], ["Hệ số ma sát μ:", "Friction coefficient μ:"], ["Vế phải (VD: 0)", "RHS (e.g., 0)"], ["(trống nếu tìm)", "(blank to solve)"], ["Chọn chức năng:", "Select mode:"], ["Chọn phép tính:", "Select calculation:"], ["Tam giác thường", "Scalene triangle"], ["Bước 2 (Heron):", "Step 2 (Heron's Formula):"], ["Tích vô hướng =", "Dot product ="], ["Số quy tròn đến", "Rounded to the"], ["hàng trăm nghìn", "hundred-thousands place"], ["hàng chục nghìn", "ten-thousands place"], ["hàng phần nghìn", "thousandths place"], ["Quãng đường sau", "Distances after"], ["Khoảng cách a =", "Distance a ="], ["Độ cao thả rơi:", "Drop height:"], ["Góc lệch so với", "Deflection angle from"], ["Ghi kết quả đo:", "Measurement Result:"], ["Quy tắc Moment:", "Principle of Moments:"], ["Không sinh công", "Zero work"], ["(tại mốc h = 0)", "(at h = 0)"], ["Quãng đường d =", "Distance d ="], ["Quan hệ cơ bản:", "Basic relations:"], ["Oxide cao nhất:", "Highest oxide:"], ["Trong cùng nhóm", "In the same group"], ["Số liên kết σ =", "Sigma (σ) bonds ="], ["Số liên kết π =", "Pi (π) bonds ="], ["Tốc độ thay đổi", "Rate changes by"], ["Tốc độ phản ứng", "Reaction rate"], ["Hệ số nhiệt độ:", "Temp. coefficient:"], ["Nhập đủ tọa độ.", "Enter all coordinates."], ["11. Công suất:", "11. Power:"], ["13. Hiệu suất:", "13. Efficiency:"], ["HI (rất mạnh).", "HI (very strong)."], ["Khí, vàng nhạt", "Gas, pale yellow"], ["Cu + H₂SO₄ đặc", "Cu + conc. H₂SO₄"], ["Lũy thừa (a^b)", "Power (a^b)"], ["Số gần đúng a:", "Approximate value a:"], ["Hàng chục (10)", "Tens (10)"], ["v_t (lúc sau):", "v_t (final):"], ["m/s (chuẩn SI)", "m/s (SI standard)"], ["Chọn loại ném:", "Select projectile type:"], ["Δs (sai số s):", "Δs (error in s):"], ["Δt (sai số t):", "Δt (error in t):"], ["Tốc độ v (m/s)", "Linear speed v (m/s)"], ["KLR ρ (kg/m³):", "Density ρ (kg/m³):"], ["Số mol n (mol)", "Moles n (mol)"], ["(Liên kết đôi)", "(Double bond)"], ["(CHT phân cực)", "(Polar covalent)"], ["Kim loại kiềm:", "Alkali metal:"], ["Chọn dạng bài:", "Select problem type:"], ["Số trung bình:", "Mean:"], ["Độ lệch chuẩn:", "Std. deviation:"], ["Dạng tam giác:", "Triangle type:"], ["Vô nghiệm thực", "No real solutions"], ["Trung điểm I =", "Midpoint I ="], ["hàng phần trăm", "hundredths place"], ["hàng phần mười", "tenths place"], ["Thời gian rơi:", "Fall time:"], ["Các bước giải:", "Solution Steps:"], ["Công phát động", "Positive (driving) work"], ["Vận tốc chung:", "Common velocity:"], ["là (100 − x)%.", "be (100 − x)%."], ["liên kết đơn σ", "single σ bonds"], ["(Chất oxi hóa:", "(Oxidizing agent:"], ["Số liệu vô lý.", "Inconsistent numbers."], ["Nhập số a ≥ 0.", "Enter a ≥ 0."], ["hệ_số:giá_trị", "coef:value"], ["4. Ném ngang:", "4. Horizontal Projectile:"], ["điều kiện cần", "necessary condition"], ["Nhiệt độ sôi:", "Boiling point:"], ["Không kết tủa", "No precipitate"], ["Khí, vàng lục", "Gas, yellow-green"], ["Lò xo (Hooke)", "Spring (Hooke)"], ["v₀ (ban đầu):", "v₀ (initial):"], ["Độ sâu h (m):", "Depth h (m):"], ["Số neutron N:", "Neutrons N:"], ["Nguyên tử (0)", "Neutral Atom (0)"], ["(Xen phủ s–s)", "(s–s overlap)"], ["(Xen phủ p–p)", "(p–p overlap)"], ["(Liên kết ba)", "(Triple bond)"], ["Chọn công cụ:", "Select tool:"], ["Diện tích S =", "Area S ="], ["Trọng tâm G =", "Centroid G ="], ["Vô số nghiệm.", "Infinitely many solutions."], ["Thuế 1 tháng:", "Monthly tax:"], ["Thời gian lên", "Time to apex"], ["(vượt h_max =", "(exceeds h_max ="], ["Lực hướng tâm", "Centripetal force"], ["Thời gian t =", "Time t ="], ["Gọi % đồng vị", "Let % of isotope"], ["(tính phi kim", "(nonmetallic character of"], ["Tra Bảng 6.2:", "Table 6.2 Lookup:"], ["(tứ diện đều)", "(tetrahedral)"], ["(đường thẳng)", "(linear)"], ["Liên kết đôi,", "Double bond,"], ["Bạn đang nhập", "You entered"], ["Sai định dạng", "Invalid format"], ["Nhập giá trị.", "Enter a value."], ["số_lượng:E_b", "count:E_b"], ["5. Ném xiên:", "5. Angled Projectile:"], ["điều kiện đủ", "sufficient condition"], ["Lỏng, nâu đỏ", "Liquid, red-brown"], ["Rắn, tím đen", "Solid, purple-black"], ["Dãy thống kê", "Statistics Array"], ["Xe hãm phanh", "Braking Bike"], ["Quy đổi ngay", "Convert Now"], ["Tổng hạt (%)", "Particles (%)"], ["So sánh R, χ", "Compare R, χ"], ["chia hết cho", "is divisible by"], ["Chu kì T (s)", "Period T (s)"], ["Số proton Z:", "Protons Z:"], ["(Liên kết H)", "(H-bond)"], ["Không có mốt", "No mode"], ["Độ phân tán:", "Dispersion:"], ["Tọa độ M sau", "Coordinates of M after"], ["cùng phương.", "are collinear."], ["Chiều rộng =", "Width ="], ["Phủ định P̄:", "Negation P̄:"], ["Ngược chiều:", "Opposite direction:"], ["Nồng độ mol:", "Molarity:"], ["Số neutron =", "Neutrons ="], ["Số phân lớp:", "Subshells:"], ["Độ âm điện χ", "Electronegativity χ"], ["LIÊN KẾT ION", "IONIC BOND"], ["CHT phân cực", "Polar covalent"], ["Liên kết ion", "Ionic bond"], ["Xen phủ trục", "Axial overlap"], ["liên kết σ +", "σ bonds +"], ["Số mol chất:", "Moles of substance:"], ["chưa hợp lệ.", "is invalid."], ["Không hợp lệ", "Invalid"], ["sai số liệu.", "has invalid numbers."], ["Nhập hợp lệ.", "Enter valid values."], ["Nước Javel:", "Bleach (Javel water):"], ["Tâm bão Oxy", "Storm Center Oxy"], ["Biểu đồ Ven", "Venn Diagram"], ["Va chạm mềm", "Inelastic Coll."], ["NTK TB (Cl)", "Avg Mass (Cl)"], ["∀ (Với mọi)", "∀ (For all)"], ["∃ (Tồn tại)", "∃ (There exists)"], ["Góc α (độ):", "Angle α (deg):"], ["Lực F₁ (N):", "Force F₁ (N):"], ["Lực F₂ (N):", "Force F₂ (N):"], ["Số khối A₁:", "Mass number A₁:"], ["Số khối A₂:", "Mass number A₂:"], ["gam (cần M)", "grams (needs M)"], ["Góc A (độ):", "Angle A (deg):"], ["Góc B (độ):", "Angle B (deg):"], ["Góc C (độ):", "Angle C (deg):"], ["Nghiệm kép:", "Double root:"], ["PT bậc nhất", "Linear equation"], ["Cùng phương", "Collinear"], ["hàng đơn vị", "ones place"], ["Chiều dài =", "Length ="], ["Vận tốc TB:", "Avg velocity:"], ["Tầm cao H =", "Max height H ="], ["Quy đổi SI:", "SI conversion:"], ["Cùng chiều:", "Same direction:"], ["Ngược chiều", "Opposite direction"], ["ĐL 2 Newton", "Newton's 2nd Law"], ["Cơ năng W =", "Mech. Energy W ="], ["Xung lượng:", "Impulse:"], ["Số khối A =", "Mass number A ="], ["Cấu hình e:", "e⁻ config:"], ["Nhiệt lượng", "Heat"], ["Dự đoán tại", "Predicted at"], ["d phải > 0.", "d must be > 0."], ["và đảo dấu", "and invert signs"], ["Số oxi hóa", "Oxidation State"], ["Số thực k:", "Scalar k:"], ["Góc α (°):", "Angle α (°):"], ["Lực F (N):", "Force F (N):"], ["Số khối A:", "Mass number A:"], ["Tốc độ v₁:", "Rate v₁:"], ["Tốc độ v₂:", "Rate v₂:"], ["Hằng số k:", "Rate constant k:"], ["(tự đổi m)", "(auto-to-m)"], ["(tùy chọn)", "(optional)"], ["Tập hợp A:", "Set A:"], ["Tập hợp B:", "Set B:"], ["Vuông tại ", "Right at "], ["Vô nghiệm.", "No solution."], ["Vị trí sau", "Position after"], ["hàng triệu", "millions place"], ["hàng nghìn", "thousands place"], ["triệu đồng", "million VND"], ["Độ cao h =", "Height h ="], ["KHÔNG CHỨA", "NOT CONTAINING"], ["(chia 3,6)", "(÷ 3.6)"], ["(nhân 3,6)", "(× 3.6)"], ["v chạm đất", "impact v"], ["Tính chất:", "Motion type:"], ["Tầm xa L =", "Range L ="], ["Cùng chiều", "Same direction"], ["Vuông góc:", "Perpendicular:"], ["Bước 1 (TB", "Step 1 (Mean of"], ["Công suất:", "Power:"], ["Công thức:", "Formula:"], ["Nguyên tố:", "Element:"], ["nguyên tử ", "atom "], ["Nguyên tố ", "Block-"], ["Vị trí của", "Position of"], ["Bán kính R", "Radius R"], ["Lưỡng tính", "Amphoteric"], ["mạnh hơn).", "is stronger)."], ["liên kết π", "π bond(s)"], ["(nhóm −OH)", "(−OH group)"], ["Phân tích ", "Analysis of "], ["Phân loại:", "Classification:"], ["(Chất khử:", "(Reducing agent:"], ["Biến thiên", "Change"], ["lượng chất", "amount"], ["Nhập dạng", "Enter as"], ["Số_khối:%", "MassNumber:%"], ["(AgF tan)", "(AgF soluble)"], ["vàng nhạt", "pale yellow"], ["Thuế TNCN", "Income Tax"], ["Nhập số a", "Enter a"], ["Nhập số b", "Enter b"], ["Trung vị:", "Median:"], ["Xuất phát", "Start at"], ["hàng trăm", "hundreds place"], ["hàng chục", "tens place"], ["Giảm trừ:", "Deductions:"], ["TH1 (Nhọn", "Case 1 (Acute"], ["Tổng kết:", "Summary:"], ["Thẳng đều", "Uniform linear motion"], ["Vuông góc", "Perpendicular"], ["Chiếu Oy:", "Along Oy:"], ["Công suất", "Power"], ["Ta có N =", "We have N ="], ["% đồng vị", "% of isotope"], ["Theo lớp:", "By shells:"], ["Số lớp e:", "Electron shells:"], ["Nguyên tố", "Element"], ["TỎA NHIỆT", "EXOTHERMIC"], ["THU NHIỆT", "ENDOTHERMIC"], ["Ràng buộc", "Constraint"], ["Kết luận:", "Conclusion:"], ["HF (yếu)", "HF (weak)"], ["vàng đậm", "deep yellow"], ["Đốt FeS₂", "Roast FeS₂"], ["Hệ số γ:", "Coefficient γ:"], ["Tính C_M", "For C_M"], ["Cân tại ", "Isosceles at "], ["Chu vi =", "Perimeter ="], ["Góc nhọn", "Acute angle"], ["Độ dài =", "Length ="], ["hàng 10^", "10^ place "], ["tr/tháng", "M VND/month"], ["Góc quay", "Rotation angle"], ["tập con)", "subsets)"], ["Vẽ bờ d:", "Draw boundary line d:"], ["nét liền", "solid line"], ["(mã lực)", "(horsepower)"], ["lần đo):", "trials):"], ["Hợp lực:", "Resultant Force:"], ["Gia tốc:", "Acceleration:"], ["Công cản", "Negative (resistive) work"], ["Hao phí:", "Energy loss:"], ["Tại h₂ =", "At h₂ ="], ["Áp suất:", "Pressure:"], ["thay vào", "substituting into"], ["đang xét", "analyzing"], ["Rút gọn:", "Noble-gas shorthand:"], ["Kim loại", "Metal"], ["Khí hiếm", "Noble gas"], ["Base yếu", "Weak base"], ["mạnh hơn", "is stronger than"], ["Phân tử ", "Molecule "], ["Ghi chú:", "Note:"], ["Phản ứng", "Reaction is"], ["để giải!", "to solve!"], ["Không có", "Not found:"], ["Kết quả:", "Result:"], ["(hoặc m)", "(or m)"], ["Kết tủa", "Precipitate"], ["Đu quay", "Ferris Wheel"], ["Đốt CH₄", "Burn CH₄"], ["Tính C%", "For C%"], ["Hệ số p", "Coef p"], ["Hệ số q", "Coef q"], ["Cạnh a:", "Side a:"], ["Cạnh b:", "Side b:"], ["Cạnh c:", "Side c:"], ["Kí hiệu", "Symbol"], ["Đơn vị:", "Unit:"], ["Ngưỡng:", "Bounds:"], ["để thay", "to substitute"], ["nét đứt", "dashed line"], ["TH2 (Tù", "Case 2 (Obtuse"], ["s cuối:", "s (last):"], ["Hợp góc", "Angle"], ["(lệch ≈", "(angle ≈"], ["Lực TB:", "Average force:"], ["Số mol:", "Moles:"], ["kí hiệu", "notation"], ["Đầy đủ:", "Full:"], ["Phi kim", "Nonmetal"], ["Chu kì:", "Period:"], ["Chu kì ", "Period "], ["thu vào", "absorbed"], ["Nhập đủ", "Enter"], [" trong ", " in "], ["giá trị", "value"], ["hợp lệ.", "valid."], ["; Q là", "; Q is the"], ["Xóa đề", "Clear"], ["Tính M", "Calc M"], ["(LK H)", "(H-bond)"], ["3 góc:", "3 angles:"], ["Hệ PT:", "System:"], ["Vi-ét:", "Vieta:"], ["Tổng =", "Sum ="], ["Hiệu =", "Diff ="], ["Góc tù", "Obtuse angle"], ["chỉ A:", "A only:"], ["chỉ B:", "B only:"], ["Chỉ A:", "A only:"], ["Chỉ B:", "B only:"], ["(ĐÚNG)", "(TRUE)"], ["đỉnh):", "vertices):"], ["s đầu:", "s (first):"], ["Z tăng", "Z increases"], ["Vị trí", "Position"], ["Mô tả:", "Description:"], ["tỏa ra", "released"], [" hoặc ", " or "], [" bằng ", " using "], [" được ", " giving "], ["trắng", "white"], ["(SAI)", "(FALSE)"], ["Ô số:", "Cell #:"], ["Nhóm:", "Group:"], ["Nhóm ", "Group "], ["Loại:", "Type:"], ["(góc)", "(bent)"], ["Nhập ", "Enter "], ["Bước ", "Step "], ["Biết ", "Given "], [" của ", " of "], [" tại ", " at "], [" nên ", " so "], ["người", "people"], ["t_lên", "t_up"], ["t_bay", "t_flight"], ["hệ số", "coef"], ["Chất", "Substance"], ["Mốt:", "Mode:"], ["CHỨA", "CONTAINING"], ["Mục ", "Entry "], [" và ", " and "], ["phút", "min"], ["tăng", "increases"], ["giảm", "decreases"], ["(sp)", "(prod)"], ["(cđ)", "(react)"], ["p_hệ", "p_sys"], ["F_đh", "F_el"], ["F_ht", "F_c"], ["a_ht", "a_c"], ["W_đ2", "KE₂"], ["W_t2", "PE₂"], ["F_ms", "F_f"], ["Hạt ", "Particle "], ["muối", "salt"], ["Đều", "Equilateral"], ["Thử", "Test"], ["Từ ", "From "], ["Vì ", "Since "], ["Gõ ", "Type "], ["giờ", "h"], ["tấn", "ton"], ["lần", "times"], ["độ)", "deg)"], [" độ", " deg"], ["KXĐ", "Undef."], ["VD:", "e.g.,"], ["W_đ", "KE"], ["W_t", "PE"], ["t_s", "bp"], ["CK ", "P"], ["Góc", "Angle"], ["đặc", "conc."]];
+    const EN_SUB_FIX = [
+      ["v<sub>tb</sub>", "v<sub>avg</sub>"], ["n<sub>hh</sub>", "n<sub>mix</sub>"],
+      ["m<sub>kt</sub>", "m<sub>ppt</sub>"], ["m<sub>muối</sub>", "m<sub>salt</sub>"],
+      ["V<sub>dd</sub>", "V<sub>sol</sub>"], ["m<sub>dd</sub>", "m<sub>sol</sub>"],
+      ["m<sub>ct</sub>", "m<sub>solute</sub>"]
+    ];
+
+    function dichChuoiEN(str) {
+      if (!str || !/[\u00C0-\u1EF9]|VD:|CK |F_ms|F_ht|a_ht|W_đ|W_t|t_lên|t_bay|t_s|F_đh|p_hệ|KXĐ|\(sp\)|\(cđ\)/.test(str)) return str;
+      let res = str;
+      for (let i = 0; i < EN_PHRASES.length; i++) {
+        const k = EN_PHRASES[i][0];
+        if (res.includes(k)) res = res.split(k).join(EN_PHRASES[i][1]);
+      }
+      return res;
+    }
+
+    function dichTextNodes(root, toEn) {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      let node;
+      while ((node = walker.nextNode())) {
+        const parent = node.parentElement;
+        if (!parent || parent.tagName === "SCRIPT" || parent.tagName === "STYLE") continue;
+        if (parent.hasAttribute("data-i18n") || parent.id === "btn-theme" || parent.closest(".lang-switch")) continue;
+        if (node._viText === undefined) node._viText = node.nodeValue;
+        node.nodeValue = toEn ? dichChuoiEN(node._viText) : node._viText;
+      }
+    }
+
+    function dichHTML_Out(html) {
+      let tmp = html;
+      for (const [k, v] of EN_SUB_FIX) if (tmp.includes(k)) tmp = tmp.split(k).join(v);
+      const wrap = document.createElement("div");
+      wrap.innerHTML = tmp;
+      dichTextNodes(wrap, true);
+      return wrap.innerHTML;
+    }
+
+    let dangDichKQ = false;
+    const _doiNgonNguV1 = doiNgonNgu;
+    doiNgonNgu = function(lang) {
+      _doiNgonNguV1(lang);
+      document.title = lang === "en" ? "A00 Toolkit" : "Công Cụ A00";
+      capNhatNutTheme();
+      const appEl = document.querySelector(".app");
+      if (appEl) {
+        // Dịch mọi text node tĩnh (tiêu đề, nhãn, nút mẫu, option, bảng, hướng dẫn) giữ nguyên checkbox/input
+        dichTextNodes(appEl, lang === "en");
+      }
+      // Dịch tất cả placeholder của input & textarea
+      document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach(el => {
+        if (el.dataset.viPh === undefined) el.dataset.viPh = el.getAttribute("placeholder");
+        el.setAttribute("placeholder", lang === "en" ? dichChuoiEN(el.dataset.viPh) : el.dataset.viPh);
+      });
+      // Dịch các nút đóng (title)
+      const closeBtn = document.querySelector(".update-close");
+      if (closeBtn) closeBtn.title = lang === "en" ? "Close" : "Đóng";
+      // Dịch lại kết quả đang hiển thị trong các hộp .hop-kq
+      document.querySelectorAll(".hop-kq").forEach(box => {
+        if (box.dataset.viOut !== undefined) {
+          dangDichKQ = true;
+          box.innerHTML = lang === "en" ? dichHTML_Out(box.dataset.viOut) : box.dataset.viOut;
+          dangDichKQ = false;
+        } else if (box.hasAttribute("data-i18n")) {
+          box.textContent = TU_DIEN[lang][box.getAttribute("data-i18n")] || box.textContent;
+        }
+      });
+    };
+
+    // Bọc các hàm đổi nhãn động theo dropdown để giữ tiếng Anh khi đang ở chế độ EN
+    const _wrapDynLabel = (fn, ids) => function() {
+      fn.apply(this, arguments);
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (el.tagName === "INPUT") {
+          el.dataset.viPh = el.placeholder;
+          if (ngonNgu === "en") el.placeholder = dichChuoiEN(el.dataset.viPh);
+        } else {
+          const tn = el.firstChild;
+          if (tn && tn.nodeType === 3) {
+            tn._viText = tn.nodeValue;
+            if (ngonNgu === "en") tn.nodeValue = dichChuoiEN(tn._viText);
+          }
+        }
+      });
+    };
+    doiCheDoVen = _wrapDynLabel(doiCheDoVen, ["ven_n3_lbl"]);
+    doiCheDoTK = _wrapDynLabel(doiCheDoTK, ["tk_hint_box"]);
+    hoa_doiModeHat = _wrapDynLabel(hoa_doiModeHat, ["hoa_h_d_lbl", "hoa_h_d"]);
+    hoa_doiModeDV = _wrapDynLabel(hoa_doiModeDV, ["hoa_dv_x3_lbl", "hoa_dv_x3"]);
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedTheme = localStorage.getItem("a00_theme");
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      apDungCheDoMau(savedTheme ? savedTheme === "dark" : prefersDark);
+
+      document.querySelectorAll(".hop-kq").forEach(box => {
+        const obs = new MutationObserver(() => {
+          if (dangDichKQ) return;
+          // Bỏ qua khi đang chỉ là chữ mặc định data-i18n
+          const curTxt = box.textContent.trim();
+          if (curTxt === TU_DIEN.vi.res_wait || curTxt === TU_DIEN.en.res_wait) {
+            delete box.dataset.viOut;
+            return;
+          }
+          box.dataset.viOut = box.innerHTML;
+          if (ngonNgu === "en") {
+            dangDichKQ = true;
+            box.innerHTML = dichHTML_Out(box.dataset.viOut);
+            dangDichKQ = false;
+          }
+        });
+        obs.observe(box, { childList: true, subtree: true, characterData: true });
+      });
+      if (ngonNgu === "en") doiNgonNgu("en");
+    });
 
   </script>
 </body>
