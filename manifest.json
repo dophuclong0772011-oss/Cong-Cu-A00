@@ -1,0 +1,25 @@
+{
+  "name": "Công Cụ A00",
+  "short_name": "Công Cụ A00",
+  "description": "Bộ công cụ giải Toán - Lý - Hóa lớp 10 chạy offline",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#e0e7ff",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
