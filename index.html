@@ -156,9 +156,147 @@
       border-top: 1px solid #cbd5e1;
       margin: 8px 0;
     }
+
+    /* ================= BẢNG THÔNG BÁO UPDATE KIỂU GAME ================= */
+    .update-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+      animation: fadeIn 0.2s ease-out;
+    }
+    .update-overlay.da-tat {
+      display: none;
+    }
+    .update-box {
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      color: #f8fafc;
+      width: 100%;
+      max-width: 390px;
+      border-radius: 16px;
+      border: 2px solid #38bdf8;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      animation: popIn 0.25s ease-out;
+    }
+    .update-header {
+      background: linear-gradient(90deg, #2563eb, #0284c7);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .update-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .update-badge {
+      background: #facc15;
+      color: #0f172a;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 3px 7px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .update-title {
+      font-size: 16px;
+      font-weight: bold;
+      letter-spacing: 0.3px;
+    }
+    .update-close {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.15s;
+    }
+    .update-close:hover {
+      background: #ef4444;
+    }
+    .update-body {
+      padding: 16px 18px 18px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .update-body p {
+      margin: 0 0 10px;
+      color: #cbd5e1;
+    }
+    .update-list {
+      margin: 0 0 16px;
+      padding-left: 18px;
+    }
+    .update-list li {
+      margin-bottom: 6px;
+      color: #e2e8f0;
+    }
+    .update-list strong {
+      color: #38bdf8;
+    }
+    .update-ok-btn {
+      width: 100%;
+      padding: 11px;
+      background: linear-gradient(90deg, #22c55e, #16a34a);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.35);
+    }
+    .update-ok-btn:hover {
+      filter: brightness(1.08);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes popIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
   </style>
 </head>
 <body>
+
+  <!-- ================= POPUP THÔNG BÁO CẬP NHẬT ================= -->
+  <div id="updateModal" class="update-overlay" onclick="if(event.target === this) dongUpdate()">
+    <div class="update-box">
+      <div class="update-header">
+        <div class="update-title-wrap">
+          <span class="update-badge">v1.2</span>
+          <span class="update-title">THÔNG BÁO CẬP NHẬT</span>
+        </div>
+        <button class="update-close" onclick="dongUpdate()" title="Đóng">✕</button>
+      </div>
+      <div class="update-body">
+        <p>Phiên bản mới của <strong>Công Cụ Toán 10</strong> đã sẵn sàng! Các tính năng vừa bổ sung:</p>
+        <ul class="update-list">
+          <li><strong>Thống kê nâng cao:</strong> Thêm Khoảng biến thiên (R), Tứ phân vị, Phương sai (s²) và Độ lệch chuẩn (s).</li>
+          <li><strong>Tích vô hướng 2 vectơ:</strong> Hỗ trợ cả 2 dạng biết tọa độ và biết độ dài + góc.</li>
+          <li><strong>Giao diện:</strong> Tối ưu hiển thị gọn đẹp trên điện thoại và máy tính.</li>
+        </ul>
+        <button class="update-ok-btn" onclick="dongUpdate()">Bắt đầu ngay</button>
+      </div>
+    </div>
+  </div>
+
   <div class="app">
     <h2>Bộ Công Cụ Tính Toán Lớp 10</h2>
 
@@ -208,7 +346,7 @@
       <div id="pt_kq" class="hop-kq">Kết quả sẽ hiện ở đây...</div>
     </div>
 
-    <!-- ==================== 3. THỐNG KÊ (TRUNG VỊ, KHOẢNG BIẾN THIÊN, PHƯƠNG SAI, ĐỘ LỆCH CHUẨN) ==================== -->
+    <!-- ==================== 3. THỐNG KÊ ==================== -->
     <div id="tab-thongke" class="main-panel">
       <h3>Thống kê: Trung vị, Khoảng biến thiên, Phương sai & Độ lệch chuẩn</h3>
       <div class="ghi-chu">Nhập mẫu số liệu cách nhau bằng dấu phẩy hoặc dấu cách (dùng dấu chấm cho số thập phân, VD: 7.5):</div>
@@ -383,6 +521,11 @@
   </div>
 
   <script>
+    // ================= ĐÓNG THÔNG BÁO UPDATE =================
+    function dongUpdate() {
+      document.getElementById("updateModal").classList.add("da-tat");
+    }
+
     // ================= HÀM DÙNG CHUNG =================
     function chuyenTabChinh(idTab, nut) {
       document.querySelectorAll(".main-panel").forEach(el => el.classList.remove("hien"));
@@ -519,17 +662,14 @@
       const trungBinh = tong / n;
       const trungVi = tinhTrungViMang(mang);
 
-      // Khoảng biến thiên R
       const xMin = mang[0];
       const xMax = mang[n - 1];
       const khoangBienThien = xMax - xMin;
 
-      // Phương sai s² và Độ lệch chuẩn s (theo công thức SGK Toán 10: chia cho n)
       const tongBinhPhuongLech = mang.reduce((s, x) => s + Math.pow(x - trungBinh, 2), 0);
       const phuongSai = tongBinhPhuongLech / n;
       const doLechChuan = Math.sqrt(phuongSai);
 
-      // Tứ phân vị Q1, Q2, Q3 và Khoảng tứ phân vị ΔQ
       let dongTuPhanVi = "";
       if (n >= 2) {
         const nuaDuoi = mang.slice(0, Math.floor(n / 2));
@@ -650,7 +790,6 @@
     }
 
     // ================= 5. VECTƠ =================
-    // 5.1 Tổng & Hiệu
     function doiKieuVT1() {
       const kieu = document.getElementById("vt1_kieu").value;
       document.getElementById("vt1_toado").classList.toggle("an", kieu !== "toado");
@@ -695,7 +834,6 @@
       }
     }
 
-    // 5.2 Tích với 1 số
     function doiKieuVT2() {
       const kieu = document.getElementById("vt2_kieu").value;
       document.getElementById("vt2_mot").classList.toggle("an", kieu !== "mot");
@@ -744,7 +882,6 @@
       }
     }
 
-    // 5.3 Tích vô hướng của 2 vectơ (Cả tọa độ lẫn độ dài & góc)
     function doiKieuVT3() {
       const kieu = document.getElementById("vt3_kieu").value;
       document.getElementById("vt3_toado").classList.toggle("an", kieu !== "toado");
@@ -813,7 +950,6 @@
       }
     }
 
-    // 5.4 Mặt phẳng tọa độ Oxy
     function tinhVT4() {
       const ax = laySo("vt4_ax"), ay = laySo("vt4_ay");
       const bx = laySo("vt4_bx"), by = laySo("vt4_by");
