@@ -36,7 +36,6 @@
       font-size: 16.5px;
       color: #1e293b;
     }
-    /* Thanh menu chính */
     .main-menu {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
@@ -62,7 +61,6 @@
       color: #ffffff;
       border-color: #2563eb;
     }
-    /* Menu phụ cho mục Vectơ */
     .sub-menu {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -168,7 +166,7 @@
     <div class="main-menu">
       <button class="main-tab-btn active" onclick="chuyenTabChinh('tab-coban', this)">Cơ bản</button>
       <button class="main-tab-btn" onclick="chuyenTabChinh('tab-ptb2', this)">PT Bậc 2</button>
-      <button class="main-tab-btn" onclick="chuyenTabChinh('tab-trungvi', this)">Trung vị</button>
+      <button class="main-tab-btn" onclick="chuyenTabChinh('tab-thongke', this)">Thống kê</button>
       <button class="main-tab-btn" onclick="chuyenTabChinh('tab-htl', this)">Hệ thức lượng</button>
       <button class="main-tab-btn" onclick="chuyenTabChinh('tab-vecto', this)">Vectơ Oxy</button>
     </div>
@@ -210,14 +208,14 @@
       <div id="pt_kq" class="hop-kq">Kết quả sẽ hiện ở đây...</div>
     </div>
 
-    <!-- ==================== 3. TÍNH SỐ TRUNG VỊ ==================== -->
-    <div id="tab-trungvi" class="main-panel">
-      <h3>Tính số trung vị (Mₑ) & Trung bình (x̄)</h3>
-      <div class="ghi-chu">Nhập các số cách nhau bằng dấu phẩy hoặc dấu cách (dùng dấu chấm cho số thập phân, VD: 7.5):</div>
-      <textarea id="tv_dayso" rows="3" placeholder="Ví dụ: 5, 2, 9, 1, 7"></textarea>
+    <!-- ==================== 3. THỐNG KÊ (TRUNG VỊ, KHOẢNG BIẾN THIÊN, PHƯƠNG SAI, ĐỘ LỆCH CHUẨN) ==================== -->
+    <div id="tab-thongke" class="main-panel">
+      <h3>Thống kê: Trung vị, Khoảng biến thiên, Phương sai & Độ lệch chuẩn</h3>
+      <div class="ghi-chu">Nhập mẫu số liệu cách nhau bằng dấu phẩy hoặc dấu cách (dùng dấu chấm cho số thập phân, VD: 7.5):</div>
+      <textarea id="tk_dayso" rows="3" placeholder="Ví dụ: 2, 4, 4, 4, 5, 5, 7, 9"></textarea>
 
-      <button class="nut-tinh" onclick="tinhTrungVi()">Tính trung vị</button>
-      <div id="tv_kq" class="hop-kq">Kết quả sẽ hiện ở đây...</div>
+      <button class="nut-tinh" onclick="tinhThongKe()">Tính thống kê</button>
+      <div id="tk_kq" class="hop-kq">Kết quả sẽ hiện ở đây...</div>
     </div>
 
     <!-- ==================== 4. HỆ THỨC LƯỢNG TRONG TAM GIÁC ==================== -->
@@ -247,11 +245,10 @@
     <div id="tab-vecto" class="main-panel">
       <h3>Tính toán Vectơ (Toán 10)</h3>
 
-      <!-- Menu con của Vectơ -->
       <div class="sub-menu">
         <button class="sub-tab-btn active" onclick="chuyenTabVecto('vt-sub1', this)">Tổng & Hiệu</button>
         <button class="sub-tab-btn" onclick="chuyenTabVecto('vt-sub2', this)">Tích với 1 số</button>
-        <button class="sub-tab-btn" onclick="chuyenTabVecto('vt-sub3', this)">Tích vô hướng & Góc</button>
+        <button class="sub-tab-btn" onclick="chuyenTabVecto('vt-sub3', this)">Tích vô hướng</button>
         <button class="sub-tab-btn" onclick="chuyenTabVecto('vt-sub4', this)">Mặt phẳng Oxy</button>
       </div>
 
@@ -327,20 +324,37 @@
         <div id="vt2_kq" class="hop-kq">Kết quả sẽ hiện ở đây...</div>
       </div>
 
-      <!-- 5.3 TÍCH VÔ HƯỚNG & GÓC -->
+      <!-- 5.3 TÍCH VÔ HƯỚNG CỦA 2 VECTƠ -->
       <div id="vt-sub3" class="sub-panel">
-        <label>Vectơ u = (x₁; y₁):</label>
-        <div class="hang-2">
-          <input type="number" step="any" id="vt3_ux" placeholder="x₁ (VD: 3)">
-          <input type="number" step="any" id="vt3_uy" placeholder="y₁ (VD: 4)">
-        </div>
-        <label>Vectơ v = (x₂; y₂):</label>
-        <div class="hang-2">
-          <input type="number" step="any" id="vt3_vx" placeholder="x₂ (VD: -4)">
-          <input type="number" step="any" id="vt3_vy" placeholder="y₂ (VD: 3)">
+        <label for="vt3_kieu">Chọn dữ kiện đề bài cho:</label>
+        <select id="vt3_kieu" onchange="doiKieuVT3()">
+          <option value="toado">Biết tọa độ u = (x₁; y₁) và v = (x₂; y₂)</option>
+          <option value="dodaigoc">Biết độ dài |u|, |v| và góc (u, v)</option>
+        </select>
+
+        <div id="vt3_toado">
+          <label>Vectơ u = (x₁; y₁):</label>
+          <div class="hang-2">
+            <input type="number" step="any" id="vt3_ux" placeholder="x₁ (VD: 3)">
+            <input type="number" step="any" id="vt3_uy" placeholder="y₁ (VD: 4)">
+          </div>
+          <label>Vectơ v = (x₂; y₂):</label>
+          <div class="hang-2">
+            <input type="number" step="any" id="vt3_vx" placeholder="x₂ (VD: -4)">
+            <input type="number" step="any" id="vt3_vy" placeholder="y₂ (VD: 3)">
+          </div>
         </div>
 
-        <button class="nut-tinh" onclick="tinhVT3()">Tính tích vô hướng & góc</button>
+        <div id="vt3_dodaigoc" class="an">
+          <label>Độ dài |u|:</label>
+          <input type="number" step="any" id="vt3_du" placeholder="Nhập |u| ≥ 0 (VD: 4)">
+          <label>Độ dài |v|:</label>
+          <input type="number" step="any" id="vt3_dv" placeholder="Nhập |v| ≥ 0 (VD: 5)">
+          <label>Góc giữa 2 vectơ (độ):</label>
+          <input type="number" step="any" id="vt3_goc" placeholder="Từ 0 đến 180 (VD: 60)">
+        </div>
+
+        <button class="nut-tinh" onclick="tinhVT3()">Tính tích vô hướng</button>
         <div id="vt3_kq" class="hop-kq">Kết quả sẽ hiện ở đây...</div>
       </div>
 
@@ -403,6 +417,13 @@
 
     function gioiHanCos(x) {
       return Math.max(-1, Math.min(1, x));
+    }
+
+    function tinhTrungViMang(mangDaXep) {
+      const m = mangDaXep.length;
+      if (m === 0) return null;
+      if (m % 2 === 1) return mangDaXep[Math.floor(m / 2)];
+      return (mangDaXep[m / 2 - 1] + mangDaXep[m / 2]) / 2;
     }
 
     function bieuDienIJ(x, y) {
@@ -481,14 +502,14 @@
       }
     }
 
-    // ================= 3. TÍNH SỐ TRUNG VỊ =================
-    function tinhTrungVi() {
-      const chuoi = document.getElementById("tv_dayso").value.trim();
-      const hop = document.getElementById("tv_kq");
+    // ================= 3. THỐNG KÊ TOÁN 10 =================
+    function tinhThongKe() {
+      const chuoi = document.getElementById("tk_dayso").value.trim();
+      const hop = document.getElementById("tk_kq");
       const mang = chuoi.split(/[\s,;]+/).filter(x => x !== "").map(Number);
 
       if (mang.length === 0 || mang.some(Number.isNaN)) {
-        hop.innerHTML = "Vui lòng chỉ nhập các số hợp lệ (VD: 5, 2, 9, 1, 7).";
+        hop.innerHTML = "Vui lòng chỉ nhập các số hợp lệ (VD: 2, 4, 4, 4, 5, 5, 7, 9).";
         return;
       }
 
@@ -496,23 +517,47 @@
       const n = mang.length;
       const tong = mang.reduce((s, x) => s + x, 0);
       const trungBinh = tong / n;
-      let trungVi, giaiThich;
+      const trungVi = tinhTrungViMang(mang);
 
-      if (n % 2 === 1) {
-        const vt = Math.floor(n / 2);
-        trungVi = mang[vt];
-        giaiThich = `Cỡ mẫu n = ${n} (lẻ) → Lấy số chính giữa (vị trí thứ ${vt + 1}).`;
-      } else {
-        const s1 = mang[n / 2 - 1], s2 = mang[n / 2];
-        trungVi = (s1 + s2) / 2;
-        giaiThich = `Cỡ mẫu n = ${n} (chẵn) → Trung bình cộng 2 số giữa: (${s1} + ${s2}) / 2.`;
+      // Khoảng biến thiên R
+      const xMin = mang[0];
+      const xMax = mang[n - 1];
+      const khoangBienThien = xMax - xMin;
+
+      // Phương sai s² và Độ lệch chuẩn s (theo công thức SGK Toán 10: chia cho n)
+      const tongBinhPhuongLech = mang.reduce((s, x) => s + Math.pow(x - trungBinh, 2), 0);
+      const phuongSai = tongBinhPhuongLech / n;
+      const doLechChuan = Math.sqrt(phuongSai);
+
+      // Tứ phân vị Q1, Q2, Q3 và Khoảng tứ phân vị ΔQ
+      let dongTuPhanVi = "";
+      if (n >= 2) {
+        const nuaDuoi = mang.slice(0, Math.floor(n / 2));
+        const nuaTren = n % 2 === 0 ? mang.slice(n / 2) : mang.slice(Math.floor(n / 2) + 1);
+        const q1 = tinhTrungViMang(nuaDuoi);
+        const q3 = tinhTrungViMang(nuaTren);
+        const deltaQ = q3 - q1;
+
+        const nguongDuoi = q1 - 1.5 * deltaQ;
+        const nguongTren = q3 + 1.5 * deltaQ;
+        const batThuong = mang.filter(x => x < nguongDuoi - 1e-9 || x > nguongTren + 1e-9);
+
+        dongTuPhanVi = `
+          <hr class="ke">
+          <div class="dong-kq"><strong>Tứ phân vị:</strong> Q₁ = ${lamTron(q1)} | Q₂ = ${lamTron(trungVi)} | Q₃ = ${lamTron(q3)}</div>
+          <div class="dong-kq"><strong>Khoảng tứ phân vị ΔQ:</strong> ${lamTron(deltaQ)}</div>
+          <div><strong>Giá trị bất thường:</strong> ${batThuong.length > 0 ? batThuong.join(", ") : "Không có"}</div>
+        `;
       }
 
       hop.innerHTML = `
-        <div class="dong-kq"><strong>Dãy đã sắp xếp:</strong> ${mang.join(", ")}</div>
-        <div class="dong-kq"><strong>Cách tính:</strong> ${giaiThich}</div>
-        <div class="dong-kq"><strong>Số trung vị Mₑ = ${lamTron(trungVi, 6)}</strong></div>
-        <div><strong>Số trung bình x̄ = ${lamTron(trungBinh, 6)}</strong></div>
+        <div class="dong-kq"><strong>Dãy đã sắp xếp (n = ${n}):</strong> ${mang.join(", ")}</div>
+        <div class="dong-kq"><strong>Số trung bình x̄:</strong> ${lamTron(trungBinh, 4)} &nbsp;|&nbsp; <strong>Trung vị Mₑ:</strong> ${lamTron(trungVi, 4)}</div>
+        <hr class="ke">
+        <div class="dong-kq"><strong>Khoảng biến thiên R:</strong> ${lamTron(xMax)} − ${lamTron(xMin)} = <strong>${lamTron(khoangBienThien, 4)}</strong></div>
+        <div class="dong-kq"><strong>Phương sai s²:</strong> <strong>${lamTron(phuongSai, 4)}</strong></div>
+        <div class="dong-kq"><strong>Độ lệch chuẩn s:</strong> <strong>${lamTron(doLechChuan, 4)}</strong></div>
+        ${dongTuPhanVi}
       `;
     }
 
@@ -699,41 +744,73 @@
       }
     }
 
-    // 5.3 Tích vô hướng & Góc
+    // 5.3 Tích vô hướng của 2 vectơ (Cả tọa độ lẫn độ dài & góc)
+    function doiKieuVT3() {
+      const kieu = document.getElementById("vt3_kieu").value;
+      document.getElementById("vt3_toado").classList.toggle("an", kieu !== "toado");
+      document.getElementById("vt3_dodaigoc").classList.toggle("an", kieu !== "dodaigoc");
+      document.getElementById("vt3_kq").innerHTML = "Kết quả sẽ hiện ở đây...";
+    }
+
     function tinhVT3() {
-      const ux = laySo("vt3_ux"), uy = laySo("vt3_uy");
-      const vx = laySo("vt3_vx"), vy = laySo("vt3_vy");
+      const kieu = document.getElementById("vt3_kieu").value;
       const hop = document.getElementById("vt3_kq");
 
-      if ([ux, uy, vx, vy].some(Number.isNaN)) {
-        hop.innerHTML = "Vui lòng nhập đầy đủ tọa độ của u và v.";
-        return;
-      }
+      if (kieu === "toado") {
+        const ux = laySo("vt3_ux"), uy = laySo("vt3_uy");
+        const vx = laySo("vt3_vx"), vy = laySo("vt3_vy");
+        if ([ux, uy, vx, vy].some(Number.isNaN)) {
+          hop.innerHTML = "Vui lòng nhập đầy đủ tọa độ của u và v.";
+          return;
+        }
 
-      const dU = Math.hypot(ux, uy), dV = Math.hypot(vx, vy);
-      const tvh = ux * vx + uy * vy;
-      const det = ux * vy - uy * vx;
+        const dU = Math.hypot(ux, uy), dV = Math.hypot(vx, vy);
+        const tvh = ux * vx + uy * vy;
+        const det = ux * vy - uy * vx;
 
-      let gocStr, quanHe;
-      if (dU === 0 || dV === 0) {
-        gocStr = "Không xác định (có vectơ-không)";
-        quanHe = "Có vectơ-không (cùng phương với mọi vectơ)";
+        let gocStr, quanHe;
+        if (dU === 0 || dV === 0) {
+          gocStr = "Không xác định (có vectơ-không)";
+          quanHe = "Có vectơ-không (tích vô hướng bằng 0)";
+        } else {
+          const cosG = gioiHanCos(tvh / (dU * dV));
+          const gocDo = sangDo(Math.acos(cosG));
+          gocStr = `${lamTron(gocDo)}° (cos = ${lamTron(cosG)})`;
+
+          if (Math.abs(tvh) < 1e-9) quanHe = "Hai vectơ vuông góc (u ⊥ v)";
+          else if (Math.abs(det) < 1e-9) quanHe = tvh > 0 ? "Cùng phương, cùng hướng (góc 0°)" : "Cùng phương, ngược hướng (góc 180°)";
+          else quanHe = tvh > 0 ? "Góc giữa 2 vectơ là góc nhọn" : "Góc giữa 2 vectơ là góc tù";
+        }
+
+        hop.innerHTML = `
+          <div class="dong-kq"><strong>Công thức:</strong> u · v = x₁x₂ + y₁y₂</div>
+          <div class="dong-kq"><strong>Tích vô hướng (u · v):</strong> <strong>${lamTron(tvh)}</strong></div>
+          <div class="dong-kq"><strong>Độ dài:</strong> |u| = ${lamTron(dU)} | |v| = ${lamTron(dV)}</div>
+          <div class="dong-kq"><strong>Góc (u, v):</strong> ${gocStr}</div>
+          <div><strong>Nhận xét:</strong> ${quanHe}</div>
+        `;
       } else {
-        const cosG = gioiHanCos(tvh / (dU * dV));
-        const gocDo = sangDo(Math.acos(cosG));
-        gocStr = `${lamTron(gocDo)}° (cos = ${lamTron(cosG)})`;
+        const du = laySo("vt3_du"), dv = laySo("vt3_dv"), goc = laySo("vt3_goc");
+        if ([du, dv, goc].some(Number.isNaN) || du < 0 || dv < 0 || goc < 0 || goc > 180) {
+          hop.innerHTML = "Độ dài phải ≥ 0 và góc phải nằm trong đoạn [0°; 180°].";
+          return;
+        }
+        let cosG = Math.cos(sangRadian(goc));
+        if (Math.abs(cosG) < 1e-12) cosG = 0;
+        const tvh = du * dv * cosG;
 
-        if (Math.abs(tvh) < 1e-9) quanHe = "Hai vectơ vuông góc (u ⊥ v)";
-        else if (Math.abs(det) < 1e-9) quanHe = tvh > 0 ? "Cùng phương, cùng hướng" : "Cùng phương, ngược hướng";
-        else quanHe = "Không cùng phương, không vuông góc";
+        let nhanXet = "";
+        if (du === 0 || dv === 0) nhanXet = "Có vectơ-không nên tích vô hướng bằng 0";
+        else if (Math.abs(tvh) < 1e-9) nhanXet = "Hai vectơ vuông góc (u ⊥ v)";
+        else nhanXet = tvh > 0 ? "Tích dương (góc nhọn hoặc 0°)" : "Tích âm (góc tù hoặc 180°)";
+
+        hop.innerHTML = `
+          <div class="dong-kq"><strong>Công thức:</strong> u · v = |u| · |v| · cos(${lamTron(goc)}°)</div>
+          <div class="dong-kq"><strong>Giá trị cos(${lamTron(goc)}°):</strong> ${lamTron(cosG)}</div>
+          <div class="dong-kq"><strong>Tích vô hướng (u · v):</strong> <strong>${lamTron(tvh)}</strong></div>
+          <div><strong>Nhận xét:</strong> ${nhanXet}</div>
+        `;
       }
-
-      hop.innerHTML = `
-        <div class="dong-kq"><strong>Độ dài:</strong> |u| = ${lamTron(dU)} | |v| = ${lamTron(dV)}</div>
-        <div class="dong-kq"><strong>Tích vô hướng (u · v):</strong> ${lamTron(tvh)}</div>
-        <div class="dong-kq"><strong>Góc (u, v):</strong> ${gocStr}</div>
-        <div><strong>Quan hệ:</strong> ${quanHe}</div>
-      `;
     }
 
     // 5.4 Mặt phẳng tọa độ Oxy
