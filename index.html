@@ -212,6 +212,41 @@
     #screen-ly .nut-mau:hover { background: #ede9fe; }
     #screen-ly details.huong-dan summary { color: #6d28d9; }
 
+    /* ================= TÔNG XANH NGỌC RIÊNG CHO HÓA HỌC ================= */
+    .hoa-main-panel, .hoa-sub-panel { display: none; }
+    .hoa-main-panel.hien, .hoa-sub-panel.hien { display: block; }
+    .hoa-tab-btn {
+      padding: 9px 5px; border: 1px solid #cbd5e1; background: #f8fafc;
+      border-radius: 8px; cursor: pointer; font-weight: bold;
+      font-size: 12.2px; color: #334155; transition: 0.15s;
+    }
+    .hoa-tab-btn:hover { background: #d1fae5; }
+    .hoa-tab-btn.active { background: #059669; color: #ffffff; border-color: #059669; }
+    .hoa-tab-btn.hoa-pro { border-color: #6ee7b7; background: #ecfdf5; color: #047857; }
+    .hoa-tab-btn.hoa-pro.active { background: linear-gradient(90deg, #059669, #047857); color: #ffffff; }
+    .hoa-sub-btn {
+      padding: 8px 6px; border: 1px solid #a7f3d0; background: #ecfdf5;
+      border-radius: 7px; cursor: pointer; font-weight: bold;
+      font-size: 12.2px; color: #047857;
+    }
+    .hoa-sub-btn.active { background: #047857; color: #ffffff; border-color: #047857; }
+    #screen-hoa .hop-kq { border-left-color: #059669; }
+    #screen-hoa .ket-luan { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    #screen-hoa .badge-dang { background: #d1fae5; color: #065f46; }
+    #screen-hoa .nut-mau { border-color: #6ee7b7; background: #ecfdf5; color: #065f46; }
+    #screen-hoa .nut-mau:hover { background: #d1fae5; }
+    #screen-hoa details.huong-dan summary { color: #047857; }
+    .ao-wrap { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 6px; }
+    .ao-grp { display: inline-flex; flex-direction: column; align-items: center; }
+    .ao-cells { display: inline-flex; }
+    .ao-cell {
+      width: 26px; height: 26px; border: 1.5px solid #047857; background: #ffffff;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: bold; font-size: 13px; color: #065f46; margin-left: -1.5px;
+    }
+    .ao-cell:first-child { margin-left: 0; }
+    .ao-lbl { font-size: 11px; color: #475569; margin-top: 2px; font-weight: bold; }
+
     /* ================= Ô NHẬP & KẾT QUẢ ================= */
     label {
       display: block;
@@ -422,30 +457,30 @@
       .subject-icon { font-size: 28px; }
       .subject-name { font-size: 14.5px; }
       .hero-title { font-size: 17.5px; }
-      .main-tab-btn, .ly-tab-btn { font-size: 11.2px; padding: 8px 3px; }
+      .main-tab-btn, .ly-tab-btn, .hoa-tab-btn { font-size: 11.2px; padding: 8px 3px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ================= POPUP THÔNG BÁO UPDATE 1.3.0 ================= -->
+  <!-- ================= POPUP THÔNG BÁO UPDATE 1.4.0 ================= -->
   <div id="updateModal" class="update-overlay da-tat" onclick="if(event.target === this) dongUpdate()">
     <div class="update-box">
-      <div class="update-header">
+      <div class="update-header" style="background: linear-gradient(90deg, #2563eb, #7c3aed, #059669);">
         <div class="update-title-wrap">
-          <span class="update-badge">1.3.0</span>
-          <span class="update-title" data-i18n="upd_title">📣📣 Update 1.3.0 – Mở khóa Vật Lí 10 🎉🎉🎉</span>
+          <span class="update-badge">1.4.0</span>
+          <span class="update-title" data-i18n="upd_title">📣📣 Update 1.4.0 – Trọn Bộ A00: Mở Khóa Hóa 10 🎉🎉🎉</span>
         </div>
         <button class="update-close" onclick="dongUpdate()" title="Đóng">✕</button>
       </div>
       <div class="update-body">
         <p class="update-intro" data-i18n="upd_intro">Bản cập nhật này chúng ta sẽ có:</p>
         <ul class="update-list">
-          <li data-i18n="upd_1">Hoàn thiện trọn bộ 7 chương SGK Vật lí 10 gộp chung 1 file index.html duy nhất</li>
-          <li data-i18n="upd_2">Thêm Gia sư Vật Lí Offline Pro (16 dạng bài, tự đổi đơn vị SI: km/h, g, cm, tấn, phút)</li>
-          <li data-i18n="upd_3">Đủ công cụ Lý: Động học, Ném ngang/xiên, Ma sát, Moment, Cơ năng, Động lượng, Tròn đều, Lò xo & Áp suất</li>
-          <li data-i18n="upd_4">Giữ trọn bộ 5 chương Toán 10 + Gia sư Toán Offline Pro (16 dạng bài giải từng bước)</li>
-          <li data-i18n="upd_5">Giao diện Công Cụ A00 không cần đăng nhập, 2 ngôn ngữ VI/EN & chạy Offline 100%</li>
+          <li data-i18n="upd_1">Mở khóa trọn bộ 7 chương SGK Hóa học 10 (Kết nối tri thức) – hoàn thiện 100% khối A00!</li>
+          <li data-i18n="upd_2">Thêm Gia sư Hóa Học Offline Pro (16 dạng bài giải từng bước) & Máy tính Mol – Nồng độ – M</li>
+          <li data-i18n="upd_3">Đủ công cụ Hóa: Cấu hình e + Ô AO, Đồng vị, Bảng tuần hoàn, Liên kết, Cân bằng Oxi hóa–khử, Enthalpy ΔH, Van't Hoff & Halogen</li>
+          <li data-i18n="upd_4">Gộp chung trọn bộ Toán 10 + Vật lí 10 + Hóa học 10 trong duy nhất 1 file index.html</li>
+          <li data-i18n="upd_5">Không cần đăng nhập, đổi nhanh 2 ngôn ngữ VI/EN & chạy Offline 100%</li>
         </ul>
         <label class="update-check">
           <input type="checkbox" id="chkKhongHienLai">
@@ -490,7 +525,7 @@
         <button class="subject-card card-hoa" onclick="moMon('screen-hoa')">
           <div class="subject-icon">🧪</div>
           <div class="subject-name" data-i18n="sub_chem">HÓA</div>
-          <div class="subject-tag" data-i18n="tag_soon">Sắp ra mắt</div>
+          <div class="subject-tag" data-i18n="tag_hoa_ready">Gia sư Pro + 7 Ch.</div>
         </button>
       </div>
     </div>
@@ -1118,23 +1153,465 @@
       </div>
     </div>
 
-    <!-- ==================== MÀN HÌNH 4: MÔN HÓA ==================== -->
+    <!-- ==================== MÀN HÌNH 4: MÔN HÓA HỌC 10 (TRỌN BỘ 7 CHƯƠNG) ==================== -->
     <div id="screen-hoa" class="screen">
       <div class="subject-header">
         <button class="btn-back" onclick="veTrangChu()" data-i18n="btn_back">← Quay lại</button>
-        <h2 class="subject-heading" data-i18n="chem_header">🧪 HÓA HỌC LỚP 10</h2>
+        <h2 class="subject-heading" data-i18n="hoa_header" style="color:#047857;">🧪 HÓA HỌC LỚP 10 (7 CHƯƠNG)</h2>
       </div>
-      <div class="coming-box">
-        <div class="coming-icon">🧪</div>
-        <strong data-i18n="soon_title_chem">Khu vực Hóa Học đang được xây dựng!</strong>
-        <p data-i18n="chem_desc">Sắp cập nhật: Cấu hình electron, Hiệu độ âm điện & phân loại liên kết, Tính số mol – khối lượng – thể tích khí và Phản ứng oxi hóa khử.</p>
+
+      <div class="main-menu">
+        <button class="hoa-tab-btn hoa-pro active" onclick="hoa_chuyenTab('hoa-tab0', this)" data-i18n="hoa_t0">🤖 Gia sư Pro</button>
+        <button class="hoa-tab-btn" onclick="hoa_chuyenTab('hoa-tab1', this)" data-i18n="hoa_t1">Ch. 1: Nguyên tử</button>
+        <button class="hoa-tab-btn" onclick="hoa_chuyenTab('hoa-tab2', this)" data-i18n="hoa_t2">Ch. 2: Bảng TH</button>
+        <button class="hoa-tab-btn" onclick="hoa_chuyenTab('hoa-tab3', this)" data-i18n="hoa_t3">Ch. 3: Liên kết</button>
+        <button class="hoa-tab-btn" onclick="hoa_chuyenTab('hoa-tab4', this)" data-i18n="hoa_t4">Ch. 4–5: Oxi hóa & ΔH</button>
+        <button class="hoa-tab-btn" onclick="hoa_chuyenTab('hoa-tab5', this)" data-i18n="hoa_t5">Ch. 6–7: Tốc độ & Hal</button>
+      </div>
+
+      <!-- TAB 0 HÓA: GIA SƯ HÓA PRO + MOL & PHÂN TỬ KHỐI -->
+      <div id="hoa-tab0" class="hoa-main-panel hien">
+        <div class="sub-menu">
+          <button class="hoa-sub-btn active" onclick="hoa_chuyenCon('hoa-s0a', this)" data-i18n="hoa_s0a">Gia sư (16 dạng)</button>
+          <button class="hoa-sub-btn" onclick="hoa_chuyenCon('hoa-s0b', this)" data-i18n="hoa_s0b">Mol, M & Nồng độ</button>
+        </div>
+
+        <div id="hoa-s0a" class="hoa-sub-panel hien">
+          <h3 data-i18n="hoa_gs_title">🤖 Gia sư Hóa Học 10 Offline Pro (16 dạng bài)</h3>
+          <div class="ghi-chu" data-i18n="hoa_gs_hint">Dán đề bài Hóa học 10 vào ô dưới (hoặc bấm thử các đề mẫu chuẩn SGK bên dưới):</div>
+          <div class="mau-de-wrap">
+            <button class="nut-mau" onclick="hoa_napMau('tonghat')">Tổng hạt (S=58)</button>
+            <button class="nut-mau" onclick="hoa_napMau('tonghat_pt')">Tổng hạt (%)</button>
+            <button class="nut-mau" onclick="hoa_napMau('dongvi_tb')">NTK TB (Cl)</button>
+            <button class="nut-mau" onclick="hoa_napMau('dongvi_pt')">Tìm % đồng vị (Cu)</button>
+            <button class="nut-mau" onclick="hoa_napMau('cauhinh')">Cấu hình e & AO</button>
+            <button class="nut-mau" onclick="hoa_napMau('2nt')">2 NT kế tiếp (Z=25)</button>
+            <button class="nut-mau" onclick="hoa_napMau('sosanh')">So sánh R, χ</button>
+            <button class="nut-mau" onclick="hoa_napMau('lienket')">Loại liên kết (Δχ)</button>
+            <button class="nut-mau" onclick="hoa_napMau('sooxh')">Số oxi hóa</button>
+            <button class="nut-mau" onclick="hoa_napMau('canbang')">Cân bằng Oxi hóa–khử</button>
+            <button class="nut-mau" onclick="hoa_napMau('enthalpy_f')">ΔH nhiệt tạo thành</button>
+            <button class="nut-mau" onclick="hoa_napMau('enthalpy_eb')">ΔH năng lượng LK</button>
+            <button class="nut-mau" onclick="hoa_napMau('vanthoff')">Hệ số Van't Hoff</button>
+            <button class="nut-mau" onclick="hoa_napMau('halide')">2 muối Halide + AgNO₃</button>
+          </div>
+          <textarea id="hoa_debai" rows="4" placeholder="VD: Tổng số hạt proton, neutron và electron trong nguyên tử X là 58. Số hạt mang điện nhiều hơn số hạt không mang điện là 18. Xác định X..."></textarea>
+          <div class="hang-2" style="margin-top:8px;">
+            <button class="nut-tinh" style="margin-top:0; flex:3;" onclick="hoa_giaiBaiDo()" data-i18n="btn_word">Phân tích & Giải từng bước</button>
+            <button class="btn-mini" style="flex:1; padding:10px;" onclick="document.getElementById('hoa_debai').value=''; document.getElementById('hoa_gs_kq').innerHTML=TU_DIEN[ngonNgu].res_wait;">Xóa đề</button>
+          </div>
+          <div id="hoa_gs_kq" class="hop-kq" data-i18n="res_wait">Kết quả và lời giải từng bước sẽ hiện ở đây...</div>
+          <details class="huong-dan">
+            <summary>📚 Xem 16 dạng bài Gia sư Hóa Học 10 giải được (Offline)</summary>
+            <ul>
+              <li><strong>1. Thành phần nguyên tử:</strong> Tìm p, n, e, số khối A từ điện tích hạt nhân hoặc kí hiệu.</li>
+              <li><strong>2. Bài toán Tổng số hạt:</strong> Biết 2Z+N và hiệu (2Z−N), hoặc tỉ lệ % hạt không mang điện, hoặc chỉ biết tổng hạt S ≤ 82.</li>
+              <li><strong>3. Nguyên tử khối trung bình Ā:</strong> Tính Ā từ % các đồng vị (Cl, Ne, Mg...).</li>
+              <li><strong>4. Tìm % đồng vị / Số khối A₂:</strong> Biết Ā và A₁, A₂ (như bài Cu 63,546) hoặc biết Ā, A₁, x₁% (như bài V 50,94).</li>
+              <li><strong>5. Cấu hình electron & Ô orbital:</strong> Viết cấu hình e, sơ đồ AO, số e độc thân, kim loại/phi kim cho Z = 1–36.</li>
+              <li><strong>6. Vị trí Bảng tuần hoàn & Hợp chất:</strong> Xác định ô, chu kì, nhóm, oxide cao nhất & hydroxide tương ứng.</li>
+              <li><strong>7. Hai nguyên tố kế tiếp (chu kì/nhóm):</strong> Tìm A, B khi biết tổng Z_A + Z_B (như Câu 6 tr.47).</li>
+              <li><strong>8. So sánh Bán kính R, Độ âm điện χ, Tính KL/PK:</strong> Tự sắp xếp và giải thích theo quy luật tuần hoàn.</li>
+              <li><strong>9. Phân loại liên kết theo Δχ:</strong> Liên kết CHT không cực, CHT phân cực, Liên kết ion (Bảng 6.2 & 12.1).</li>
+              <li><strong>10. Công thức Lewis, số liên kết σ–π & Liên kết Hydrogen:</strong> Tra cứu nhanh 25+ phân tử SGK.</li>
+              <li><strong>11. Xác định Số oxi hóa:</strong> Tự tính số oxi hóa của mọi nguyên tố trong hợp chất & ion.</li>
+              <li><strong>12. Cân bằng PTHH & Thăng bằng electron:</strong> Cân bằng tự động, chỉ rõ chất khử, chất oxi hóa.</li>
+              <li><strong>13. Biến thiên Enthalpy Δ_r H° theo nhiệt tạo thành (Bảng 17.1):</strong> Tự tra Δ_f H° và kết luận tỏa/thu nhiệt.</li>
+              <li><strong>14. Biến thiên Enthalpy Δ_r H° theo năng lượng liên kết E_b (Bảng 12.2):</strong> Tính ΔH & tỏa/thu nhiệt.</li>
+              <li><strong>15. Tốc độ trung bình & Hệ số nhiệt độ Van't Hoff:</strong> Tính v_tb, hệ số γ, tốc độ ở T₂ hoặc nhiệt độ cần chỉnh.</li>
+              <li><strong>16. Halogen, Muối Halide + AgNO₃ & Muối biển/Khử trùng Cl₂:</strong> Tìm 2 halogen kế tiếp, tính m muối/Cl₂.</li>
+            </ul>
+          </details>
+        </div>
+
+        <div id="hoa-s0b" class="hoa-sub-panel">
+          <h3>Tính Phân tử khối (M), Số mol (n), Khối lượng, Thể tích (đkc) & Nồng độ</h3>
+          <label>Nhập công thức hóa học (hỗ trợ ngoặc & muối ngậm nước):</label>
+          <div class="hang-2">
+            <input type="text" id="hoa_m_ct" placeholder="VD: H2SO4, Al2(SO4)3, CuSO4.5H2O">
+            <button class="nut-tinh" style="margin-top:4px; flex:0 0 110px;" onclick="hoa_tinhM()">Tính M</button>
+          </div>
+          <label>Quy đổi Mol – Khối lượng – Thể tích khí (đkc 24,79 L/mol) – Nồng độ:</label>
+          <div class="hang-2">
+            <div><label>Khối lượng mol M (g/mol):</label><input type="number" step="any" id="hoa_mol_M" placeholder="Tự điền khi bấm Tính M"></div>
+            <div><label>Chọn đại lượng đã biết:</label>
+              <select id="hoa_mol_kieu">
+                <option value="m">Khối lượng chất tan m (g)</option>
+                <option value="n">Số mol n (mol)</option>
+                <option value="v">Thể tích khí V ở đkc (L)</option>
+              </select>
+            </div>
+          </div>
+          <div class="hang-3">
+            <div><label>Giá trị đã biết:</label><input type="number" step="any" id="hoa_mol_val" placeholder="VD: 9.8"></div>
+            <div><label>V dung dịch (L) (tùy chọn):</label><input type="number" step="any" id="hoa_mol_vdd" placeholder="Tính C_M"></div>
+            <div><label>m dung dịch (g) (tùy chọn):</label><input type="number" step="any" id="hoa_mol_mdd" placeholder="Tính C%"></div>
+          </div>
+          <button class="nut-tinh" onclick="hoa_tinhMol()" data-i18n="btn_calc">Tính & Giải thích từng bước</button>
+          <div id="hoa_mol_kq" class="hop-kq" data-i18n="res_wait">Kết quả và lời giải từng bước sẽ hiện ở đây...</div>
+        </div>
+      </div>
+
+      <!-- TAB 1 HÓA: CHƯƠNG 1 (CẤU TẠO NGUYÊN TỬ) -->
+      <div id="hoa-tab1" class="hoa-main-panel">
+        <div class="sub-menu cols-3">
+          <button class="hoa-sub-btn active" onclick="hoa_chuyenCon('hoa-s1a', this)" data-i18n="hoa_s1a">Hạt & Tổng hạt</button>
+          <button class="hoa-sub-btn" onclick="hoa_chuyenCon('hoa-s1b', this)" data-i18n="hoa_s1b">Đồng vị & Ā</button>
+          <button class="hoa-sub-btn" onclick="hoa_chuyenCon('hoa-s1c', this)" data-i18n="hoa_s1c">Cấu hình e & AO</button>
+        </div>
+
+        <div id="hoa-s1a" class="hoa-sub-panel hien">
+          <h3>Thành phần nguyên tử & Giải bài toán Tổng số hạt (Bài 1–2)</h3>
+          <label>Chọn dạng bài:</label>
+          <select id="hoa_hat_mode" onchange="hoa_doiModeHat()">
+            <option value="coban">Tìm p, n, e, A (Nhập 2 trong 3: Z, N, A)</option>
+            <option value="tonghieu">Tổng số hạt S = 2Z + N & Hiệu (mang điện − không mang điện)</option>
+            <option value="tongtyle">Tổng số hạt S = 2Z + N & Tỉ lệ % (hoặc N/2Z)</option>
+            <option value="chibietS">Chỉ biết Tổng số hạt S (dùng 1 ≤ N/Z ≤ 1,52)</option>
+          </select>
+          <div id="hoa_hat_coban">
+            <div class="ghi-chu">Nhập 2 trong 3 ô, để trống ô còn lại:</div>
+            <div class="hang-3">
+              <div><label>Số proton Z:</label><input type="number" step="1" id="hoa_h_z" placeholder="VD: 13"></div>
+              <div><label>Số neutron N:</label><input type="number" step="1" id="hoa_h_n" placeholder="VD: 14"></div>
+              <div><label>Số khối A:</label><input type="number" step="1" id="hoa_h_a" placeholder="VD: 27"></div>
+            </div>
+          </div>
+          <div id="hoa_hat_tong" class="an">
+            <div class="hang-2">
+              <div><label>Tổng số hạt S = p + n + e:</label><input type="number" step="1" id="hoa_h_s" placeholder="VD: 58"></div>
+              <div id="hoa_h_d_wrap"><label id="hoa_h_d_lbl">Mang điện nhiều hơn không mang điện:</label><input type="number" step="any" id="hoa_h_d" placeholder="VD: 18"></div>
+            </div>
+          </div>
+          <button class="nut-tinh" onclick="hoa_tinhHat()" data-i18n="btn_calc">Tính & Giải thích từng bước</button>
+          <div id="hoa_hat_kq" class="hop-kq" data-i18n="res_wait">Kết quả và lời giải từng bước sẽ hiện ở đây...</div>
+        </div>
+
+        <div id="hoa-s1b" class="hoa-sub-panel">
+          <h3>Đồng vị & Nguyên tử khối trung bình Ā (Bài 2)</h3>
+          <label>Chọn dạng bài:</label>
+          <select id="hoa_dv_mode" onchange="hoa_doiModeDV()">
+            <option value="tb">Tính nguyên tử khối trung bình Ā từ danh sách đồng vị</option>
+            <option value="timpt">Biết Ā và A₁, A₂ → Tìm % số nguyên tử mỗi đồng vị</option>
+            <option value="tima2">Biết Ā, A₁ và % đồng vị 1 → Tìm số khối đồng vị 2 (A₂)</option>
+          </select>
+          <div id="hoa_dv_tb">
+            <div class="ghi-chu">Nhập dạng <strong>Số_khối:%</strong> cách nhau bằng dấu phẩy (VD: <strong>35:75.77, 37:24.23</strong> hoặc <strong>20:90, 21:1, 22:9</strong>):</div>
+            <input type="text" id="hoa_dv_list" value="35:75.77, 37:24.23" placeholder="VD: 35:75.77, 37:24.23">
+          </div>
+          <div id="hoa_dv_2" class="an">
+            <div class="hang-3">
+              <div><label>NTK trung bình Ā:</label><input type="number" step="any" id="hoa_dv_atb" placeholder="VD: 63.546"></div>
+              <div><label>Số khối A₁:</label><input type="number" step="any" id="hoa_dv_a1" placeholder="VD: 63"></div>
+              <div><label id="hoa_dv_x3_lbl">Số khối A₂:</label><input type="number" step="any" id="hoa_dv_x3" placeholder="VD: 65"></div>
+            </div>
+          </div>
+          <button class="nut-tinh" onclick="hoa_tinhDongVi()" data-i18n="btn_calc">Tính & Giải thích từng bước</button>
+          <div id="hoa_dv_kq" class="hop-kq" data-i18n="res_wait">Kết quả và lời giải từng bước sẽ hiện ở đây...</div>
+        </div>
+
+        <div id="hoa-s1c" class="hoa-sub-panel">
+          <h3>Cấu hình Electron & Biểu diễn Ô Orbital (AO) (Bài 3)</h3>
+          <label>Nhập số hiệu nguyên tử Z (1 → 36) hoặc kí hiệu nguyên tố (VD: 17, Cl, Fe, Cu):</label>
+          <div class="hang-2">
+            <input type="text" id="hoa_ch_in" placeholder="VD: 14, Si, 26, Fe, 29, Cu">
+            <select id="hoa_ch_ion" style="flex:0 0 130px;">
+              <option value="0">Nguyên tử (0)</option>
+              <option value="1">Ion +1</option><option value="2">Ion +2</option><option value="3">Ion +3</option>
+              <option value="-1">Ion −1</option><option value="-2">Ion −2</option><option value="-3">Ion −3</option>
+            </select>
+          </div>
+          <button class="nut-tinh" onclick="hoa_tinhCauHinh()" data-i18n="btn_calc">Viết cấu hình e & Vẽ ô orbital</button>
+          <div id="hoa_ch_kq" class="hop-kq" data-i18n="res_wait">Kết quả và lời giải từng bước sẽ hiện ở đây...</div>
+        </div>
+      </div>
+
+      <!-- TAB 2 HÓA: CHƯƠNG 2 (BẢNG TUẦN HOÀN & ĐỊNH LUẬT TUẦN HOÀN) -->
+      <div id="hoa-tab2" class="hoa-main-panel">
+        <div class="sub-menu">
+          <button class="hoa-sub-btn active" onclick="hoa_chuyenCon('hoa-s2a', this)" data-i18n="hoa_s2a">Vị trí & Hợp chất</button>
+          <button class="hoa-sub-btn" onclick="hoa_chuyenCon('hoa-s2b', this)" data-i18n="hoa_s2b">So sánh & 2 NT kế</button>
+        </div>
+
+        <div id="hoa-s2a" class="hoa-sub-panel hien">
+          <h3>Ý nghĩa Bảng tuần hoàn: Vị trí ↔ Cấu hình ↔ Oxide & Hydroxide (Bài 5, 7, 8)</h3>
+          <label>Nhập Z (1 → 36) hoặc kí hiệu nguyên tố (VD: 16, S, Al, Ca, Cl):</label>
+          <input type="text" id="hoa_bth_in" placeholder="VD: 16 hoặc S hoặc Mg">
+          <button class="nut-tinh" onclick="hoa_tinhBTH()" data-i18n="btn_calc">Phân tích vị trí & Tính chất</button>
+          <div id="hoa_bth_kq" class="hop-kq" data-i18n="res_wait">Kết quả và lời giải từng bước sẽ hiện ở đây...</div>
+        </div>
+
+        <div id="hoa-s2b" class="hoa-sub-panel">
+          <h3>So sánh tính chất tuần hoàn & Bài toán 2 nguyên tố kế tiếp (Bài 6, 9)</h3>
+          <label>Chọn chức năng:</label>
+          <select id="hoa_ss_mode" onchange="document.getElementById('hoa_ss_day').classList.toggle('an', this.value!=='day'); document.getElementById('hoa_ss_2nt').classList.toggle('an', this.value!=='2nt');">
+            <option value="day">So sánh & Sắp xếp dãy nguyên tố (Bán kính R, Độ âm điện χ, KL/PK)</option>
+            <option value="2nt">Tìm 2 nguyên tố kế tiếp (trong chu kì hoặc nhóm A) biết Z_A + Z_B</option>
+          </select>
+          <div id="hoa_ss_day">
+            <label>Nhập 2 đến 6 nguyên tố (kí hiệu hoặc Z, cách nhau dấu phẩy):</label>
+            <input type="text" id="hoa_ss_list" placeholder="VD: Ca, Mg, P, S hoặc Na, Mg, Al, Si">
+          </div>
+          <div id="hoa_ss_2nt" class="an">
+            <div class="hang-2">
+              <div><label>Tổng số hiệu nguyên tử (Z_A + Z_B):</label><input type="number" step="1" id="hoa_2nt_sum" placeholder="VD: 25"></div>
+              <div><label>Vị trí tương đối:</label>
+                <select id="hoa_2nt_rel">
+                  <option value="ck">Kế tiếp trong cùng 1 chu kì (ΔZ = 1)</option>
+                  <option value="nhom">Kế tiếp trong cùng 1 nhóm A (ΔZ = 8 hoặc 18)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <button class="nut-tinh" onclick="hoa_tinhSoSanh()" data-i18n="btn_calc">So sánh & Giải thích từng bước</button>
+          <div id="hoa_ss_kq" class="hop-kq" data-i18n="res_wait">Kết quả và lời giải từng bước sẽ hiện ở đây...</div>
+        </div>
+      </div>
+
+      <!-- TAB 3 HÓA: CHƯƠNG 3 (LIÊN KẾT HÓA HỌC) -->
+      <div id="hoa-tab3" class="hoa-main-panel">
+        <div class="sub-menu">
+          <button class="hoa-sub-btn active" onclick="hoa_chuyenCon('hoa-s3a', this)" data-i18n="hoa_s3a">Độ âm điện & Ion</button>
+          <button class="hoa-sub-btn" onclick="hoa_chuyenCon('hoa-s3b', this)" data-i18n="hoa_s3b">Lewis, σ–π & H-bond</button>
+        </div>
+
+        <div id="hoa-s3a" class="hoa-sub-panel hien">
+          <h3>Phân loại Liên kết theo hiệu độ âm điện |Δχ| (Bảng 6.2 & 12.1)</h3>
+          <div class="ghi-chu">0 ≤ |Δχ| &lt; 0,4: CHT không phân cực | 0,4 ≤ |Δχ| &lt; 1,7: CHT phân cực | |Δχ| ≥ 1,7: Liên kết ion.</div>
+          <div class="hang-2">
+            <div><label>Nguyên tố thứ nhất:</label><input type="text" id="hoa_lk_e1" placeholder="VD: Na, H, Mg, C"></div>
+            <div><label>Nguyên tố thứ hai:</label><input type="text" id="hoa_lk_e2" placeholder="VD: Cl, O, Br, N"></div>
+          </div>
+          <button class="nut-tinh" onclick="hoa_tinhLienKet()" data-i18n="btn_calc">Tính |Δχ| & Phân loại liên kết</button>
+          <div id="hoa_lk_kq" class="hop-kq" data-i18n="res_wait">Kết quả và lời giải từng bước sẽ hiện ở đây...</div>
+        </div>
+
+        <div id="hoa-s3b" class="hoa-sub-panel">
+          <h3>Công thức Lewis, Liên kết σ–π, Xen phủ AO & Liên kết Hydrogen (Bài 10–13)</h3>
+          <label>Chọn phân tử chuẩn SGK hoặc gõ công thức (VD: CO2, NH3, C2H4, C2H2, H2O):</label>
+          <div class="hang-2">
+            <select id="hoa_lw_sel" onchange="document.getElementById('hoa_lw_in').value=this.value; hoa_traLewis();">
+              <option value="">-- Chọn phân tử mẫu --</option>
+              <option value="H2">H₂ (Xen phủ s–s)</option>
+              <option value="Cl2">Cl₂ (Xen phủ p–p)</option>
+              <option value="O2">O₂ (Liên kết đôi)</option>
+              <option value="N2">N₂ (Liên kết ba)</option>
+              <option value="HF">HF (Liên kết H)</option>
+              <option value="HCl">HCl (CHT phân cực)</option>
+              <option value="H2O">H₂O (Liên kết H)</option>
+              <option value="H2S">H₂S</option>
+              <option value="NH3">NH₃ (Liên kết H)</option>
+              <option value="NH4+">NH₄⁺ (Liên kết cho–nhận)</option>
+              <option value="PH3">PH₃</option>
+              <option value="CH4">CH₄ (Methane)</option>
+              <option value="C2H4">C₂H₄ (Ethene)</option>
+              <option value="C2H2">C₂H₂ (Ethyne)</option>
+              <option value="C2H6">C₂H₆ (Ethane)</option>
+              <option value="CO2">CO₂ (Không cực toàn PT)</option>
+              <option value="CCl4">CCl₄</option>
+              <option value="NF3">NF₃</option>
+              <option value="C2H5OH">C₂H₅OH (Ethanol – LK H)</option>
+              <option value="CH3COOH">CH₃COOH (LK H)</option>
+            </select>
+            <input type="text" id="hoa_lw_in" placeholder="Hoặc gõ: C2H4, CO2...">
+          </div>
+          <button class="nut-tinh" onclick="hoa_traLewis()" data-i18n="btn_calc">Xem Lewis, σ–π & Liên kết H</button>
+          <div id="hoa_lw_kq" class="hop-kq" data-i18n="res_wait">Kết quả và lời giải từng bước sẽ hiện ở đây...</div>
+        </div>
+      </div>
+
+      <!-- TAB 4 HÓA: CHƯƠNG 4 (OXI HÓA - KHỬ) & CHƯƠNG 5 (NĂNG LƯỢNG HÓA HỌC) -->
+      <div id="hoa-tab4" class="hoa-main-panel">
+        <div class="sub-menu cols-3">
+          <button class="hoa-sub-btn active" onclick="hoa_chuyenCon('hoa-s4a', this)" data-i18n="hoa_s4a">Số oxi hóa</button>
+          <button class="hoa-sub-btn" onclick="hoa_chuyenCon('hoa-s4b', this)" data-i18n="hoa_s4b">Cân bằng PTHH</button>
+          <button class="hoa-sub-btn" onclick="hoa_chuyenCon('hoa-s4c', this)" data-i18n="hoa_s4c">Enthalpy ΔH</button>
+        </div>
+
+        <div id="hoa-s4a" class="hoa-sub-panel hien">
+          <h3>Xác định Số oxi hóa theo 4 quy tắc SGK (Bài 15)</h3>
+          <div class="ghi-chu">Nhập công thức phân tử hoặc ion (ion ghi điện tích cuối, VD: <strong>NH4+</strong>, <strong>SO4^2-</strong>, <strong>NO3-</strong>, <strong>KMnO4</strong>, <strong>Fe3O4</strong>, <strong>CaCO3</strong>):</div>
+          <div class="mau-de-wrap">
+            <button class="nut-mau" onclick="document.getElementById('hoa_oxh_in').value='H2SO4'; hoa_tinhOxh();">H₂SO₄</button>
+            <button class="nut-mau" onclick="document.getElementById('hoa_oxh_in').value='KMnO4'; hoa_tinhOxh();">KMnO₄</button>
+            <button class="nut-mau" onclick="document.getElementById('hoa_oxh_in').value='K2Cr2O7'; hoa_tinhOxh();">K₂Cr₂O₇</button>
+            <button class="nut-mau" onclick="document.getElementById('hoa_oxh_in').value='Fe3O4'; hoa_tinhOxh();">Fe₃O₄</button>
+            <button class="nut-mau" onclick="document.getElementById('hoa_oxh_in').value='NH4+'; hoa_tinhOxh();">NH₄⁺</button>
+            <button class="nut-mau" onclick="document.getElementById('hoa_oxh_in').value='SO4^2-'; hoa_tinhOxh();">SO₄²⁻</button>
+          </div>
+          <input type="text" id="hoa_oxh_in" placeholder="VD: KMnO4, H2SO4, Fe2O3, NH4+, NO3-">
+          <button class="nut-tinh" onclick="hoa_tinhOxh()" data-i18n="btn_calc">Xác định số oxi hóa từng bước</button>
+          <div id="hoa_oxh_kq" class="hop-kq" data-i18n="res_wait">Kết quả và lời giải từng bước sẽ hiện ở đây...</div>
+        </div>
+
+        <div id="hoa-s4b" class="hoa-sub-panel">
+          <h3>Cân bằng PTHH & Phân tích Oxi hóa – Khử (Thăng bằng electron)</h3>
+          <div class="ghi-chu">Nhập phương trình dùng dấu <strong>-></strong> hoặc <strong>=</strong> (chú ý viết đúng chữ hoa/thường như Fe, Cl, Mn):</div>
+          <div class="mau-de-wrap">
+            <button class="nut-mau" onclick="document.getElementById('hoa_cb_in').value='NH3 + O2 -> NO + H2O'; hoa_canBangPT();">NH₃ + O₂</button>
+            <button class="nut-mau" onclick="document.getElementById('hoa_cb_in').value='Fe2O3 + CO -> Fe + CO2'; hoa_canBangPT();">Fe₂O₃ + CO</button>
+            <button class="nut-mau" onclick="document.getElementById('hoa_cb_in').value='Cu + H2SO4 -> CuSO4 + SO2 + H2O'; hoa_canBangPT();">Cu + H₂SO₄ đặc</button>
+            <button class="nut-mau" onclick="document.getElementById('hoa_cb_in').value='KMnO4 + HCl -> KCl + MnCl2 + Cl2 + H2O'; hoa_canBangPT();">KMnO₄ + HCl</button>
+            <button class="nut-mau" onclick="document.getElementById('hoa_cb_in').value='FeS2 + O2 -> Fe2O3 + SO2'; hoa_canBangPT();">FeS₂ + O₂</button>
+            <button class="nut-mau" onclick="document.getElementById('hoa_cb_in').value='Al + HNO3 -> Al(NO3)3 + NO + H2O'; hoa_canBangPT();">Al + HNO₃</button>
+          </div>
+          <input type="text" id="hoa_cb_in" placeholder="VD: NH3 + O2 -> NO + H2O">
+          <button class="nut-tinh" onclick="hoa_canBangPT()" data-i18n="btn_calc">Cân bằng & Thăng bằng electron</button>
+          <div id="hoa_cb_kq" class="hop-kq" data-i18n="res_wait">Kết quả và lời giải từng bước sẽ hiện ở đây...</div>
+        </div>
+
+        <div id="hoa-s4c" class="hoa-sub-panel">
+          <h3>Biến thiên Enthalpy chuẩn Δ<sub>r</sub>H°<sub>298</sub> (Chương 5 – Bài 17)</h3>
+          <label>Chọn phương pháp tính:</label>
+          <select id="hoa_dh_mode" onchange="hoa_doiModeDH()">
+            <option value="tt">Theo Nhiệt tạo thành chuẩn (Bảng 17.1): ΣΔ_f H°(sp) − ΣΔ_f H°(cđ)</option>
+            <option value="eb">Theo Năng lượng liên kết E_b (Bảng 12.2): ΣE_b(cđ) − ΣE_b(sp)</option>
+            <option value="nhiet">Tính Nhiệt lượng tỏa/thu theo số mol, khối lượng hoặc thể tích (đkc)</option>
+          </select>
+
+          <div id="hoa_dh_tt">
+            <div class="ghi-chu">Nhập từng vế dạng <strong>hệ_số*Công_thức</strong> (tự tra Bảng 17.1, đơn chất = 0) hoặc <strong>hệ_số:giá_trị</strong> (VD: <strong>4:-177.9, 11:0</strong>):</div>
+            <div class="mau-de-wrap">
+              <button class="nut-mau" onclick="document.getElementById('hoa_dh_cd').value='1*CH4(g), 2*O2(g)'; document.getElementById('hoa_dh_sp').value='1*CO2(g), 2*H2O(l)'; hoa_tinhDH();">Đốt CH₄</button>
+              <button class="nut-mau" onclick="document.getElementById('hoa_dh_cd').value='1*SO2(g), 0.5*O2(g)'; document.getElementById('hoa_dh_sp').value='1*SO3(l)'; hoa_tinhDH();">SO₂ + ½O₂</button>
+              <button class="nut-mau" onclick="document.getElementById('hoa_dh_cd').value='4:-177.9, 11:0'; document.getElementById('hoa_dh_sp').value='2*Fe2O3(s), 8*SO2(g)'; hoa_tinhDH();">Đốt FeS₂</button>
+            </div>
+            <label>Các chất đầu (cđ):</label><input type="text" id="hoa_dh_cd" placeholder="VD: 1*CH4(g), 2*O2(g) hoặc 4:-177.9">
+            <label>Các chất sản phẩm (sp):</label><input type="text" id="hoa_dh_sp" placeholder="VD: 1*CO2(g), 2*H2O(l)">
+          </div>
+
+          <div id="hoa_dh_eb" class="an">
+            <div class="ghi-chu">Nhập danh sách liên kết dạng <strong>số_lượng*Liên_kết</strong> (tự tra Bảng 12.2: H-H, Cl-Cl, H-Cl, C-C, C=C, C#C, C-H, C=O, O=O, N#N, N-H, O-H) hoặc <strong>số_lượng:E_b</strong>:</div>
+            <div class="mau-de-wrap">
+              <button class="nut-mau" onclick="document.getElementById('hoa_eb_cd').value='1*H-H, 1*Cl-Cl'; document.getElementById('hoa_eb_sp').value='2*H-Cl'; hoa_tinhDH();">H₂ + Cl₂ → 2HCl</button>
+              <button class="nut-mau" onclick="document.getElementById('hoa_eb_cd').value='1*C=C, 4*C-H, 1*H-H'; document.getElementById('hoa_eb_sp').value='1*C-C, 6*C-H'; hoa_tinhDH();">C₂H₄ + H₂ → C₂H₆</button>
+              <button class="nut-mau" onclick="document.getElementById('hoa_eb_cd').value='1*N#N, 1*O=O'; document.getElementById('hoa_eb_sp').value='2:607'; hoa_tinhDH();">N₂ + O₂ → 2NO</button>
+            </div>
+            <label>Liên kết bị phá vỡ (chất đầu):</label><input type="text" id="hoa_eb_cd" placeholder="VD: 1*H-H, 1*Cl-Cl">
+            <label>Liên kết hình thành (sản phẩm):</label><input type="text" id="hoa_eb_sp" placeholder="VD: 2*H-Cl">
+          </div>
+
+          <div id="hoa_dh_nhiet" class="an">
+            <div class="hang-2">
+              <div><label>Δ_r H° của phản ứng (kJ):</label><input type="number" step="any" id="hoa_q_dh" placeholder="VD: -890.3"></div>
+              <div><label>Hệ số của chất trong PTHH:</label><input type="number" step="any" id="hoa_q_hs" value="1"></div>
+            </div>
+            <div class="hang-3">
+              <div><label>Lượng chất thực tế:</label><input type="number" step="any" id="hoa_q_val" placeholder="VD: 2.479"></div>
+              <div><label>Đơn vị:</label><select id="hoa_q_unit"><option value="mol">mol</option><option value="L">L khí (đkc 24,79)</option><option value="g">gam (cần M)</option></select></div>
+              <div><label>M (g/mol) nếu dùng gam:</label><input type="number" step="any" id="hoa_q_M" placeholder="VD: 16"></div>
+            </div>
+          </div>
+
+          <button class="nut-tinh" onclick="hoa_tinhDH()" data-i18n="btn_calc">Tính Δ_r H° & Kết luận tỏa/thu nhiệt</button>
+          <div id="hoa_dh_kq" class="hop-kq" data-i18n="res_wait">Kết quả và lời giải từng bước sẽ hiện ở đây...</div>
+        </div>
+      </div>
+
+      <!-- TAB 5 HÓA: CHƯƠNG 6 (TỐC ĐỘ PHẢN ỨNG) & CHƯƠNG 7 (HALOGEN) -->
+      <div id="hoa-tab5" class="hoa-main-panel">
+        <div class="sub-menu">
+          <button class="hoa-sub-btn active" onclick="hoa_chuyenCon('hoa-s5a', this)" data-i18n="hoa_s5a">Tốc độ & Van't Hoff</button>
+          <button class="hoa-sub-btn" onclick="hoa_chuyenCon('hoa-s5b', this)" data-i18n="hoa_s5b">Halogen & Muối Halide</button>
+        </div>
+
+        <div id="hoa-s5a" class="hoa-sub-panel hien">
+          <h3>Tốc độ phản ứng & Quy tắc Van't Hoff (Chương 6 – Bài 19)</h3>
+          <label>Chọn dạng bài:</label>
+          <select id="hoa_td_mode" onchange="hoa_doiModeTD()">
+            <option value="vh">Hệ số nhiệt độ Van't Hoff: v₂ / v₁ = γ^((T₂ − T₁)/10)</option>
+            <option value="tb">Tốc độ trung bình: v_tb = ±(1/a)·(C₂ − C₁)/(t₂ − t₁)</option>
+            <option value="kl">Định luật tác dụng khối lượng: v = k · C_A^a · C_B^b</option>
+          </select>
+
+          <div id="hoa_td_vh">
+            <div class="ghi-chu">Nhập 3 trong 4 đại lượng (T₁, T₂, γ, tỉ lệ v₂/v₁) — hoặc nhập cả v₁, v₂ để tính:</div>
+            <div class="hang-2">
+              <div><label>Nhiệt độ T₁ (°C):</label><input type="number" step="any" id="hoa_vh_t1" placeholder="VD: 20"></div>
+              <div><label>Nhiệt độ T₂ (°C):</label><input type="number" step="any" id="hoa_vh_t2" placeholder="VD: 40 (trống nếu tìm)"></div>
+            </div>
+            <div class="hang-3">
+              <div><label>Hệ số γ:</label><input type="number" step="any" id="hoa_vh_g" placeholder="VD: 3 (trống nếu tìm)"></div>
+              <div><label>Tốc độ v₁:</label><input type="number" step="any" id="hoa_vh_v1" placeholder="VD: 0.05"></div>
+              <div><label>Tốc độ v₂:</label><input type="number" step="any" id="hoa_vh_v2" placeholder="Trống nếu tìm v₂"></div>
+            </div>
+          </div>
+
+          <div id="hoa_td_tb" class="an">
+            <div class="hang-2">
+              <div><label>Vai trò chất theo dõi:</label><select id="hoa_tb_role"><option value="cd">Chất đầu (nồng độ giảm)</option><option value="sp">Sản phẩm (nồng độ tăng)</option></select></div>
+              <div><label>Hệ số trong PTHH (a):</label><input type="number" step="any" id="hoa_tb_a" value="1"></div>
+            </div>
+            <div class="hang-2">
+              <div><label>Lượng chất ban đầu C₁:</label><input type="number" step="any" id="hoa_tb_c1" placeholder="VD: 1.000"></div>
+              <div><label>Lượng chất lúc sau C₂:</label><input type="number" step="any" id="hoa_tb_c2" placeholder="VD: 0.707"></div>
+            </div>
+            <label>Khoảng thời gian Δt = t₂ − t₁:</label><input type="number" step="any" id="hoa_tb_dt" placeholder="VD: 3">
+          </div>
+
+          <div id="hoa_td_kl" class="an">
+            <div class="hang-3">
+              <div><label>Hằng số k:</label><input type="number" step="any" id="hoa_kl_k" placeholder="VD: 0.00025"></div>
+              <div><label>Hệ số a (chất A):</label><input type="number" step="any" id="hoa_kl_a" value="1"></div>
+              <div><label>Hệ số b (chất B):</label><input type="number" step="any" id="hoa_kl_b" value="1"></div>
+            </div>
+            <div class="hang-2">
+              <div><label>Nồng độ C_A (M):</label><input type="number" step="any" id="hoa_kl_ca" placeholder="VD: 0.02"></div>
+              <div><label>Nồng độ C_B (M):</label><input type="number" step="any" id="hoa_kl_cb" placeholder="VD: 0.03"></div>
+            </div>
+          </div>
+
+          <button class="nut-tinh" onclick="hoa_tinhTocDo()" data-i18n="btn_calc">Tính & Giải thích từng bước</button>
+          <div id="hoa_td_kq" class="hop-kq" data-i18n="res_wait">Kết quả và lời giải từng bước sẽ hiện ở đây...</div>
+        </div>
+
+        <div id="hoa-s5b" class="hoa-sub-panel">
+          <h3>Nhóm Halogen (VIIA) & Bài toán Muối Halide (Chương 7 – Bài 21–23)</h3>
+          <label>Chọn công cụ:</label>
+          <select id="hoa_hal_mode" onchange="document.getElementById('hoa_hal_tra').classList.toggle('an', this.value!=='tra'); document.getElementById('hoa_hal_2m').classList.toggle('an', this.value!=='2m');">
+            <option value="2m">Bài toán 2 muối Halide (NaX, NaY hoặc KX, KY) + AgNO₃ dư (Câu 6 tr.118)</option>
+            <option value="tra">Bảng tổng hợp & Nhận biết nhanh Halogen (F, Cl, Br, I)</option>
+          </select>
+
+          <div id="hoa_hal_2m">
+            <div class="hang-3">
+              <div><label>Kim loại kiềm:</label><select id="hoa_hal_kl"><option value="23">Na (23)</option><option value="39">K (39)</option></select></div>
+              <div><label>Khối lượng 2 muối (g):</label><input type="number" step="any" id="hoa_hal_mm" placeholder="VD: 22.15"></div>
+              <div><label>Khối lượng kết tủa AgX (g):</label><input type="number" step="any" id="hoa_hal_mkt" placeholder="VD: 43.05"></div>
+            </div>
+            <button class="nut-tinh" onclick="hoa_tinhHalide()" data-i18n="btn_calc">Tìm 2 nguyên tố Halogen X, Y</button>
+            <div id="hoa_hal_kq" class="hop-kq" data-i18n="res_wait">Kết quả và lời giải từng bước sẽ hiện ở đây...</div>
+          </div>
+
+          <div id="hoa_hal_tra" class="an">
+            <table class="bang-mini">
+              <tr><th>Chất</th><th>Trạng thái & Màu</th><th>t_s (°C)</th><th>Nhận biết ion X⁻ bằng AgNO₃</th></tr>
+              <tr><td><strong>F₂</strong></td><td>Khí, vàng nhạt</td><td>−188,1</td><td>F⁻: <strong>Không kết tủa</strong> (AgF tan)</td></tr>
+              <tr><td><strong>Cl₂</strong></td><td>Khí, vàng lục</td><td>−34,1</td><td>Cl⁻: Kết tủa <strong>trắng</strong> (AgCl)</td></tr>
+              <tr><td><strong>Br₂</strong></td><td>Lỏng, nâu đỏ</td><td>59,2</td><td>Br⁻: Kết tủa <strong>vàng nhạt</strong> (AgBr)</td></tr>
+              <tr><td><strong>I₂</strong></td><td>Rắn, tím đen</td><td>185,5</td><td>I⁻: Kết tủa <strong>vàng đậm</strong> (AgI)</td></tr>
+            </table>
+            <div class="hop-kq" style="margin-top:10px;">
+              <div class="buoc"><strong>Quy luật biến đổi từ F → I:</strong><br>
+                • Bán kính tăng; độ âm điện & <strong>tính oxi hóa giảm</strong>: F₂ &gt; Cl₂ &gt; Br₂ &gt; I₂.<br>
+                • Nhiệt độ nóng chảy, nhiệt độ sôi đơn chất <strong>tăng</strong> (tương tác van der Waals tăng).</div>
+              <div class="buoc"><strong>Hydrogen halide (HX) & Ion halide (X⁻):</strong><br>
+                • Nhiệt độ sôi: <strong>HF cao bất thường (+19,5°C)</strong> do có liên kết hydrogen; HCl &lt; HBr &lt; HI.<br>
+                • <strong>Tính acid tăng dần:</strong> HF (yếu) &lt; HCl &lt; HBr &lt; HI (rất mạnh).<br>
+                • <strong>Tính khử ion X⁻ tăng dần:</strong> Cl⁻ &lt; Br⁻ &lt; I⁻ (NaBr khử H₂SO₄ đặc ra SO₂; NaI ra H₂S).</div>
+              <div class="buoc"><strong>Phản ứng cần thuộc:</strong><br>
+                • Nước Javel: Cl₂ + 2NaOH → NaCl + NaClO + H₂O<br>
+                • Điều chế Cl₂ (PTN): MnO₂ + 4HCl(đặc) → MnCl₂ + Cl₂↑ + 2H₂O<br>
+                • Điện phân dung dịch (có màng ngăn): 2NaCl + 2H₂O → 2NaOH + H₂↑ + Cl₂↑</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
-
   <script>
     const BAT_THONG_BAO_UPDATE = true;
-    const PHIEN_BAN_HIEN_TAI = "1.3.0";
+    const PHIEN_BAN_HIEN_TAI = "1.4.0";
 
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
@@ -1144,13 +1621,13 @@
     let ngonNgu = "vi";
     const TU_DIEN = {
       vi: {
-        upd_title: "📣📣 Update 1.3.0 – Mở khóa Vật Lí 10 🎉🎉🎉",
+        upd_title: "📣📣 Update 1.4.0 – Trọn Bộ A00: Mở Khóa Hóa 10 🎉🎉🎉",
         upd_intro: "Bản cập nhật này chúng ta sẽ có:",
-        upd_1: "Hoàn thiện trọn bộ 7 chương SGK Vật lí 10 gộp chung 1 file index.html duy nhất",
-        upd_2: "Thêm Gia sư Vật Lí Offline Pro (16 dạng bài, tự đổi đơn vị SI: km/h, g, cm, tấn, phút)",
-        upd_3: "Đủ công cụ Lý: Động học, Ném ngang/xiên, Ma sát, Moment, Cơ năng, Động lượng, Tròn đều, Lò xo & Áp suất",
-        upd_4: "Giữ trọn bộ 5 chương Toán 10 + Gia sư Toán Offline Pro (16 dạng bài giải từng bước)",
-        upd_5: "Giao diện Công Cụ A00 không cần đăng nhập, 2 ngôn ngữ VI/EN & chạy Offline 100%",
+        upd_1: "Mở khóa trọn bộ 7 chương SGK Hóa học 10 (Kết nối tri thức) – hoàn thiện 100% khối A00!",
+        upd_2: "Thêm Gia sư Hóa Học Offline Pro (16 dạng bài giải từng bước) & Máy tính Mol – Nồng độ – M",
+        upd_3: "Đủ công cụ Hóa: Cấu hình e + Ô AO, Đồng vị, Bảng tuần hoàn, Liên kết, Cân bằng Oxi hóa–khử, Enthalpy ΔH, Van't Hoff & Halogen",
+        upd_4: "Gộp chung trọn bộ Toán 10 + Vật lí 10 + Hóa học 10 trong duy nhất 1 file index.html",
+        upd_5: "Không cần đăng nhập, đổi nhanh 2 ngôn ngữ VI/EN & chạy Offline 100%",
         upd_dont_show: "Không hiện lại thông báo phiên bản này",
         upd_start: "Bắt đầu ngay",
         btn_update: "📢 Update",
@@ -1196,16 +1673,26 @@
         ly_s5a: "Lò xo (ĐL Hooke)", ly_s5b: "KLR & Áp suất lỏng",
         ly_gs_title: "🤖 Gia sư Vật Lí 10 Offline Pro (16 dạng bài)",
         ly_gs_hint: "Dán đề bài Vật lí 10 vào ô dưới (tự đổi km/h, g, cm, tấn, phút sang hệ SI) hoặc bấm đề mẫu:",
-        soon_title_chem: "Khu vực Hóa Học đang được xây dựng!",
-        chem_desc: "Sắp cập nhật: Cấu hình electron, Hiệu độ âm điện & phân loại liên kết, Tính số mol – khối lượng – thể tích khí và Phản ứng oxi hóa khử."
+        tag_hoa_ready: "Gia sư Pro + 7 Ch.",
+        hoa_header: "🧪 HÓA HỌC LỚP 10 (7 CHƯƠNG)",
+        hoa_t0: "🤖 Gia sư Pro", hoa_t1: "Ch. 1: Nguyên tử", hoa_t2: "Ch. 2: Bảng TH",
+        hoa_t3: "Ch. 3: Liên kết", hoa_t4: "Ch. 4–5: Oxi hóa & ΔH", hoa_t5: "Ch. 6–7: Tốc độ & Hal",
+        hoa_s0a: "Gia sư (16 dạng)", hoa_s0b: "Mol, M & Nồng độ",
+        hoa_s1a: "Hạt & Tổng hạt", hoa_s1b: "Đồng vị & Ā", hoa_s1c: "Cấu hình e & AO",
+        hoa_s2a: "Vị trí & Hợp chất", hoa_s2b: "So sánh & 2 NT kế",
+        hoa_s3a: "Độ âm điện & Ion", hoa_s3b: "Lewis, σ–π & H-bond",
+        hoa_s4a: "Số oxi hóa", hoa_s4b: "Cân bằng PTHH", hoa_s4c: "Enthalpy ΔH",
+        hoa_s5a: "Tốc độ & Van't Hoff", hoa_s5b: "Halogen & Muối Halide",
+        hoa_gs_title: "🤖 Gia sư Hóa Học 10 Offline Pro (16 dạng bài)",
+        hoa_gs_hint: "Dán đề bài Hóa học 10 vào ô dưới (hoặc bấm thử các đề mẫu chuẩn SGK bên dưới):"
       },
       en: {
-        upd_title: "📣📣 Update 1.3.0 – Grade 10 Physics Unlocked 🎉🎉🎉",
+        upd_title: "📣📣 Update 1.4.0 – Full A00 Suite: Chemistry 10 Unlocked 🎉🎉🎉",
         upd_intro: "What's new in this update:",
-        upd_1: "Complete 7 Chapters of Grade 10 Physics merged into one single index.html file",
-        upd_2: "Added Offline Physics Tutor Pro (16 types, auto SI unit conversion: km/h, g, cm, ton, min)",
-        upd_3: "Full Physics tools: Kinematics, Projectile, Friction, Torque, Energy, Momentum, Circular, Spring & Fluid",
-        upd_4: "Includes all 5 Chapters of Grade 10 Math + Offline Math Tutor Pro (16 types)",
+        upd_1: "Unlocked all 7 Chapters of Grade 10 Chemistry — complete A00 Trilogy!",
+        upd_2: "Added Offline Chemistry Tutor Pro (16 types) & Molar Mass / Mole / Concentration tool",
+        upd_3: "Full Chemistry tools: Electron Config + Orbitals, Isotopes, Periodic Table, Bonding, Redox Balancer, Enthalpy ΔH, Van't Hoff & Halogens",
+        upd_4: "All Grade 10 Math + Physics + Chemistry unified in a single index.html file",
         upd_5: "No login required, instant VI/EN bilingual switcher & 100% Offline support",
         upd_dont_show: "Don't show this version notice again",
         upd_start: "Get Started",
@@ -1252,8 +1739,18 @@
         ly_s5a: "Hooke's Law (Spring)", ly_s5b: "Density & Fluid Press.",
         ly_gs_title: "🤖 Offline Grade 10 Physics Tutor Pro (16 Types)",
         ly_gs_hint: "Paste a Vietnamese Physics 10 problem (auto-converts SI units) or tap a sample:",
-        soon_title_chem: "Chemistry section is under construction!",
-        chem_desc: "Coming soon: Electron configuration, Electronegativity & bonds, Moles/Mass/Gas volume & Redox reactions."
+        tag_hoa_ready: "Tutor Pro + 7 Ch.",
+        hoa_header: "🧪 GRADE 10 CHEMISTRY (7 CH.)",
+        hoa_t0: "🤖 Tutor Pro", hoa_t1: "Ch. 1: Atom", hoa_t2: "Ch. 2: Periodic",
+        hoa_t3: "Ch. 3: Bonding", hoa_t4: "Ch. 4–5: Redox & ΔH", hoa_t5: "Ch. 6–7: Rate & Hal",
+        hoa_s0a: "Tutor (16 types)", hoa_s0b: "Moles, M & Conc.",
+        hoa_s1a: "Particles & Sum", hoa_s1b: "Isotopes & Ā", hoa_s1c: "Config & AO",
+        hoa_s2a: "Position & Oxides", hoa_s2b: "Trends & 2 Elem.",
+        hoa_s3a: "Δχ & Ionic Bond", hoa_s3b: "Lewis, σ–π & H-bond",
+        hoa_s4a: "Oxidation State", hoa_s4b: "Eq. Balancer", hoa_s4c: "Enthalpy ΔH",
+        hoa_s5a: "Rate & Van't Hoff", hoa_s5b: "Halogens & Halides",
+        hoa_gs_title: "🤖 Offline Grade 10 Chemistry Tutor Pro (16 Types)",
+        hoa_gs_hint: "Paste a Vietnamese Chemistry 10 problem below (or tap a textbook sample):"
       }
     };
 
@@ -2684,6 +3181,1079 @@
       }
       hop.innerHTML = `<strong>Chưa nhận diện đủ dữ kiện của đề Vật lí này.</strong><br>Mẹo: Nhớ ghi rõ đơn vị sau các con số (<em>m/s, km/h, kg, g, N, m, cm, s, độ</em>) hoặc bấm thử 14 nút đề mẫu ở trên nhé!`;
     }
+
+    // =========================================================================
+    // 🧪 MÔ-ĐUN HÓA HỌC LỚP 10 (7 CHƯƠNG + GIA SƯ HÓA OFFLINE PRO 16 DẠNG)
+    // =========================================================================
+    function hoa_chuyenTab(idTab, nut) {
+      document.querySelectorAll("#screen-hoa .hoa-main-panel").forEach(el => el.classList.remove("hien"));
+      document.querySelectorAll("#screen-hoa .hoa-tab-btn").forEach(btn => btn.classList.remove("active"));
+      document.getElementById(idTab).classList.add("hien");
+      nut.classList.add("active");
+    }
+    function hoa_chuyenCon(idSub, nut) {
+      const p = nut.closest(".hoa-main-panel");
+      p.querySelectorAll(".hoa-sub-panel").forEach(el => el.classList.remove("hien"));
+      p.querySelectorAll(".hoa-sub-btn").forEach(btn => btn.classList.remove("active"));
+      document.getElementById(idSub).classList.add("hien");
+      nut.classList.add("active");
+    }
+
+    // Dữ liệu Bảng tuần hoàn (Bảng 6.2 độ âm điện & Hình 6.2 bán kính pm chuẩn SGK KNTT)
+    const HOA_NT = [
+      { Z: 1, sym: "H", name: "hydrogen", M: 1, ck: 1, nhom: "IA", chi: 2.20, R: 53, type: "PK" },
+      { Z: 2, sym: "He", name: "helium", M: 4, ck: 1, nhom: "VIIIA", chi: null, R: 31, type: "KH" },
+      { Z: 3, sym: "Li", name: "lithium", M: 7, ck: 2, nhom: "IA", chi: 0.98, R: 152, type: "KL" },
+      { Z: 4, sym: "Be", name: "beryllium", M: 9, ck: 2, nhom: "IIA", chi: 1.57, R: 112, type: "KL" },
+      { Z: 5, sym: "B", name: "boron", M: 11, ck: 2, nhom: "IIIA", chi: 2.04, R: 85, type: "PK" },
+      { Z: 6, sym: "C", name: "carbon", M: 12, ck: 2, nhom: "IVA", chi: 2.55, R: 77, type: "PK" },
+      { Z: 7, sym: "N", name: "nitrogen", M: 14, ck: 2, nhom: "VA", chi: 3.04, R: 75, type: "PK" },
+      { Z: 8, sym: "O", name: "oxygen", M: 16, ck: 2, nhom: "VIA", chi: 3.44, R: 73, type: "PK" },
+      { Z: 9, sym: "F", name: "fluorine", M: 19, ck: 2, nhom: "VIIA", chi: 3.98, R: 72, type: "PK" },
+      { Z: 10, sym: "Ne", name: "neon", M: 20, ck: 2, nhom: "VIIIA", chi: null, R: 70, type: "KH" },
+      { Z: 11, sym: "Na", name: "sodium", M: 23, ck: 3, nhom: "IA", chi: 0.93, R: 186, type: "KL" },
+      { Z: 12, sym: "Mg", name: "magnesium", M: 24, ck: 3, nhom: "IIA", chi: 1.31, R: 160, type: "KL" },
+      { Z: 13, sym: "Al", name: "aluminium", M: 27, ck: 3, nhom: "IIIA", chi: 1.61, R: 143, type: "KL" },
+      { Z: 14, sym: "Si", name: "silicon", M: 28, ck: 3, nhom: "IVA", chi: 1.90, R: 118, type: "PK" },
+      { Z: 15, sym: "P", name: "phosphorus", M: 31, ck: 3, nhom: "VA", chi: 2.19, R: 110, type: "PK" },
+      { Z: 16, sym: "S", name: "sulfur", M: 32, ck: 3, nhom: "VIA", chi: 2.58, R: 103, type: "PK" },
+      { Z: 17, sym: "Cl", name: "chlorine", M: 35.5, ck: 3, nhom: "VIIA", chi: 3.16, R: 100, type: "PK" },
+      { Z: 18, sym: "Ar", name: "argon", M: 40, ck: 3, nhom: "VIIIA", chi: null, R: 98, type: "KH" },
+      { Z: 19, sym: "K", name: "potassium", M: 39, ck: 4, nhom: "IA", chi: 0.82, R: 227, type: "KL" },
+      { Z: 20, sym: "Ca", name: "calcium", M: 40, ck: 4, nhom: "IIA", chi: 1.00, R: 197, type: "KL" },
+      { Z: 21, sym: "Sc", name: "scandium", M: 45, ck: 4, nhom: "IIIB", chi: 1.36, R: 162, type: "KL" },
+      { Z: 22, sym: "Ti", name: "titanium", M: 48, ck: 4, nhom: "IVB", chi: 1.54, R: 147, type: "KL" },
+      { Z: 23, sym: "V", name: "vanadium", M: 51, ck: 4, nhom: "VB", chi: 1.63, R: 134, type: "KL" },
+      { Z: 24, sym: "Cr", name: "chromium", M: 52, ck: 4, nhom: "VIB", chi: 1.66, R: 128, type: "KL" },
+      { Z: 25, sym: "Mn", name: "manganese", M: 55, ck: 4, nhom: "VIIB", chi: 1.55, R: 127, type: "KL" },
+      { Z: 26, sym: "Fe", name: "iron", M: 56, ck: 4, nhom: "VIIIB", chi: 1.83, R: 126, type: "KL" },
+      { Z: 27, sym: "Co", name: "cobalt", M: 59, ck: 4, nhom: "VIIIB", chi: 1.88, R: 125, type: "KL" },
+      { Z: 28, sym: "Ni", name: "nickel", M: 59, ck: 4, nhom: "VIIIB", chi: 1.91, R: 124, type: "KL" },
+      { Z: 29, sym: "Cu", name: "copper", M: 64, ck: 4, nhom: "IB", chi: 1.90, R: 128, type: "KL" },
+      { Z: 30, sym: "Zn", name: "zinc", M: 65, ck: 4, nhom: "IIB", chi: 1.65, R: 134, type: "KL" },
+      { Z: 31, sym: "Ga", name: "gallium", M: 70, ck: 4, nhom: "IIIA", chi: 1.81, R: 135, type: "KL" },
+      { Z: 32, sym: "Ge", name: "germanium", M: 73, ck: 4, nhom: "IVA", chi: 2.01, R: 122, type: "KL" },
+      { Z: 33, sym: "As", name: "arsenic", M: 75, ck: 4, nhom: "VA", chi: 2.18, R: 120, type: "PK" },
+      { Z: 34, sym: "Se", name: "selenium", M: 79, ck: 4, nhom: "VIA", chi: 2.55, R: 119, type: "PK" },
+      { Z: 35, sym: "Br", name: "bromine", M: 80, ck: 4, nhom: "VIIA", chi: 2.96, R: 114, type: "PK" },
+      { Z: 36, sym: "Kr", name: "krypton", M: 84, ck: 4, nhom: "VIIIA", chi: null, R: 112, type: "KH" },
+      { Z: 37, sym: "Rb", name: "rubidium", M: 85.5, ck: 5, nhom: "IA", chi: 0.82, R: 248, type: "KL" },
+      { Z: 38, sym: "Sr", name: "strontium", M: 88, ck: 5, nhom: "IIA", chi: 0.95, R: 215, type: "KL" },
+      { Z: 47, sym: "Ag", name: "silver", M: 108, ck: 5, nhom: "IB", chi: 1.93, R: 144, type: "KL" },
+      { Z: 50, sym: "Sn", name: "tin", M: 119, ck: 5, nhom: "IVA", chi: 1.96, R: 140, type: "KL" },
+      { Z: 51, sym: "Sb", name: "antimony", M: 122, ck: 5, nhom: "VA", chi: 2.05, R: 140, type: "KL" },
+      { Z: 52, sym: "Te", name: "tellurium", M: 128, ck: 5, nhom: "VIA", chi: 2.10, R: 142, type: "PK" },
+      { Z: 53, sym: "I", name: "iodine", M: 127, ck: 5, nhom: "VIIA", chi: 2.66, R: 133, type: "PK" },
+      { Z: 55, sym: "Cs", name: "caesium", M: 133, ck: 6, nhom: "IA", chi: 0.79, R: 265, type: "KL" },
+      { Z: 56, sym: "Ba", name: "barium", M: 137, ck: 6, nhom: "IIA", chi: 0.89, R: 222, type: "KL" },
+      { Z: 79, sym: "Au", name: "gold", M: 197, ck: 6, nhom: "IB", chi: 2.54, R: 144, type: "KL" },
+      { Z: 80, sym: "Hg", name: "mercury", M: 201, ck: 6, nhom: "IIB", chi: 2.00, R: 151, type: "KL" },
+      { Z: 82, sym: "Pb", name: "lead", M: 207, ck: 6, nhom: "IVA", chi: 2.33, R: 175, type: "KL" }
+    ];
+
+    function hoa_timNT(q) {
+      if (q === null || q === undefined) return null;
+      const s = String(q).trim();
+      if (!s) return null;
+      if (/^\d+$/.test(s)) {
+        const z = parseInt(s, 10);
+        return HOA_NT.find(x => x.Z === z) || null;
+      }
+      const low = s.toLowerCase();
+      return HOA_NT.find(x => x.sym.toLowerCase() === low || x.name === low) || null;
+    }
+
+    function hoa_sub(s) {
+      return s.replace(/([A-Za-z\)])(\d+)/g, "$1<sub>$2</sub>");
+    }
+
+    // Phân tích công thức hóa học thành số nguyên tử từng nguyên tố + điện tích ion
+    function hoa_parseFormula(rawStr) {
+      let s = rawStr.trim().replace(/\s+/g, "").replace(/\((s|l|g|aq)\)$/i, "");
+      let charge = 0;
+      const mCh = s.match(/\^?(\d*)([+-])$/);
+      if (mCh) {
+        const mag = mCh[1] ? parseInt(mCh[1], 10) : 1;
+        charge = mCh[2] === "+" ? mag : -mag;
+        s = s.slice(0, mCh.index);
+      }
+      // Hỗ trợ muối ngậm nước (dấu . hoặc ·)
+      const parts = s.split(/[.·]/);
+      const total = {};
+      for (let part of parts) {
+        if (!part) continue;
+        let mult = 1;
+        const mLead = part.match(/^(\d+)/);
+        if (mLead) { mult = parseInt(mLead[1], 10); part = part.slice(mLead[0].length); }
+        const stack = [{}];
+        let i = 0;
+        while (i < part.length) {
+          if (part[i] === "(" || part[i] === "[") { stack.push({}); i++; }
+          else if (part[i] === ")" || part[i] === "]") {
+            i++;
+            let numStr = "";
+            while (i < part.length && /\d/.test(part[i])) { numStr += part[i++]; }
+            const cnt = numStr ? parseInt(numStr, 10) : 1;
+            const grp = stack.pop();
+            if (!stack.length) return null;
+            const top = stack[stack.length - 1];
+            for (const [k, v] of Object.entries(grp)) top[k] = (top[k] || 0) + v * cnt;
+          } else if (/[A-Z]/.test(part[i])) {
+            let sym = part[i++];
+            while (i < part.length && /[a-z]/.test(part[i])) sym += part[i++];
+            let numStr = "";
+            while (i < part.length && /\d/.test(part[i])) numStr += part[i++];
+            const cnt = numStr ? parseInt(numStr, 10) : 1;
+            const top = stack[stack.length - 1];
+            top[sym] = (top[sym] || 0) + cnt;
+          } else {
+            return null;
+          }
+        }
+        if (stack.length !== 1) return null;
+        for (const [k, v] of Object.entries(stack[0])) total[k] = (total[k] || 0) + v * mult;
+      }
+      return Object.keys(total).length ? { counts: total, charge } : null;
+    }
+
+    // ================= TAB 0b: MOL, PHÂN TỬ KHỐI & NỒNG ĐỘ =================
+    function hoa_tinhM() {
+      const ct = document.getElementById("hoa_m_ct").value.trim(), hop = document.getElementById("hoa_mol_kq");
+      if (!ct) { hop.innerHTML = "Vui lòng nhập công thức hóa học (VD: H2SO4, Al2(SO4)3)."; return; }
+      const p = hoa_parseFormula(ct);
+      if (!p) { hop.innerHTML = "Công thức chưa đúng định dạng (nhớ viết hoa chữ cái đầu nguyên tố, VD: NaCl, Ca(OH)2)."; return; }
+      let M = 0, parts = [];
+      for (const [sym, cnt] of Object.entries(p.counts)) {
+        const nt = hoa_timNT(sym);
+        if (!nt) { hop.innerHTML = `Không tìm thấy nguyên tố "${sym}" trong cơ sở dữ liệu.`; return; }
+        M += nt.M * cnt;
+        parts.push(`${nt.M}×${cnt} (${sym})`);
+      }
+      document.getElementById("hoa_mol_M").value = lamTron(M, 2);
+      const ptKL = Object.entries(p.counts).map(([sym, cnt]) => {
+        const nt = hoa_timNT(sym);
+        return `%${sym} = <strong>${lamTron(nt.M * cnt / M * 100, 2)}%</strong>`;
+      }).join(" | ");
+      hop.innerHTML = `<div class="buoc"><strong>Tính khối lượng mol phân tử M(${hoa_sub(ct)}):</strong><br>${parts.join(" + ")} = <strong>${lamTron(M, 2)} g/mol</strong></div>
+        <div class="ket-luan"><strong>Thành phần % khối lượng:</strong> ${ptKL}</div>`;
+    }
+
+    function hoa_tinhMol() {
+      const M = laySo("hoa_mol_M"), kieu = document.getElementById("hoa_mol_kieu").value, val = laySo("hoa_mol_val");
+      const vdd = laySo("hoa_mol_vdd"), mdd = laySo("hoa_mol_mdd"), hop = document.getElementById("hoa_mol_kq");
+      if (Number.isNaN(val) || val <= 0) { hop.innerHTML = "Nhập giá trị đã biết > 0."; return; }
+      let n, m, V, b1 = "";
+      if (kieu === "m") {
+        if (Number.isNaN(M) || M <= 0) { hop.innerHTML = "Cần nhập M > 0 để đổi từ gam sang mol."; return; }
+        m = val; n = m / M; V = n * 24.79; b1 = `n = m / M = ${m} / ${M} = <strong>${lamTron(n, 4)} mol</strong>`;
+      } else if (kieu === "n") {
+        n = val; m = (!Number.isNaN(M) && M > 0) ? n * M : null; V = n * 24.79; b1 = `Biết n = <strong>${n} mol</strong>`;
+      } else {
+        V = val; n = V / 24.79; m = (!Number.isNaN(M) && M > 0) ? n * M : null; b1 = `n = V / 24,79 = ${V} / 24,79 = <strong>${lamTron(n, 4)} mol</strong>`;
+      }
+      let nd = "";
+      if (!Number.isNaN(vdd) && vdd > 0) nd += `<br>• Nồng độ mol: C<sub>M</sub> = n / V<sub>dd</sub> = ${lamTron(n, 4)} / ${vdd} = <strong>${lamTron(n / vdd, 4)} M</strong>`;
+      if (!Number.isNaN(mdd) && mdd > 0 && m !== null) nd += `<br>• Nồng độ phần trăm: C% = (m<sub>ct</sub>/m<sub>dd</sub>)×100% = <strong>${lamTron(m / mdd * 100, 2)}%</strong>`;
+      hop.innerHTML = `<div class="buoc"><strong>Bước 1:</strong> ${b1}</div>
+        <div class="ket-luan">• Số mol: <strong>n = ${lamTron(n, 4)} mol</strong><br>
+          • Thể tích khí (đkc 25°C, 1 bar): V = n × 24,79 = <strong>${lamTron(V, 4)} L</strong>
+          ${m !== null ? `<br>• Khối lượng chất tan: m = n × M = <strong>${lamTron(m, 4)} g</strong>` : ""}${nd}</div>`;
+    }
+
+    // ================= CHƯƠNG 1: HẠT, ĐỒNG VỊ, CẤU HÌNH e & AO =================
+    function hoa_doiModeHat() {
+      const m = document.getElementById("hoa_hat_mode").value;
+      document.getElementById("hoa_hat_coban").classList.toggle("an", m !== "coban");
+      document.getElementById("hoa_hat_tong").classList.toggle("an", m === "coban");
+      document.getElementById("hoa_h_d_wrap").classList.toggle("an", m === "chibietS");
+      document.getElementById("hoa_h_d_lbl").textContent = m === "tonghieu" ? "Mang điện nhiều hơn không mang điện:" : "Không mang điện bằng bao nhiêu % mang điện:";
+      document.getElementById("hoa_h_d").placeholder = m === "tonghieu" ? "VD: 18" : "VD: 53.125";
+    }
+
+    function hoa_tinhHat() {
+      const m = document.getElementById("hoa_hat_mode").value, hop = document.getElementById("hoa_hat_kq");
+      if (m === "coban") {
+        const get = id => document.getElementById(id).value.trim() === "" ? null : parseInt(document.getElementById(id).value, 10);
+        let z = get("hoa_h_z"), n = get("hoa_h_n"), a = get("hoa_h_a");
+        if ([z, n, a].filter(x => x !== null && !Number.isNaN(x)).length < 2) { hop.innerHTML = "Nhập ít nhất 2 trong 3 ô (Z, N, A)."; return; }
+        if (z === null) z = a - n; else if (n === null) n = a - z; else a = z + n;
+        if (z <= 0 || n < 0 || a <= 0) { hop.innerHTML = "Số hạt không hợp lệ."; return; }
+        const nt = hoa_timNT(z);
+        hop.innerHTML = `<div class="buoc"><strong>Quan hệ cơ bản:</strong> p = e = Z ; A = Z + N</div>
+          <div class="ket-luan">• Số proton = số electron = <strong>${z}</strong> | Số neutron = <strong>${n}</strong> | Số khối A = <strong>${a}</strong><br>
+            • Điện tích hạt nhân: <strong>+${z}</strong> | Kí hiệu nguyên tử: <strong><sup>${a}</sup><sub>${z}</sub>${nt ? nt.sym : "X"}</strong>${nt ? ` (${nt.name})` : ""}</div>`;
+        return;
+      }
+      const S = laySo("hoa_h_s");
+      if (Number.isNaN(S) || S <= 2) { hop.innerHTML = "Nhập tổng số hạt S hợp lệ."; return; }
+      let Z, N, buoc = "";
+      if (m === "tonghieu") {
+        const D = laySo("hoa_h_d"); if (Number.isNaN(D)) { hop.innerHTML = "Nhập hiệu số hạt."; return; }
+        Z = (S + D) / 4; N = (S - D) / 2;
+        buoc = `Hệ PT: { 2Z + N = ${S} ; 2Z − N = ${D} }<br>⇒ 4Z = ${S + D} ⇒ <strong>Z = ${lamTron(Z)}</strong> ; <strong>N = ${lamTron(N)}</strong>`;
+      } else if (m === "tongtyle") {
+        const pct = laySo("hoa_h_d"); if (Number.isNaN(pct) || pct <= 0) { hop.innerHTML = "Nhập tỉ lệ % hợp lệ (VD: 53.125)."; return; }
+        const k = pct > 3 ? pct / 100 : pct;
+        Z = S / (2 * (1 + k)); N = S - 2 * Z;
+        buoc = `Ta có N = ${lamTron(k, 5)}·(2Z) thay vào 2Z + N = ${S}:<br>2Z·(1 + ${lamTron(k, 5)}) = ${S} ⇒ <strong>Z = ${lamTron(Z, 2)}</strong> ; <strong>N = ${lamTron(N, 2)}</strong>`;
+      } else {
+        const zMin = Math.ceil(S / 3.52), zMax = Math.floor(S / 3);
+        const list = [];
+        for (let z = zMin; z <= zMax; z++) {
+          const n = S - 2 * z, nt = hoa_timNT(z);
+          list.push(`• Z = <strong>${z}</strong> (${nt ? nt.sym + " – " + nt.name : "X"}) ⇒ N = ${n}, A = ${z + n} (N/Z = ${lamTron(n / z, 2)})`);
+        }
+        hop.innerHTML = `<div class="buoc"><strong>Áp dụng điều kiện bền hạt nhân (Z ≤ 82):</strong> 1 ≤ N/Z ≤ 1,52 ⇔ S/3,52 ≤ Z ≤ S/3<br>
+          ⇒ ${lamTron(S / 3.52, 2)} ≤ Z ≤ ${lamTron(S / 3, 2)}</div>
+          <div class="ket-luan"><strong>Các nghiệm nguyên thỏa mãn:</strong><br>${list.join("<br>") || "Không có nghiệm bền."}</div>`;
+        return;
+      }
+      const Zr = Math.round(Z), Nr = Math.round(N), nt = hoa_timNT(Zr);
+      hop.innerHTML = `<div class="buoc"><strong>Bước 1 (Giải hệ phương trình hạt):</strong><br>${buoc}</div>
+        <div class="ket-luan"><strong>Kết luận:</strong> p = e = <strong>${Zr}</strong> | n = <strong>${Nr}</strong> | Số khối A = <strong>${Zr + Nr}</strong><br>
+          • Điện tích hạt nhân: <strong>+${Zr}</strong> | Nguyên tố: <strong>${nt ? `${nt.sym} (${nt.name}), kí hiệu <sup>${Zr + Nr}</sup><sub>${Zr}</sub>${nt.sym}` : "X"}</strong></div>`;
+    }
+
+    function hoa_doiModeDV() {
+      const m = document.getElementById("hoa_dv_mode").value;
+      document.getElementById("hoa_dv_tb").classList.toggle("an", m !== "tb");
+      document.getElementById("hoa_dv_2").classList.toggle("an", m === "tb");
+      document.getElementById("hoa_dv_x3_lbl").textContent = m === "timpt" ? "Số khối A₂:" : "% của đồng vị 1 (x₁%):";
+      document.getElementById("hoa_dv_x3").placeholder = m === "timpt" ? "VD: 65" : "VD: 0.25";
+    }
+
+    function hoa_tinhDongVi() {
+      const m = document.getElementById("hoa_dv_mode").value, hop = document.getElementById("hoa_dv_kq");
+      if (m === "tb") {
+        const items = document.getElementById("hoa_dv_list").value.trim().split(/[,;]+/).map(x => x.trim()).filter(Boolean);
+        let tu = 0, mau = 0, ds = [];
+        for (const it of items) {
+          const p = it.split(":"); if (p.length !== 2) { hop.innerHTML = `Sai định dạng "${it}". Nhập dạng Số_khối:% (VD: 35:75.77).`; return; }
+          const A = parseFloat(p[0]), pct = parseFloat(p[1]);
+          if (Number.isNaN(A) || Number.isNaN(pct)) { hop.innerHTML = `Số không hợp lệ ở "${it}".`; return; }
+          tu += A * pct; mau += pct; ds.push(`(${A} × ${pct})`);
+        }
+        if (mau <= 0) { hop.innerHTML = "Tổng phần trăm phải > 0."; return; }
+        hop.innerHTML = `<div class="buoc"><strong>Công thức:</strong> Ā = Σ(Aᵢ · xᵢ) / Σxᵢ</div>
+          <div class="ket-luan">Ā = [${ds.join(" + ")}] / ${lamTron(mau, 3)} = <strong>${lamTron(tu / mau, 3)} amu</strong></div>`;
+      } else if (m === "timpt") {
+        const atb = laySo("hoa_dv_atb"), a1 = laySo("hoa_dv_a1"), a2 = laySo("hoa_dv_x3");
+        if ([atb, a1, a2].some(Number.isNaN) || a1 === a2) { hop.innerHTML = "Nhập đủ Ā, A₁ ≠ A₂."; return; }
+        const x1 = ((atb - a2) / (a1 - a2)) * 100, x2 = 100 - x1;
+        if (x1 < 0 || x1 > 100) { hop.innerHTML = "Ā phải nằm giữa A₁ và A₂."; return; }
+        hop.innerHTML = `<div class="buoc">Gọi % đồng vị A₁ = ${a1} là x (%) ⇒ % đồng vị A₂ = ${a2} là (100 − x)%.<br>
+            PT: [${a1}·x + ${a2}·(100 − x)] / 100 = ${atb}</div>
+          <div class="ket-luan">• % đồng vị <strong>A₁ (${a1}) = ${lamTron(x1, 2)}%</strong><br>• % đồng vị <strong>A₂ (${a2}) = ${lamTron(x2, 2)}%</strong></div>`;
+      } else {
+        const atb = laySo("hoa_dv_atb"), a1 = laySo("hoa_dv_a1"), x1 = laySo("hoa_dv_x3");
+        if ([atb, a1, x1].some(Number.isNaN) || x1 <= 0 || x1 >= 100) { hop.innerHTML = "Nhập đủ Ā, A₁ và 0 < x₁ < 100."; return; }
+        const x2 = 100 - x1, a2 = (atb * 100 - a1 * x1) / x2;
+        hop.innerHTML = `<div class="buoc">% đồng vị còn lại: x₂ = 100% − ${x1}% = ${lamTron(x2, 3)}%<br>
+            PT: (${a1}·${x1} + A₂·${lamTron(x2, 3)}) / 100 = ${atb}</div>
+          <div class="ket-luan">⇒ Số khối đồng vị còn lại: <strong>A₂ = ${lamTron(a2, 2)}</strong> (làm tròn nguyên: <strong>${Math.round(a2)}</strong>)</div>`;
+      }
+    }
+
+    // Sinh cấu hình electron chính xác cho Z = 1..36 (gồm ngoại lệ Cr=24, Cu=29 và ion)
+    function hoa_taoCauHinh(Z, charge = 0) {
+      const order = [
+        { n: 1, l: "s", max: 2 }, { n: 2, l: "s", max: 2 }, { n: 2, l: "p", max: 6 },
+        { n: 3, l: "s", max: 2 }, { n: 3, l: "p", max: 6 }, { n: 4, l: "s", max: 2 },
+        { n: 3, l: "d", max: 10 }, { n: 4, l: "p", max: 6 }, { n: 5, l: "s", max: 2 }
+      ];
+      let occ = {};
+      if (Z === 24) occ = { "1s": 2, "2s": 2, "2p": 6, "3s": 2, "3p": 6, "3d": 5, "4s": 1 };
+      else if (Z === 29) occ = { "1s": 2, "2s": 2, "2p": 6, "3s": 2, "3p": 6, "3d": 10, "4s": 1 };
+      else {
+        let rem = Z;
+        for (const o of order) {
+          if (rem <= 0) break;
+          const put = Math.min(rem, o.max);
+          occ[o.n + o.l] = put;
+          rem -= put;
+        }
+      }
+      // Điều chỉnh khi tạo ion (bớt e từ lớp ngoài cùng trước; thêm e theo mức năng lượng)
+      if (charge > 0) {
+        let rm = charge;
+        const revShell = ["5s", "4p", "4s", "3d", "3p", "3s", "2p", "2s", "1s"];
+        for (const k of revShell) {
+          if (rm <= 0) break;
+          if (occ[k]) { const take = Math.min(occ[k], rm); occ[k] -= take; rm -= take; if (occ[k] === 0) delete occ[k]; }
+        }
+      } else if (charge < 0) {
+        let add = -charge;
+        for (const o of order) {
+          if (add <= 0) break;
+          const k = o.n + o.l, cur = occ[k] || 0;
+          if (cur < o.max) { const put = Math.min(o.max - cur, add); occ[k] = cur + put; add -= put; }
+        }
+      }
+      const shellOrder = ["1s", "2s", "2p", "3s", "3p", "3d", "4s", "4p", "5s"];
+      const list = shellOrder.filter(k => occ[k] > 0).map(k => ({ sub: k, n: parseInt(k[0], 10), l: k[1], e: occ[k] }));
+      const fullHtml = list.map(o => `${o.sub}<sup>${o.e}</sup>`).join("");
+      const maxN = list.length ? Math.max(...list.map(o => o.n)) : 0;
+      const byShell = [];
+      for (let i = 1; i <= maxN; i++) byShell.push(list.filter(o => o.n === i).reduce((s, o) => s + o.e, 0));
+      const eOut = byShell[maxN - 1] || 0;
+
+      // Rút gọn khí hiếm
+      const totE = Z - charge;
+      let shortHtml = fullHtml;
+      if (totE > 18 && occ["3p"] === 6) shortHtml = "[Ar] " + list.filter(o => !["1s","2s","2p","3s","3p"].includes(o.sub)).map(o => `${o.sub}<sup>${o.e}</sup>`).join("");
+      else if (totE > 10 && occ["2p"] === 6) shortHtml = "[Ne] " + list.filter(o => !["1s","2s","2p"].includes(o.sub)).map(o => `${o.sub}<sup>${o.e}</sup>`).join("");
+      else if (totE > 2 && occ["1s"] === 2) shortHtml = "[He] " + list.filter(o => o.sub !== "1s").map(o => `${o.sub}<sup>${o.e}</sup>`).join("");
+
+      // Đếm AO chứa e và số e độc thân (Hund)
+      const capAO = { s: 1, p: 3, d: 5 };
+      let aoCoE = 0, docThan = 0;
+      const aoHtml = list.map(o => {
+        const boxes = capAO[o.l];
+        const arr = Array(boxes).fill(0);
+        for (let i = 0; i < o.e; i++) arr[i % boxes]++;
+        arr.forEach(v => { if (v > 0) aoCoE++; if (v === 1) docThan++; });
+        const cells = arr.map(v => `<span class="ao-cell">${v === 2 ? "↑↓" : (v === 1 ? "↑" : "")}</span>`).join("");
+        return `<div class="ao-grp"><div class="ao-cells">${cells}</div><span class="ao-lbl">${o.sub}<sup>${o.e}</sup></span></div>`;
+      }).join("");
+
+      // Xác định nguyên tố s/p/d (theo phân lớp năng lượng cao nhất được điền)
+      const lastEnergy = order.filter(o => occ[o.n + o.l] > 0).slice(-1)[0];
+      const block = lastEnergy ? lastEnergy.l : "s";
+      return { list, fullHtml, shortHtml, maxN, byShell, eOut, aoCoE, docThan, aoHtml, block, totE };
+    }
+
+    function hoa_tinhCauHinh() {
+      const inp = document.getElementById("hoa_ch_in").value.trim(), chg = parseInt(document.getElementById("hoa_ch_ion").value, 10), hop = document.getElementById("hoa_ch_kq");
+      const nt = hoa_timNT(inp);
+      if (!nt || nt.Z > 36) { hop.innerHTML = "Vui lòng nhập Z từ 1 đến 36 hoặc kí hiệu nguyên tố (VD: 14, Si, Cl, Fe, Cu)."; return; }
+      if (nt.Z - chg <= 0) { hop.innerHTML = "Điện tích ion không hợp lệ (số electron ≤ 0)."; return; }
+      const ch = hoa_taoCauHinh(nt.Z, chg);
+      const tenLoai = nt.type === "KL" ? "Kim loại" : (nt.type === "PK" ? "Phi kim" : "Khí hiếm");
+      const ionTxt = chg === 0 ? `nguyên tử ${nt.sym}` : `ion ${nt.sym}<sup>${Math.abs(chg) === 1 ? "" : Math.abs(chg)}${chg > 0 ? "+" : "−"}</sup> (${ch.totE} e)`;
+      hop.innerHTML = `
+        <div class="buoc"><strong>Nguyên tố:</strong> ${nt.sym} (${nt.name}, Z = ${nt.Z}) — đang xét <strong>${ionTxt}</strong></div>
+        <div class="buoc"><strong>Cấu hình electron:</strong><br>• Đầy đủ: <strong>${ch.fullHtml}</strong><br>• Rút gọn: <strong>${ch.shortHtml}</strong> &nbsp;|&nbsp; Theo lớp: <strong>(${ch.byShell.join(", ")})</strong></div>
+        <div class="buoc"><strong>Biểu diễn ô orbital (AO) theo Pauli & Hund:</strong><div class="ao-wrap">${ch.aoHtml}</div></div>
+        <div class="ket-luan">• Số lớp e: <strong>${ch.maxN}</strong> | Số phân lớp: <strong>${ch.list.length}</strong> | Số e lớp ngoài cùng: <strong>${ch.eOut}</strong><br>
+          • Số AO chứa electron: <strong>${ch.aoCoE}</strong> | Số electron độc thân: <strong>${ch.docThan}</strong><br>
+          • Phân loại nguyên tử ${nt.sym}: Nguyên tố <strong>${ch.block}</strong> — <strong>${tenLoai}</strong> (Chu kì ${nt.ck}, Nhóm ${nt.nhom})</div>
+      `;
+    }
+
+    // ================= CHƯƠNG 2: BẢNG TUẦN HOÀN & SO SÁNH =================
+    function hoa_tinhBTH() {
+      const inp = document.getElementById("hoa_bth_in").value.trim(), hop = document.getElementById("hoa_bth_kq");
+      const nt = hoa_timNT(inp);
+      if (!nt) { hop.innerHTML = "Vui lòng nhập Z (1–36) hoặc kí hiệu nguyên tố (VD: S, Al, Ca, Cl)."; return; }
+      const ch = nt.Z <= 36 ? hoa_taoCauHinh(nt.Z, 0) : null;
+      const nhomA = { IA: 1, IIA: 2, IIIA: 3, IVA: 4, VA: 5, VIA: 6, VIIA: 7 }[nt.nhom];
+      let hopChat = "Khí hiếm (hầu như không tạo hợp chất ở điều kiện thường).";
+      if (nhomA) {
+        const R = nt.sym;
+        const oxMap = { 1: `${R}₂O`, 2: `${R}O`, 3: `${R}₂O₃`, 4: `${R}O₂`, 5: `${R}₂O₅`, 6: `${R}O₃`, 7: `${R}₂O₇` };
+        const hydMap = { 1: `${R}OH`, 2: `${R}(OH)₂`, 3: `${R}(OH)₃`, 4: `H₂${R}O₃`, 5: `H₃${R}O₄ / H${R}O₃`, 6: `H₂${R}O₄`, 7: `H${R}O₄` };
+        const khiH = nhomA >= 4 ? ` | Hợp chất khí với H: <strong>${nhomA === 4 ? R + "H₄" : (nhomA === 5 ? R + "H₃" : (nhomA === 6 ? "H₂" + R : "H" + R))}</strong>` : "";
+        let tinh = "";
+        if (R === "F" || R === "O") hopChat = `Ngoại lệ chu kì 2 (${R} có độ âm điện rất lớn, không xét oxide/hydroxide hóa trị cao nhất theo nhóm).`;
+        else {
+          if (nhomA === 1) tinh = "Basic oxide / Base mạnh";
+          else if (nhomA === 2) tinh = (R === "Be" ? "Lưỡng tính" : "Basic oxide / Base");
+          else if (nhomA === 3) tinh = (R === "Al" ? "Oxide & Hydroxide lưỡng tính" : (R === "B" ? "Acid yếu (H₃BO₃)" : "Base yếu"));
+          else if (nhomA === 4) tinh = "Acidic oxide / Acid yếu";
+          else if (nhomA === 5) tinh = (R === "N" ? "Acidic oxide / Acid mạnh (HNO₃)" : "Acidic oxide / Acid trung bình");
+          else if (nhomA === 6) tinh = "Acidic oxide / Acid mạnh";
+          else tinh = "Acidic oxide / Acid rất mạnh";
+          hopChat = `• Oxide cao nhất: <strong>${oxMap[nhomA]}</strong> | Hydroxide tương ứng: <strong>${hydMap[nhomA]}</strong>${khiH}<br>• Tính chất: <strong>${tinh}</strong>`;
+        }
+      } else if (nt.nhom.endsWith("B")) {
+        hopChat = "Kim loại chuyển tiếp (nhóm B) — thường có nhiều số oxi hóa khác nhau.";
+      }
+      hop.innerHTML = `
+        <div class="buoc"><strong>Vị trí của ${nt.sym} (${nt.name}) trong Bảng tuần hoàn:</strong><br>
+          • Ô số: <strong>${nt.Z}</strong> | Chu kì: <strong>${nt.ck}</strong> | Nhóm: <strong>${nt.nhom}</strong><br>
+          • Bán kính R ≈ ${nt.R} pm | Độ âm điện χ = ${nt.chi ?? "—"} | Loại: <strong>${nt.type === "KL" ? "Kim loại" : (nt.type === "PK" ? "Phi kim" : "Khí hiếm")}</strong></div>
+        ${ch ? `<div class="buoc"><strong>Cấu hình e:</strong> ${ch.fullHtml} (${ch.eOut} e lớp ngoài cùng)</div>` : ""}
+        <div class="ket-luan"><strong>Hợp chất ứng với hóa trị cao nhất:</strong><br>${hopChat}</div>
+      `;
+    }
+
+    function hoa_tinhSoSanh() {
+      const mode = document.getElementById("hoa_ss_mode").value, hop = document.getElementById("hoa_ss_kq");
+      if (mode === "2nt") {
+        const sum = laySo("hoa_2nt_sum"), rel = document.getElementById("hoa_2nt_rel").value;
+        if (Number.isNaN(sum) || sum < 3) { hop.innerHTML = "Nhập tổng số hiệu nguyên tử hợp lệ."; return; }
+        let kq = [];
+        const deltas = rel === "ck" ? [1] : [8, 18];
+        for (const d of deltas) {
+          const zA = (sum - d) / 2, zB = (sum + d) / 2;
+          if (Number.isInteger(zA) && zA > 0) {
+            const A = hoa_timNT(zA), B = hoa_timNT(zB);
+            if (A && B && ((rel === "ck" && A.ck === B.ck) || (rel === "nhom" && A.nhom === B.nhom))) {
+              kq.push({ A, B, d });
+            }
+          }
+        }
+        if (!kq.length) { hop.innerHTML = `Không tìm thấy cặp nguyên tố thỏa mãn Z_A + Z_B = ${sum} (${rel === "ck" ? "kế tiếp cùng chu kì" : "kế tiếp cùng nhóm A"}).`; return; }
+        const { A, B, d } = kq[0];
+        const ss = rel === "ck"
+          ? `Trong cùng chu kì ${A.ck}, Z tăng (${A.Z} → ${B.Z}) nên <strong>R(${A.sym}) &gt; R(${B.sym})</strong>, <strong>χ(${A.sym}) &lt; χ(${B.sym})</strong>, tính kim loại của ${A.sym} mạnh hơn ${B.sym} (tính phi kim ${B.sym} mạnh hơn).`
+          : `Trong cùng nhóm ${A.nhom}, Z tăng (${A.Z} → ${B.Z}) nên <strong>R(${A.sym}) &lt; R(${B.sym})</strong>, <strong>χ(${A.sym}) &gt; χ(${B.sym})</strong>, tính kim loại của ${B.sym} mạnh hơn ${A.sym} (tính phi kim ${A.sym} mạnh hơn).`;
+        hop.innerHTML = `<div class="buoc"><strong>Bước 1 (Lập hệ PT):</strong> { Z_A + Z_B = ${sum} ; Z_B − Z_A = ${d} } ⇒ <strong>Z_A = ${A.Z} (${A.sym})</strong>, <strong>Z_B = ${B.Z} (${B.sym})</strong></div>
+          <div class="ket-luan"><strong>Bước 2 (Vị trí & So sánh):</strong><br>• ${A.sym} (${A.name}): Chu kì ${A.ck}, Nhóm ${A.nhom} | ${B.sym} (${B.name}): Chu kì ${B.ck}, Nhóm ${B.nhom}<br>• ${ss}</div>`;
+        return;
+      }
+      const tokens = document.getElementById("hoa_ss_list").value.trim().split(/[\s,;]+/).filter(Boolean);
+      const list = tokens.map(hoa_timNT).filter(Boolean);
+      if (list.length < 2) { hop.innerHTML = "Nhập ít nhất 2 nguyên tố hợp lệ (VD: Ca, Mg, P, S)."; return; }
+      const byR = [...list].sort((a, b) => a.R - b.R);
+      const byChi = list.filter(x => x.chi !== null).sort((a, b) => a.chi - b.chi);
+      const rows = list.map(x => `<tr><td><strong>${x.sym}</strong> (Z=${x.Z})</td><td>CK ${x.ck}, ${x.nhom}</td><td>${x.R} pm</td><td>${x.chi ?? "—"}</td></tr>`).join("");
+      hop.innerHTML = `
+        <table class="bang-mini"><tr><th>Nguyên tố</th><th>Vị trí</th><th>Bán kính R</th><th>Độ âm điện χ</th></tr>${rows}</table>
+        <div class="ket-luan" style="margin-top:10px;">
+          • <strong>Bán kính R tăng dần:</strong> ${byR.map(x => `${x.sym} (${x.R})`).join(" &lt; ")}<br>
+          ${byChi.length >= 2 ? `• <strong>Độ âm điện χ & Tính phi kim tăng dần:</strong> ${byChi.map(x => `${x.sym} (${x.chi})`).join(" &lt; ")}<br>
+          • <strong>Tính kim loại giảm dần:</strong> ${byChi.map(x => x.sym).join(" &gt; ")}` : ""}
+        </div>
+        <div class="ghi-chu" style="margin-top:6px;">Quy luật: Trong 1 chu kì (trái → phải): R giảm, χ và tính phi kim tăng. Trong 1 nhóm A (trên → dưới): R và tính kim loại tăng, χ giảm.</div>
+      `;
+    }
+
+    // ================= CHƯƠNG 3: LIÊN KẾT HÓA HỌC & LEWIS =================
+    function hoa_tinhLienKet() {
+      const e1 = hoa_timNT(document.getElementById("hoa_lk_e1").value), e2 = hoa_timNT(document.getElementById("hoa_lk_e2").value), hop = document.getElementById("hoa_lk_kq");
+      if (!e1 || !e2 || e1.chi === null || e2.chi === null) { hop.innerHTML = "Nhập 2 nguyên tố hợp lệ có độ âm điện trong Bảng 6.2 (VD: Na và Cl, H và O)."; return; }
+      const d = Math.abs(e1.chi - e2.chi);
+      let loai, gt;
+      if (d < 0.4) { loai = "Liên kết CỘNG HÓA TRỊ KHÔNG PHÂN CỰC"; gt = "Vì 0 ≤ |Δχ| < 0,4 nên cặp electron dùng chung hầu như không lệch về phía nguyên tử nào."; }
+      else if (d < 1.7) { loai = "Liên kết CỘNG HÓA TRỊ PHÂN CỰC"; gt = `Vì 0,4 ≤ |Δχ| < 1,7 nên cặp electron dùng chung bị hút lệch về phía nguyên tử có độ âm điện lớn hơn là <strong>${e1.chi > e2.chi ? e1.sym : e2.sym}</strong>.`; }
+      else { loai = "LIÊN KẾT ION"; gt = `Vì |Δχ| ≥ 1,7 nên nguyên tử <strong>${e1.chi < e2.chi ? e1.sym : e2.sym}</strong> nhường electron tạo cation, nguyên tử <strong>${e1.chi > e2.chi ? e1.sym : e2.sym}</strong> nhận electron tạo anion — hút nhau bằng lực tĩnh điện.`; }
+      hop.innerHTML = `<div class="buoc"><strong>Tra Bảng 6.2:</strong> χ(${e1.sym}) = ${e1.chi} | χ(${e2.sym}) = ${e2.chi}<br>
+          ⇒ Hiệu độ âm điện: |Δχ| = |${e1.chi} − ${e2.chi}| = <strong>${lamTron(d, 2)}</strong></div>
+        <div class="ket-luan"><strong>Kết luận:</strong> <strong>${loai}</strong><br>${gt}</div>`;
+    }
+
+    const HOA_LEWIS = {
+      "H2":   { lewis: "H — H", ctct: "H−H", sig: 1, pi: 0, xp: "Xen phủ trục s–s (1s–1s)", hbond: false, note: "CHT không phân cực (|Δχ| = 0)." },
+      "Cl2":  { lewis: ":Cl — Cl: (mỗi Cl còn 3 cặp e riêng)", ctct: "Cl−Cl", sig: 1, pi: 0, xp: "Xen phủ trục p–p (3p–3p)", hbond: false, note: "CHT không phân cực (|Δχ| = 0)." },
+      "F2":   { lewis: ":F — F: (mỗi F còn 3 cặp e riêng)", ctct: "F−F", sig: 1, pi: 0, xp: "Xen phủ trục p–p (2p–2p)", hbond: false, note: "CHT không phân cực." },
+      "Br2":  { lewis: ":Br — Br: (mỗi Br còn 3 cặp e riêng)", ctct: "Br−Br", sig: 1, pi: 0, xp: "Xen phủ trục p–p (4p–4p)", hbond: false, note: "CHT không phân cực." },
+      "O2":   { lewis: ":O = O: (mỗi O còn 2 cặp e riêng)", ctct: "O=O", sig: 1, pi: 1, xp: "1 trục p–p (σ) + 1 bên p–p (π)", hbond: false, note: "Liên kết đôi, CHT không phân cực." },
+      "N2":   { lewis: ":N ≡ N: (mỗi N còn 1 cặp e riêng)", ctct: "N≡N", sig: 1, pi: 2, xp: "1 trục p–p (σ) + 2 bên p–p (π)", hbond: false, note: "Liên kết ba rất bền (E_b = 945 kJ/mol)." },
+      "HF":   { lewis: "H — F: (F còn 3 cặp e riêng)", ctct: "H−F", sig: 1, pi: 0, xp: "Xen phủ trục s–p (1s–2p)", hbond: true, note: "Tạo liên kết hydrogen mạnh (H−F···H−F) nên nhiệt độ sôi cao bất thường." },
+      "HCl":  { lewis: "H — Cl: (Cl còn 3 cặp e riêng)", ctct: "H−Cl", sig: 1, pi: 0, xp: "Xen phủ trục s–p (1s–3p)", hbond: false, note: "CHT phân cực (|Δχ| = 0,96)." },
+      "HBr":  { lewis: "H — Br: (Br còn 3 cặp e riêng)", ctct: "H−Br", sig: 1, pi: 0, xp: "Xen phủ trục s–p (1s–4p)", hbond: false, note: "CHT phân cực (|Δχ| = 0,76)." },
+      "HI":   { lewis: "H — I: (I còn 3 cặp e riêng)", ctct: "H−I", sig: 1, pi: 0, xp: "Xen phủ trục s–p (1s–5p)", hbond: false, note: "CHT phân cực yếu (|Δχ| = 0,46)." },
+      "H2O":  { lewis: "H — Ö — H (O còn 2 cặp e riêng)", ctct: "H−O−H (góc)", sig: 2, pi: 0, xp: "2 liên kết đơn σ", hbond: true, note: "Tạo liên kết hydrogen mạnh giữa các phân tử H₂O → nhiệt độ sôi 100°C, nước đá nổi." },
+      "H2S":  { lewis: "H — S̈ — H (S còn 2 cặp e riêng)", ctct: "H−S−H", sig: 2, pi: 0, xp: "2 liên kết đơn σ", hbond: false, note: "Không có liên kết H nên t_s = −60,75°C (thấp hơn H₂O rất nhiều)." },
+      "NH3":  { lewis: "H — N̈(H) — H (N còn 1 cặp e riêng)", ctct: "N liên kết đơn với 3 H", sig: 3, pi: 0, xp: "3 liên kết đơn σ", hbond: true, note: "Tạo liên kết hydrogen (N−H···N), tan rất tốt trong nước." },
+      "NH4+": { lewis: "[H — N(H)₂ → H]⁺", ctct: "3 LK CHT thường + 1 LK cho–nhận (N → H⁺)", sig: 4, pi: 0, xp: "4 liên kết đơn σ hoàn toàn tương đương", hbond: false, note: "Ví dụ điển hình về liên kết cộng hóa trị kiểu cho – nhận." },
+      "PH3":  { lewis: "H — P̈(H) — H (P còn 1 cặp e riêng)", ctct: "P liên kết đơn với 3 H", sig: 3, pi: 0, xp: "3 liên kết đơn σ", hbond: false, note: "Phosphine, tuân theo quy tắc octet." },
+      "NF3":  { lewis: ":F — N̈(:F) — F:", ctct: "N liên kết đơn với 3 F", sig: 3, pi: 0, xp: "3 liên kết đơn σ", hbond: false, note: "Không có H nên không có liên kết hydrogen." },
+      "CH4":  { lewis: "C ở tâm liên kết đơn với 4 H", ctct: "CH₄ (tứ diện đều)", sig: 4, pi: 0, xp: "4 liên kết đơn σ", hbond: false, note: "Phân tử đối xứng không phân cực, t_s = −161,58°C." },
+      "CCl4": { lewis: "C ở tâm liên kết đơn với 4 Cl (mỗi Cl còn 3 cặp e riêng)", ctct: "CCl₄ (tứ diện đều)", sig: 4, pi: 0, xp: "4 liên kết đơn σ", hbond: false, note: "Liên kết C−Cl phân cực nhưng phân tử đối xứng nên không cực." },
+      "CO2":  { lewis: ":O = C = O: (mỗi O còn 2 cặp e riêng)", ctct: "O=C=O (đường thẳng)", sig: 2, pi: 2, xp: "2 liên kết đôi (mỗi đôi gồm 1σ + 1π)", hbond: false, note: "C=O phân cực nhưng cấu tạo thẳng triệt tiêu → phân tử không phân cực." },
+      "C2H4": { lewis: "H₂C = CH₂", ctct: "1 nối đôi C=C và 4 nối đơn C−H", sig: 5, pi: 1, xp: "5 liên kết σ + 1 liên kết π", hbond: false, note: "Ethene (Câu 4 tr.61 SGK: 5σ và 1π)." },
+      "C2H2": { lewis: "H — C ≡ C — H", ctct: "1 nối ba C≡C và 2 nối đơn C−H", sig: 3, pi: 2, xp: "3 liên kết σ + 2 liên kết π", hbond: false, note: "Ethyne (acetylene)." },
+      "C2H6": { lewis: "H₃C — CH₃", ctct: "1 nối đơn C−C và 6 nối đơn C−H", sig: 7, pi: 0, xp: "7 liên kết đơn σ", hbond: false, note: "Ethane — không tạo liên kết hydrogen." },
+      "C2H5OH": { lewis: "CH₃ — CH₂ — Ö — H", ctct: "Ethanol (nhóm −OH)", sig: 8, pi: 0, xp: "8 liên kết đơn σ", hbond: true, note: "Chỉ nguyên tử H gắn với O tạo liên kết hydrogen (H gắn C không tạo)." },
+      "CH3OH":  { lewis: "CH₃ — Ö — H", ctct: "Methanol (nhóm −OH)", sig: 5, pi: 0, xp: "5 liên kết đơn σ", hbond: true, note: "Có nhóm −OH nên tạo liên kết hydrogen." },
+      "CH3COOH": { lewis: "CH₃ — C(=O) — Ö — H", ctct: "1 nối đôi C=O và 6 nối đơn", sig: 7, pi: 1, xp: "7 liên kết σ + 1 liên kết π", hbond: true, note: "Ethanoic acid tạo liên kết hydrogen rất bền." }
+    };
+
+    function hoa_traLewis() {
+      const raw = document.getElementById("hoa_lw_in").value.trim().replace(/\s+/g, ""), hop = document.getElementById("hoa_lw_kq");
+      if (!raw) { hop.innerHTML = "Chọn 1 phân tử mẫu hoặc nhập công thức (VD: CO2, C2H4, NH3)."; return; }
+      const key = Object.keys(HOA_LEWIS).find(k => k.toLowerCase() === raw.toLowerCase());
+      if (key) {
+        const info = HOA_LEWIS[key];
+        hop.innerHTML = `<div class="buoc"><strong>Phân tử ${hoa_sub(key)}:</strong><br>
+            • Công thức Lewis: <strong>${info.lewis}</strong><br>• Công thức cấu tạo: <strong>${info.ctct}</strong></div>
+          <div class="buoc"><strong>Số liên kết σ, π & Xen phủ AO:</strong><br>
+            • Số liên kết σ = <strong>${info.sig}</strong> | Số liên kết π = <strong>${info.pi}</strong><br>• Mô tả: ${info.xp}</div>
+          <div class="ket-luan">• Liên kết Hydrogen: <strong>${info.hbond ? "CÓ (do có H gắn với F, O hoặc N)" : "KHÔNG (chỉ có tương tác van der Waals)"}</strong><br>• Ghi chú: ${info.note}</div>`;
+      } else {
+        const coH = raw.includes("OH") || raw.includes("NH") || raw.toUpperCase() === "HF";
+        hop.innerHTML = `<div class="buoc">Chưa có sẵn cấu tạo chi tiết của "${raw}" trong danh sách mẫu 25 phân tử SGK.</div>
+          <div class="ket-luan">Kiểm tra nhanh liên kết Hydrogen: <strong>${coH ? "CÓ khả năng tạo liên kết hydrogen (chứa nhóm −OH / −NH / H−F)" : "KHÔNG có liên kết hydrogen (giữa các phân tử chỉ có tương tác van der Waals)"}</strong>.</div>`;
+      }
+    }
+
+    // ================= CHƯƠNG 4: SỐ OXI HÓA & CÂN BẰNG PTHH (THĂNG BẰNG ELECTRON) =================
+    function hoa_tinhSoOxhObj(rawStr) {
+      const p = hoa_parseFormula(rawStr);
+      if (!p) return null;
+      const { counts, charge } = p, syms = Object.keys(counts), ox = {};
+      if (syms.length === 1) { ox[syms[0]] = charge / counts[syms[0]]; return { counts, charge, ox, rule: "Đơn chất / ion đơn nguyên tử" }; }
+
+      // Ngoại lệ quen thuộc trong SGK
+      const norm = rawStr.trim().replace(/\s+/g, "");
+      if (norm === "FeS2") return { counts, charge: 0, ox: { Fe: 2, S: -1 }, rule: "Quặng pyrite FeS₂: Fe(+2), S(−1)" };
+      if (norm === "H2O2") return { counts, charge: 0, ox: { H: 1, O: -1 }, rule: "Hydrogen peroxide (H₂O₂): H(+1), O(−1)" };
+      if (norm === "OF2") return { counts, charge: 0, ox: { O: 2, F: -1 }, rule: "F có độ âm điện lớn nhất nên F(−1), O(+2)" };
+      if (norm === "NH4NO3") return { counts, charge: 0, ox: { N: 1, H: 1, O: -2 }, rule: "NH₄NO₃ gồm NH₄⁺ (N = −3) và NO₃⁻ (N = +5); trung bình +1" };
+
+      const fixed = { F: -1, Li: 1, Na: 1, K: 1, Rb: 1, Cs: 1, Be: 2, Mg: 2, Ca: 2, Sr: 2, Ba: 2, Al: 3, Zn: 2, Ag: 1 };
+      for (const s of syms) if (fixed[s] !== undefined) ox[s] = fixed[s];
+      if (counts["H"] && ox["H"] === undefined) {
+        const onlyMetal = syms.every(s => s === "H" || (hoa_timNT(s) && hoa_timNT(s).type === "KL"));
+        ox["H"] = onlyMetal ? -1 : 1;
+      }
+      if (counts["O"] && ox["O"] === undefined) ox["O"] = -2;
+
+      const unk = syms.filter(s => ox[s] === undefined);
+      if (unk.length === 1) {
+        let sumKnown = 0;
+        for (const s of syms) if (ox[s] !== undefined) sumKnown += ox[s] * counts[s];
+        ox[unk[0]] = (charge - sumKnown) / counts[unk[0]];
+      } else if (unk.length === 2) {
+        // Trường hợp muối/hợp chất 2 nguyên tố chưa cố định (VD: CuSO4, FeSO4, Fe2(SO4)3, FeCl2, FeCl3, MnCl2, Fe(NO3)3)
+        if (norm.includes("SO4") && unk.includes("S")) {
+          ox["S"] = 6;
+          const other = unk.find(u => u !== "S");
+          let sk = 0; for (const s of syms) if (ox[s] !== undefined) sk += ox[s] * counts[s];
+          ox[other] = (charge - sk) / counts[other];
+        } else if (norm.includes("NO3") && unk.includes("N")) {
+          ox["N"] = 5;
+          const other = unk.find(u => u !== "N");
+          let sk = 0; for (const s of syms) if (ox[s] !== undefined) sk += ox[s] * counts[s];
+          ox[other] = (charge - sk) / counts[other];
+        } else if (norm.includes("CO3") && unk.includes("C")) {
+          ox["C"] = 4;
+          const other = unk.find(u => u !== "C");
+          let sk = 0; for (const s of syms) if (ox[s] !== undefined) sk += ox[s] * counts[s];
+          ox[other] = (charge - sk) / counts[other];
+        } else {
+          const hal = unk.find(u => ["Cl", "Br", "I"].includes(u));
+          if (hal) {
+            ox[hal] = -1;
+            const other = unk.find(u => u !== hal);
+            let sk = 0; for (const s of syms) if (ox[s] !== undefined) sk += ox[s] * counts[s];
+            ox[other] = (charge - sk) / counts[other];
+          }
+        }
+      }
+      return { counts, charge, ox, rule: "Áp dụng 4 quy tắc xác định số oxi hóa (Bài 15)" };
+    }
+
+    function hoa_fmtOxh(v) {
+      if (v === undefined || Number.isNaN(v)) return "?";
+      if (Math.abs(v) < 1e-9) return "0";
+      const s = v > 0 ? "+" : "−", av = Math.abs(v);
+      if (Math.abs(av - Math.round(av)) < 1e-9) return s + Math.round(av);
+      // Phân số đơn giản như +8/3
+      for (let d = 2; d <= 6; d++) if (Math.abs(av * d - Math.round(av * d)) < 1e-6) return `${s}${Math.round(av * d)}/${d}`;
+      return s + lamTron(av, 2);
+    }
+
+    function hoa_tinhOxh() {
+      const raw = document.getElementById("hoa_oxh_in").value.trim(), hop = document.getElementById("hoa_oxh_kq");
+      if (!raw) { hop.innerHTML = "Vui lòng nhập công thức phân tử hoặc ion (VD: H2SO4, KMnO4, NH4+)."; return; }
+      const res = hoa_tinhSoOxhObj(raw);
+      if (!res) { hop.innerHTML = "Công thức chưa hợp lệ (nhớ viết hoa chữ đầu nguyên tố, VD: KMnO4, SO4^2-)."; return; }
+      const pt = Object.entries(res.counts).map(([s, c]) => `(${hoa_fmtOxh(res.ox[s])})×${c}`).join(" + ");
+      const dong = Object.entries(res.ox).map(([s, v]) => `• <strong>${s}</strong>: <strong>${hoa_fmtOxh(v)}</strong>`).join("<br>");
+      hop.innerHTML = `<div class="buoc"><strong>Phân tích ${hoa_sub(raw)}</strong> (${res.rule}):<br>
+          Tổng số oxi hóa = ${pt} = <strong>${res.charge === 0 ? "0" : (res.charge > 0 ? "+" + res.charge : res.charge)}</strong></div>
+        <div class="ket-luan"><strong>Số oxi hóa từng nguyên tố:</strong><br>${dong}</div>`;
+    }
+
+    // Bộ cân bằng PTHH chính xác 100% bằng khử Gauss phân số (BigInt/integer)
+    function hoa_gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { const t = a % b; a = b; b = t; } return a || 1; }
+    function hoa_lcm(a, b) { return Math.abs(a * b) / hoa_gcd(a, b); }
+
+    function hoa_canBangExact(eqStr) {
+      const clean = eqStr.replace(/−/g, "-").replace(/-->|→|=>|->|=/g, "->");
+      const sides = clean.split("->");
+      if (sides.length !== 2) return { err: "Hãy dùng dấu -> hoặc = giữa 2 vế phương trình." };
+      const splitSide = s => s.split("+").map(x => x.trim().replace(/^\d+\s*/, "")).filter(Boolean);
+      const lhs = splitSide(sides[0]), rhs = splitSide(sides[1]);
+      if (!lhs.length || !rhs.length) return { err: "Thiếu chất tham gia hoặc sản phẩm." };
+      const sp = [...lhs, ...rhs], parsed = sp.map(hoa_parseFormula);
+      if (parsed.some(x => !x)) return { err: "Có công thức viết chưa đúng (nhớ viết đúng chữ hoa/thường như Fe, Cl, Mn, Na)." };
+
+      const elems = [...new Set(parsed.flatMap(p => Object.keys(p.counts)))];
+      const m = elems.length, n = sp.length;
+      // Ma trận phân số [num, den]
+      const rat = (a, b = 1) => { if (b < 0) { a = -a; b = -b; } const g = hoa_gcd(a, b); return [a / g, b / g]; };
+      const rSub = (x, y) => rat(x[0] * y[1] - y[0] * x[1], x[1] * y[1]);
+      const rMul = (x, y) => rat(x[0] * y[0], x[1] * y[1]);
+      const rDiv = (x, y) => rat(x[0] * y[1], x[1] * y[0]);
+
+      const A = elems.map(el => sp.map((_, j) => rat((j < lhs.length ? 1 : -1) * (parsed[j].counts[el] || 0), 1)));
+      let row = 0, pivots = [];
+      for (let col = 0; col < n && row < m; col++) {
+        let piv = -1;
+        for (let r = row; r < m; r++) if (A[r][col][0] !== 0) { piv = r; break; }
+        if (piv === -1) continue;
+        [A[row], A[piv]] = [A[piv], A[row]];
+        const pv = A[row][col];
+        for (let c = col; c < n; c++) A[row][c] = rDiv(A[row][c], pv);
+        for (let r = 0; r < m; r++) {
+          if (r !== row && A[r][col][0] !== 0) {
+            const fac = A[r][col];
+            for (let c = col; c < n; c++) A[r][c] = rSub(A[r][c], rMul(fac, A[row][c]));
+          }
+        }
+        pivots.push(col); row++;
+      }
+      const freeCols = [];
+      for (let c = 0; c < n; c++) if (!pivots.includes(c)) freeCols.push(c);
+      if (freeCols.length !== 1) return { err: "Phương trình chưa đủ chất hoặc có vô số cách cân bằng độc lập. Kiểm tra lại công thức 2 vế!" };
+
+      const fc = freeCols[0], sol = Array(n).fill(null);
+      sol[fc] = rat(1, 1);
+      for (let r = 0; r < pivots.length; r++) sol[pivots[r]] = rat(-A[r][fc][0], A[r][fc][1]);
+      let L = 1;
+      for (const s of sol) L = hoa_lcm(L, s[1]);
+      let ints = sol.map(s => (s[0] * L) / s[1]);
+      if (ints.every(x => x < 0)) ints = ints.map(x => -x);
+      if (ints.some(x => x <= 0)) return { err: "Không cân bằng được với hệ số dương. Kiểm tra lại sản phẩm hoặc chất tham gia!" };
+      let gAll = ints[0]; for (const x of ints) gAll = hoa_gcd(gAll, x);
+      ints = ints.map(x => x / gAll);
+
+      return { lhs, rhs, ints, parsed };
+    }
+
+    function hoa_canBangPT() {
+      const inp = document.getElementById("hoa_cb_in").value.trim(), hop = document.getElementById("hoa_cb_kq");
+      if (!inp) { hop.innerHTML = "Nhập phương trình cần cân bằng (VD: NH3 + O2 -> NO + H2O)."; return; }
+      const res = hoa_canBangExact(inp);
+      if (res.err) { hop.innerHTML = res.err; return; }
+      const { lhs, rhs, ints } = res;
+      const fmtSide = (arr, offset) => arr.map((f, i) => `${ints[offset + i] === 1 ? "" : "<strong>" + ints[offset + i] + "</strong>"}${hoa_sub(f)}`).join(" + ");
+      const ptDep = `${fmtSide(lhs, 0)} → ${fmtSide(rhs, lhs.length)}`;
+
+      // Phân tích thay đổi số oxi hóa (xác định chất khử, chất oxi hóa)
+      const oxL = lhs.map(hoa_tinhSoOxhObj), oxR = rhs.map(hoa_tinhSoOxhObj);
+      const mapL = {}, mapR = {};
+      oxL.forEach((o, idx) => { if (o) for (const [el, v] of Object.entries(o.ox)) (mapL[el] = mapL[el] || []).push({ v, f: lhs[idx] }); });
+      oxR.forEach((o, idx) => { if (o) for (const [el, v] of Object.entries(o.ox)) (mapR[el] = mapR[el] || []).push({ v, f: rhs[idx] }); });
+
+      const tang = [], giam = [];
+      for (const el of Object.keys(mapL)) {
+        if (!mapR[el]) continue;
+        const valsL = [...new Set(mapL[el].map(x => x.v))], valsR = [...new Set(mapR[el].map(x => x.v))];
+        for (const l of mapL[el]) {
+          for (const r of mapR[el]) {
+            if (r.v > l.v + 1e-6 && !tang.some(t => t.el === el && t.from === l.v && t.to === r.v))
+              tang.push({ el, from: l.v, to: r.v, f: l.f });
+            if (r.v < l.v - 1e-6 && !giam.some(g => g.el === el && g.from === l.v && g.to === r.v))
+              giam.push({ el, from: l.v, to: r.v, f: l.f });
+          }
+        }
+      }
+
+      let phanTich = `<div class="buoc"><strong>Phân loại:</strong> Không có sự thay đổi số oxi hóa → <strong>Không phải phản ứng oxi hóa – khử</strong>.</div>`;
+      if (tang.length || giam.length) {
+        const qtOxh = tang.map(t => `• <strong>Quá trình oxi hóa (nhường e):</strong> ${t.el}<sup>${hoa_fmtOxh(t.from)}</sup> → ${t.el}<sup>${hoa_fmtOxh(t.to)}</sup> + ${lamTron(t.to - t.from, 2)}e (Chất khử: <strong>${hoa_sub(t.f)}</strong>)`).join("<br>");
+        const qtKhu = giam.map(g => `• <strong>Quá trình khử (nhận e):</strong> ${g.el}<sup>${hoa_fmtOxh(g.from)}</sup> + ${lamTron(g.from - g.to, 2)}e → ${g.el}<sup>${hoa_fmtOxh(g.to)}</sup> (Chất oxi hóa: <strong>${hoa_sub(g.f)}</strong>)`).join("<br>");
+        phanTich = `<div class="buoc"><strong>Phân tích Oxi hóa – Khử (Thăng bằng electron):</strong><br>${qtOxh}${qtOxh && qtKhu ? "<br>" : ""}${qtKhu}</div>`;
+      }
+
+      hop.innerHTML = `${phanTich}<div class="ket-luan"><strong>Phương trình hóa học đã cân bằng:</strong><br><span style="font-size:15.5px;">${ptDep}</span></div>`;
+    }
+
+    // ================= CHƯƠNG 5: BIẾN THIÊN ENTHALPY Δ_r H° =================
+    const HOA_DFH = {
+      "agcl(s)": -127.0, "bacl2(s)": -806.1, "baso4(s)": -1465.0, "cacl2(s)": -795.0,
+      "caco3(s)": -1206.9, "cao(s)": -635.1, "ch4(g)": -74.9, "c2h6(g)": -84.7, "c2h2(g)": 227.0,
+      "co(g)": -110.5, "co2(g)": -393.5, "ca(oh)2(s)": -986.1, "hbr(g)": -36.3, "hcl(g)": -92.3,
+      "hi(g)": 25.9, "h2o(l)": -285.8, "h2o(g)": -241.8, "kcl(s)": -436.7, "koh(s)": -424.8,
+      "fe2o3(s)": -825.5, "nacl(s)": -411.1, "naoh(s)": -425.6, "nh3(g)": -45.9, "o3(g)": 143.0,
+      "so2(g)": -296.8, "so3(l)": -441.0, "no(g)": 90.3, "fes2(s)": -177.9,
+      "o2(g)": 0, "h2(g)": 0, "n2(g)": 0, "cl2(g)": 0, "c(s)": 0, "c(graphite)": 0, "s(s)": 0, "fe(s)": 0, "al(s)": 0, "cu(s)": 0
+    };
+    const HOA_EB = {
+      "f-f": 159, "cl-cl": 243, "br-br": 193, "i-i": 151, "h-f": 569, "h-cl": 432, "h-br": 366, "h-i": 299, "h-h": 436,
+      "c-c": 346, "c=c": 612, "c#c": 839, "c≡c": 839, "c-h": 418, "c=o": 732, "o=o": 494, "n#n": 945, "n≡n": 945, "n-h": 386, "o-h": 459
+    };
+
+    function hoa_doiModeDH() {
+      const m = document.getElementById("hoa_dh_mode").value;
+      document.getElementById("hoa_dh_tt").classList.toggle("an", m !== "tt");
+      document.getElementById("hoa_dh_eb").classList.toggle("an", m !== "eb");
+      document.getElementById("hoa_dh_nhiet").classList.toggle("an", m !== "nhiet");
+    }
+
+    function hoa_parseTermList(str, table) {
+      const items = str.trim().split(/[,;]+/).map(x => x.trim()).filter(Boolean);
+      let sum = 0, expr = [];
+      for (const it of items) {
+        if (it.includes(":")) {
+          const [c, v] = it.split(":").map(Number);
+          if (Number.isNaN(c) || Number.isNaN(v)) return { err: `Mục "${it}" sai số liệu.` };
+          sum += c * v; expr.push(`${c}×(${v})`);
+        } else {
+          const m = it.match(/^(\d+(?:\.\d+)?)\s*\*\s*(.+)$/);
+          const c = m ? parseFloat(m[1]) : 1, key = (m ? m[2] : it).trim().toLowerCase().replace(/\s+/g, "");
+          let val = table[key];
+          if (val === undefined && table === HOA_DFH) {
+            const p = hoa_parseFormula(m ? m[2] : it);
+            if (p && Object.keys(p.counts).length === 1) val = 0; // Đơn chất = 0
+          }
+          if (val === undefined) return { err: `Không có "${m ? m[2] : it}" trong bảng SGK. Hãy nhập trực tiếp dạng hệ_số:giá_trị (VD: 1:-285.8).` };
+          sum += c * val; expr.push(`${c}×(${val})`);
+        }
+      }
+      return { sum, expr: expr.join(" + ") };
+    }
+
+    function hoa_tinhDH() {
+      const m = document.getElementById("hoa_dh_mode").value, hop = document.getElementById("hoa_dh_kq");
+      if (m === "tt") {
+        const cd = hoa_parseTermList(document.getElementById("hoa_dh_cd").value, HOA_DFH);
+        const sp = hoa_parseTermList(document.getElementById("hoa_dh_sp").value, HOA_DFH);
+        if (cd.err || sp.err) { hop.innerHTML = cd.err || sp.err; return; }
+        const dh = sp.sum - cd.sum;
+        hop.innerHTML = `<div class="buoc"><strong>Bước 1:</strong> ΣΔ<sub>f</sub>H°(cđ) = ${cd.expr} = <strong>${lamTron(cd.sum, 2)} kJ</strong><br>
+            ΣΔ<sub>f</sub>H°(sp) = ${sp.expr} = <strong>${lamTron(sp.sum, 2)} kJ</strong></div>
+          <div class="ket-luan"><strong>Bước 2:</strong> Δ<sub>r</sub>H°<sub>298</sub> = Σ(sp) − Σ(cđ) = ${lamTron(sp.sum, 2)} − (${lamTron(cd.sum, 2)}) = <strong>${dh > 0 ? "+" : ""}${lamTron(dh, 2)} kJ</strong><br>
+            ⇒ Phản ứng <strong>${dh < 0 ? "TỎA NHIỆT (ΔH < 0)" : (dh > 0 ? "THU NHIỆT (ΔH > 0)" : "không trao đổi nhiệt")}</strong>.</div>`;
+      } else if (m === "eb") {
+        const cd = hoa_parseTermList(document.getElementById("hoa_eb_cd").value, HOA_EB);
+        const sp = hoa_parseTermList(document.getElementById("hoa_eb_sp").value, HOA_EB);
+        if (cd.err || sp.err) { hop.innerHTML = cd.err || sp.err; return; }
+        const dh = cd.sum - sp.sum;
+        hop.innerHTML = `<div class="buoc"><strong>Bước 1:</strong> ΣE<sub>b</sub>(cđ) = ${cd.expr} = <strong>${lamTron(cd.sum, 2)} kJ</strong><br>
+            ΣE<sub>b</sub>(sp) = ${sp.expr} = <strong>${lamTron(sp.sum, 2)} kJ</strong></div>
+          <div class="ket-luan"><strong>Bước 2:</strong> Δ<sub>r</sub>H°<sub>298</sub> = ΣE<sub>b</sub>(cđ) − ΣE<sub>b</sub>(sp) = ${lamTron(cd.sum, 2)} − ${lamTron(sp.sum, 2)} = <strong>${dh > 0 ? "+" : ""}${lamTron(dh, 2)} kJ</strong><br>
+            ⇒ Phản ứng <strong>${dh < 0 ? "TỎA NHIỆT (ΔH < 0)" : "THU NHIỆT (ΔH > 0)"}</strong>.</div>`;
+      } else {
+        const dh = laySo("hoa_q_dh"), hs = laySo("hoa_q_hs") || 1, val = laySo("hoa_q_val"), u = document.getElementById("hoa_q_unit").value, M = laySo("hoa_q_M");
+        if ([dh, val].some(Number.isNaN) || val <= 0 || hs <= 0) { hop.innerHTML = "Nhập đủ Δ_r H° và lượng chất > 0."; return; }
+        let n = val;
+        if (u === "L") n = val / 24.79;
+        else if (u === "g") { if (Number.isNaN(M) || M <= 0) { hop.innerHTML = "Cần nhập M > 0 khi chọn đơn vị gam."; return; } n = val / M; }
+        const Q = (n / hs) * Math.abs(dh);
+        hop.innerHTML = `<div class="buoc">Số mol chất: n = <strong>${lamTron(n, 4)} mol</strong> (hệ số trong PTHH = ${hs})</div>
+          <div class="ket-luan">Nhiệt lượng <strong>${dh < 0 ? "tỏa ra" : "thu vào"}</strong>: Q = (${lamTron(n, 4)}/${hs}) × ${Math.abs(dh)} = <strong>${lamTron(Q, 2)} kJ</strong></div>`;
+      }
+    }
+
+    // ================= CHƯƠNG 6 & 7: TỐC ĐỘ PHẢN ỨNG & HALOGEN =================
+    function hoa_doiModeTD() {
+      const m = document.getElementById("hoa_td_mode").value;
+      document.getElementById("hoa_td_vh").classList.toggle("an", m !== "vh");
+      document.getElementById("hoa_td_tb").classList.toggle("an", m !== "tb");
+      document.getElementById("hoa_td_kl").classList.toggle("an", m !== "kl");
+    }
+
+    function hoa_tinhTocDo() {
+      const m = document.getElementById("hoa_td_mode").value, hop = document.getElementById("hoa_td_kq");
+      if (m === "vh") {
+        const get = id => document.getElementById(id).value.trim() === "" ? null : laySo(id);
+        const t1 = get("hoa_vh_t1"), t2 = get("hoa_vh_t2"), gam = get("hoa_vh_g"), v1 = get("hoa_vh_v1"), v2 = get("hoa_vh_v2");
+        if (t1 === null) { hop.innerHTML = "Cần nhập nhiệt độ ban đầu T₁ (°C)."; return; }
+        if (t2 !== null && gam !== null && v1 !== null && v2 === null) {
+          const factor = Math.pow(gam, (t2 - t1) / 10), res = v1 * factor;
+          hop.innerHTML = `<div class="buoc">Áp dụng Van't Hoff: v₂ = v₁ · γ^((T₂ − T₁)/10) = ${v1} · ${gam}^((${t2}−${t1})/10)</div>
+            <div class="ket-luan">Tốc độ thay đổi <strong>${lamTron(factor, 3)} lần</strong> ⇒ <strong>v₂ = ${lamTron(res, 5)}</strong></div>`;
+        } else if (t2 !== null && v1 !== null && v2 !== null && gam === null) {
+          const gVal = Math.pow(v2 / v1, 10 / (t2 - t1));
+          hop.innerHTML = `<div class="buoc">Từ v₂/v₁ = γ^((T₂ − T₁)/10) ⇒ ${lamTron(v2 / v1, 4)} = γ^${lamTron((t2 - t1) / 10, 3)}</div>
+            <div class="ket-luan">Hệ số nhiệt độ Van't Hoff: <strong>γ = ${lamTron(gVal, 3)}</strong></div>`;
+        } else if (gam !== null && v1 !== null && v2 !== null && t2 === null) {
+          const t2Val = t1 + 10 * (Math.log(v2 / v1) / Math.log(gam));
+          hop.innerHTML = `<div class="buoc">Từ (${v2}/${v1}) = ${gam}^((T₂ − ${t1})/10)</div>
+            <div class="ket-luan">Nhiệt độ cần thiết: <strong>T₂ = ${lamTron(t2Val, 2)} °C</strong></div>`;
+        } else if (t2 !== null && gam !== null && v1 === null && v2 === null) {
+          const fac = Math.pow(gam, (t2 - t1) / 10);
+          hop.innerHTML = `<div class="ket-luan">Tốc độ phản ứng ${fac >= 1 ? "tăng" : "giảm"} <strong>${lamTron(fac >= 1 ? fac : 1 / fac, 3)} lần</strong> (v₂/v₁ = ${lamTron(fac, 4)}).</div>`;
+        } else {
+          hop.innerHTML = "Hãy để trống đúng 1 đại lượng cần tìm (v₂, γ hoặc T₂).";
+        }
+      } else if (m === "tb") {
+        const role = document.getElementById("hoa_tb_role").value, a = laySo("hoa_tb_a") || 1, c1 = laySo("hoa_tb_c1"), c2 = laySo("hoa_tb_c2"), dt = laySo("hoa_tb_dt");
+        if ([c1, c2, dt].some(Number.isNaN) || dt <= 0 || a <= 0) { hop.innerHTML = "Nhập đủ C₁, C₂ và Δt > 0."; return; }
+        const vtb = (role === "cd" ? -1 : 1) * (c2 - c1) / (a * dt);
+        hop.innerHTML = `<div class="buoc">Biến thiên ΔC = ${c2} − ${c1} = ${lamTron(c2 - c1, 5)}</div>
+          <div class="ket-luan">v<sub>tb</sub> = ${role === "cd" ? "−" : ""}(1/${a})·(ΔC/Δt) = <strong>${lamTron(vtb, 5)}</strong> (mol/(L·đơn vị t))</div>`;
+      } else {
+        const k = laySo("hoa_kl_k"), a = laySo("hoa_kl_a") || 1, b = laySo("hoa_kl_b") || 1, ca = laySo("hoa_kl_ca"), cb = laySo("hoa_kl_cb");
+        if ([k, ca, cb].some(Number.isNaN)) { hop.innerHTML = "Nhập đủ k, C_A, C_B."; return; }
+        const v = k * Math.pow(ca, a) * Math.pow(cb, b);
+        hop.innerHTML = `<div class="buoc">Biểu thức định luật tác dụng khối lượng: v = k · C<sub>A</sub><sup>${a}</sup> · C<sub>B</sub><sup>${b}</sup></div>
+          <div class="ket-luan">v = ${k} · (${ca})<sup>${a}</sup> · (${cb})<sup>${b}</sup> = <strong>${v.toExponential(4)}</strong> (≈ ${lamTron(v, 8)})</div>`;
+      }
+    }
+
+    function hoa_tinhHalide() {
+      const Mkl = parseFloat(document.getElementById("hoa_hal_kl").value), tenKL = Mkl === 23 ? "Na" : "K";
+      const mMuoi = laySo("hoa_hal_mm"), mKT = laySo("hoa_hal_mkt"), hop = document.getElementById("hoa_hal_kq");
+      if ([mMuoi, mKT].some(Number.isNaN) || mMuoi <= 0 || mKT <= 0) { hop.innerHTML = "Nhập khối lượng 2 muối và khối lượng kết tủa > 0."; return; }
+
+      // TH1: Cả 2 muối đều tạo kết tủa (Cl-Br hoặc Br-I)
+      const nHH = (mKT - mMuoi) / (108 - Mkl);
+      if (nHH > 0) {
+        const MtbMuoi = mMuoi / nHH, MtbX = MtbMuoi - Mkl;
+        const hals = [{ s: "F", M: 19 }, { s: "Cl", M: 35.5 }, { s: "Br", M: 80 }, { s: "I", M: 127 }];
+        for (let i = 1; i < hals.length - 1; i++) {
+          if (MtbX > hals[i].M && MtbX < hals[i + 1].M) {
+            hop.innerHTML = `<div class="buoc"><strong>Trường hợp cả 2 muối đều tạo kết tủa với AgNO₃:</strong><br>
+                ${tenKL}X̄ + AgNO₃ → AgX̄↓ + ${tenKL}NO₃<br>
+                • Tăng giảm khối lượng: n<sub>hh</sub> = (m<sub>kt</sub> − m<sub>muối</sub>)/(108 − ${Mkl}) = (${mKT} − ${mMuoi})/${108 - Mkl} = <strong>${lamTron(nHH, 4)} mol</strong><br>
+                • M̄<sub>${tenKL}X</sub> = ${mMuoi}/${lamTron(nHH, 4)} = ${lamTron(MtbMuoi, 2)} ⇒ M̄<sub>X</sub> = <strong>${lamTron(MtbX, 2)}</strong></div>
+              <div class="ket-luan">Vì ${hals[i].M} &lt; ${lamTron(MtbX, 2)} &lt; ${hals[i + 1].M} nên 2 halogen kế tiếp là <strong>${hals[i].s} và ${hals[i + 1].s}</strong>!</div>`;
+            return;
+          }
+        }
+      }
+      // TH2: Kiểm tra trường hợp đặc biệt F và Cl (AgF tan, chỉ AgCl kết tủa)
+      const nAgCl = mKT / 143.5, mMCl = nAgCl * (Mkl + 35.5);
+      if (mMCl < mMuoi) {
+        const mMF = mMuoi - mMCl;
+        hop.innerHTML = `<div class="buoc"><strong>Trường hợp đặc biệt (X là F, Y là Cl — vì AgF tan, chỉ có AgCl kết tủa):</strong><br>
+            • n<sub>AgCl</sub> = ${mKT} / 143,5 = <strong>${lamTron(nAgCl, 4)} mol</strong> ⇒ m<sub>${tenKL}Cl</sub> = <strong>${lamTron(mMCl, 3)} g</strong> (&lt; ${mMuoi} g)<br>
+            • m<sub>${tenKL}F</sub> = ${mMuoi} − ${lamTron(mMCl, 3)} = <strong>${lamTron(mMF, 3)} g</strong> (n = ${lamTron(mMF / (Mkl + 19), 4)} mol)</div>
+          <div class="ket-luan">⇒ 2 halogen kế tiếp thỏa mãn là <strong>F và Cl</strong>!</div>`;
+        return;
+      }
+      hop.innerHTML = "Số liệu không khớp với cặp 2 halogen kế tiếp nào. Kiểm tra lại khối lượng muối và kết tủa!";
+    }
+
+    // ================= 🤖 GIA SƯ HÓA HỌC 10 OFFLINE PRO (16 DẠNG) =================
+    function hoa_napMau(loai) {
+      const mau = {
+        tonghat: "Tổng số hạt proton, neutron và electron trong nguyên tử X là 58. Số hạt mang điện nhiều hơn số hạt không mang điện là 18. Xác định nguyên tố X.",
+        tonghat_pt: "Nguyên tử của nguyên tố X có tổng số hạt cơ bản là 49, trong đó số hạt không mang điện bằng 53,125% số hạt mang điện. Xác định Z, N, A và nguyên tố X.",
+        dongvi_tb: "Trong tự nhiên, chlorine có hai đồng vị bền là 35Cl chiếm 75,77% và 37Cl chiếm 24,23%. Tính nguyên tử khối trung bình của chlorine.",
+        dongvi_pt: "Nguyên tử khối trung bình của copper (Cu) là 63,546. Copper có 2 đồng vị là 63Cu và 65Cu. Tính phần trăm số nguyên tử mỗi đồng vị.",
+        cauhinh: "Viết cấu hình electron, vẽ ô orbital và xác định vị trí bảng tuần hoàn của nguyên tố có Z = 17.",
+        "2nt": "Hai nguyên tố A, B đứng kế tiếp nhau trong cùng một chu kì của bảng tuần hoàn và có tổng số đơn vị điện tích hạt nhân là 25. Xác định A, B và so sánh tính chất.",
+        sosanh: "Sắp xếp các nguyên tố Ca, Mg, P, S theo thứ tự tăng dần độ âm điện và bán kính nguyên tử.",
+        lienket: "Dựa vào độ âm điện, xác định loại liên kết trong phân tử NaCl và HCl.",
+        sooxh: "Xác định số oxi hóa của các nguyên tố trong KMnO4.",
+        canbang: "Cân bằng phương trình phản ứng oxi hóa - khử: NH3 + O2 -> NO + H2O",
+        enthalpy_f: "Tính biến thiên enthalpy chuẩn theo nhiệt tạo thành của phản ứng: CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)",
+        enthalpy_eb: "Tính biến thiên enthalpy chuẩn theo năng lượng liên kết của phản ứng: H2(g) + Cl2(g) -> 2HCl(g)",
+        vanthoff: "Ở 20 độ C, tốc độ phản ứng là 0,05 mol/(L.min). Ở 30 độ C, tốc độ phản ứng là 0,15 mol/(L.min). Tính hệ số nhiệt độ Van't Hoff và tốc độ ở 40 độ C.",
+        halide: "Hòa tan hoàn toàn 22,15 g hỗn hợp NaX và NaY (2 halogen kế tiếp) vào nước rồi cho tác dụng với AgNO3 dư thu được 43,05 g kết tủa. Xác định X và Y."
+      };
+      document.getElementById("hoa_debai").value = mau[loai] || "";
+      hoa_giaiBaiDo();
+    }
+
+    function hoa_giaiBaiDo() {
+      const goc = document.getElementById("hoa_debai").value.trim(), hop = document.getElementById("hoa_gs_kq");
+      if (!goc) { hop.innerHTML = "Vui lòng nhập hoặc dán đề bài Hóa học 10 vào ô phía trên."; return; }
+      const low = goc.toLowerCase().replace(/−/g, "-"), clean = low.replace(/(\d),(?=\d)/g, "$1.");
+      const nums = (clean.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+
+      // 1. Enthalpy theo năng lượng liên kết
+      if ((low.includes("enthalpy") || low.includes("biến thiên")) && low.includes("năng lượng liên kết")) {
+        if (goc.includes("H2") && goc.includes("Cl2")) {
+          document.getElementById("hoa_dh_mode").value = "eb";
+          document.getElementById("hoa_eb_cd").value = "1*H-H, 1*Cl-Cl";
+          document.getElementById("hoa_eb_sp").value = "2*H-Cl";
+          hoa_tinhDH();
+          hop.innerHTML = `<span class="badge-dang">DẠNG 14: ENTHALPY THEO NĂNG LƯỢNG LIÊN KẾT (CHƯƠNG 5)</span>` + document.getElementById("hoa_dh_kq").innerHTML;
+          return;
+        }
+        if (goc.includes("C2H4") && goc.includes("C2H6")) {
+          document.getElementById("hoa_dh_mode").value = "eb";
+          document.getElementById("hoa_eb_cd").value = "1*C=C, 4*C-H, 1*H-H";
+          document.getElementById("hoa_eb_sp").value = "1*C-C, 6*C-H";
+          hoa_tinhDH();
+          hop.innerHTML = `<span class="badge-dang">DẠNG 14: ENTHALPY THEO NĂNG LƯỢNG LIÊN KẾT</span>` + document.getElementById("hoa_dh_kq").innerHTML;
+          return;
+        }
+      }
+
+      // 2. Enthalpy theo nhiệt tạo thành (tự đọc PTHH có trạng thái)
+      if ((low.includes("enthalpy") || low.includes("nhiệt tạo thành")) && (goc.includes("->") || goc.includes("→"))) {
+        const mEq = goc.match(/([A-Za-z0-9()+\s.\/]+(?:->|→)[A-Za-z0-9()+\s.\/]+)/);
+        if (mEq) {
+          const [lSide, rSide] = mEq[1].split(/->|→/);
+          const conv = side => side.split("+").map(t => {
+            t = t.trim();
+            const m = t.match(/^(\d+(?:[./]\d+)?)\s*(.+)$/);
+            let coef = 1, f = t;
+            if (m) { coef = m[1].includes("/") ? (parseFloat(m[1].split("/")[0]) / parseFloat(m[1].split("/")[1])) : parseFloat(m[1]); f = m[2].trim(); }
+            return `${coef}*${f}`;
+          }).join(", ");
+          const cd = hoa_parseTermList(conv(lSide), HOA_DFH), sp = hoa_parseTermList(conv(rSide), HOA_DFH);
+          if (!cd.err && !sp.err) {
+            const dh = sp.sum - cd.sum;
+            hop.innerHTML = `<span class="badge-dang">DẠNG 13: ENTHALPY THEO NHIỆT TẠO THÀNH (BẢNG 17.1)</span>
+              <div class="buoc">ΣΔ<sub>f</sub>H°(cđ) = ${cd.expr} = <strong>${lamTron(cd.sum, 2)} kJ</strong><br>ΣΔ<sub>f</sub>H°(sp) = ${sp.expr} = <strong>${lamTron(sp.sum, 2)} kJ</strong></div>
+              <div class="ket-luan">Δ<sub>r</sub>H°<sub>298</sub> = Σ(sp) − Σ(cđ) = <strong>${dh > 0 ? "+" : ""}${lamTron(dh, 2)} kJ</strong> ⇒ Phản ứng <strong>${dh < 0 ? "TỎA NHIỆT" : "THU NHIỆT"}</strong>.</div>`;
+            return;
+          }
+        }
+      }
+
+      // 3. Cân bằng PTHH / Oxi hóa - khử
+      if (goc.includes("->") || goc.includes("→") || (low.includes("cân bằng") && goc.includes("="))) {
+        const idx = goc.indexOf(":");
+        const eq = idx !== -1 ? goc.slice(idx + 1).trim() : goc;
+        const res = hoa_canBangExact(eq);
+        if (!res.err) {
+          document.getElementById("hoa_cb_in").value = eq;
+          hoa_canBangPT();
+          hop.innerHTML = `<span class="badge-dang">DẠNG 12: CÂN BẰNG PTHH & OXI HÓA – KHỬ (CHƯƠNG 4)</span>` + document.getElementById("hoa_cb_kq").innerHTML;
+          return;
+        }
+      }
+
+      // 4. Bài toán 2 muối Halide + AgNO3
+      if ((low.includes("halogen") || low.includes("nax") || low.includes("kx")) && low.includes("agno3") && nums.length >= 2) {
+        const dsGam = [...clean.matchAll(/(\d+(?:\.\d+)?)\s*g(?:am)? /g)].map(x => parseFloat(x[1]));
+        const mM = dsGam.length >= 2 ? dsGam[0] : Math.min(nums[0], nums[nums.length - 1]);
+        const mKT = dsGam.length >= 2 ? dsGam[1] : Math.max(nums[0], nums[nums.length - 1]);
+        document.getElementById("hoa_hal_kl").value = low.includes("kx") ? "39" : "23";
+        document.getElementById("hoa_hal_mm").value = mM;
+        document.getElementById("hoa_hal_mkt").value = mKT;
+        hoa_tinhHalide();
+        hop.innerHTML = `<span class="badge-dang">DẠNG 16: HAI MUỐI HALIDE + AgNO₃ (CHƯƠNG 7)</span>` + document.getElementById("hoa_hal_kq").innerHTML;
+        return;
+      }
+
+      // 5. Hệ số nhiệt độ Van't Hoff
+      if (low.includes("van't hoff") || low.includes("vant hoff") || (low.includes("tốc độ") && (low.includes("độ c") || low.includes("°c")))) {
+        const temps = [...clean.matchAll(/(\d+(?:\.\d+)?)\s*(?:độ\s*c|°c)/g)].map(x => parseFloat(x[1]));
+        const vs = [...clean.matchAll(/(\d+(?:\.\d+)?)\s*mol\//g)].map(x => parseFloat(x[1]));
+        if (temps.length >= 2 && vs.length >= 2) {
+          const gam = Math.pow(vs[1] / vs[0], 10 / (temps[1] - temps[0]));
+          const them = temps.length >= 3 ? `<br>• Dự đoán tại ${temps[2]}°C: v = ${vs[0]} × ${lamTron(gam, 3)}^((${temps[2]}−${temps[0]})/10) = <strong>${lamTron(vs[0] * Math.pow(gam, (temps[2] - temps[0]) / 10), 4)} mol/(L·min)</strong>` : "";
+          hop.innerHTML = `<span class="badge-dang">DẠNG 15: HỆ SỐ NHIỆT ĐỘ VAN'T HOFF (CHƯƠNG 6)</span>
+            <div class="buoc">Từ ${temps[0]}°C → ${temps[1]}°C: v₂/v₁ = ${vs[1]}/${vs[0]} = ${lamTron(vs[1] / vs[0], 3)} = γ^${lamTron((temps[1] - temps[0]) / 10, 2)}</div>
+            <div class="ket-luan">• Hệ số nhiệt độ: <strong>γ = ${lamTron(gam, 3)}</strong>${them}</div>`;
+          return;
+        }
+      }
+
+      // 6. Bài toán Tổng số hạt
+      if (low.includes("tổng số hạt")) {
+        if (clean.includes("%") && nums.length >= 2) {
+          document.getElementById("hoa_hat_mode").value = "tongtyle";
+          document.getElementById("hoa_h_s").value = nums[0];
+          document.getElementById("hoa_h_d").value = nums[1];
+          hoa_tinhHat();
+          hop.innerHTML = `<span class="badge-dang">DẠNG 2: BÀI TOÁN TỔNG SỐ HẠT (TỈ LỆ %)</span>` + document.getElementById("hoa_hat_kq").innerHTML;
+          return;
+        }
+        if ((low.includes("nhiều hơn") || low.includes("hơn")) && nums.length >= 2) {
+          document.getElementById("hoa_hat_mode").value = "tonghieu";
+          document.getElementById("hoa_h_s").value = nums[0];
+          document.getElementById("hoa_h_d").value = nums[1];
+          hoa_tinhHat();
+          hop.innerHTML = `<span class="badge-dang">DẠNG 2: BÀI TOÁN TỔNG SỐ HẠT (TỔNG – HIỆU)</span>` + document.getElementById("hoa_hat_kq").innerHTML;
+          return;
+        }
+        if (nums.length >= 1) {
+          document.getElementById("hoa_hat_mode").value = "chibietS";
+          document.getElementById("hoa_h_s").value = nums[0];
+          hoa_tinhHat();
+          hop.innerHTML = `<span class="badge-dang">DẠNG 2: TỔNG SỐ HẠT (ĐIỀU KIỆN BỀN 1 ≤ N/Z ≤ 1,52)</span>` + document.getElementById("hoa_hat_kq").innerHTML;
+          return;
+        }
+      }
+
+      // 7. Đồng vị & Nguyên tử khối trung bình
+      if (low.includes("đồng vị") || low.includes("nguyên tử khối trung bình")) {
+        const pcts = [...clean.matchAll(/(\d+(?:\.\d+)?)\s*%/g)].map(x => parseFloat(x[1]));
+        const mAtb = clean.match(/(?:trung bình[^0-9]{0,25})(\d+(?:\.\d+)?)/);
+        if (pcts.length >= 2) {
+          const allA = nums.filter(x => !pcts.includes(x) && x >= 1 && x <= 260);
+          if (allA.length >= pcts.length) {
+            const listStr = pcts.map((p, i) => `${allA[i]}:${p}`).join(", ");
+            document.getElementById("hoa_dv_mode").value = "tb";
+            document.getElementById("hoa_dv_list").value = listStr;
+            hoa_tinhDongVi();
+            hop.innerHTML = `<span class="badge-dang">DẠNG 3: NGUYÊN TỬ KHỐI TRUNG BÌNH Ā (CHƯƠNG 1)</span>` + document.getElementById("hoa_dv_kq").innerHTML;
+            return;
+          }
+        } else if (mAtb && pcts.length === 0) {
+          const atb = parseFloat(mAtb[1]);
+          const twoA = nums.filter(x => x !== atb && x >= 10 && x <= 260);
+          if (twoA.length >= 2) {
+            document.getElementById("hoa_dv_mode").value = "timpt";
+            document.getElementById("hoa_dv_atb").value = atb;
+            document.getElementById("hoa_dv_a1").value = twoA[0];
+            document.getElementById("hoa_dv_x3").value = twoA[1];
+            hoa_tinhDongVi();
+            hop.innerHTML = `<span class="badge-dang">DẠNG 4: TÌM % SỐ NGUYÊN TỬ ĐỒNG VỊ</span>` + document.getElementById("hoa_dv_kq").innerHTML;
+            return;
+          }
+        }
+      }
+
+      // 8. Hai nguyên tố kế tiếp (chu kì / nhóm A)
+      if ((low.includes("kế tiếp") || low.includes("liên tiếp")) && (low.includes("điện tích hạt nhân") || low.includes("số hiệu")) && nums.length >= 1) {
+        const sum = nums[nums.length - 1];
+        document.getElementById("hoa_ss_mode").value = "2nt";
+        document.getElementById("hoa_2nt_sum").value = sum;
+        document.getElementById("hoa_2nt_rel").value = low.includes("nhóm") ? "nhom" : "ck";
+        hoa_tinhSoSanh();
+        hop.innerHTML = `<span class="badge-dang">DẠNG 7: HAI NGUYÊN TỐ KẾ TIẾP TRONG BẢNG TUẦN HOÀN</span>` + document.getElementById("hoa_ss_kq").innerHTML;
+        return;
+      }
+
+      // 9. Xác định Số oxi hóa
+      if (low.includes("số oxi hóa") || low.includes("số oxi hoá")) {
+        const cands = goc.match(/\b([A-Z][a-z]?(?:\d+)?(?:\([A-Za-z0-9]+\)\d*|[A-Z][a-z]?\d*)+(?:\^?\d*[+-])?)\b/g) || [];
+        if (cands.length) {
+          const htmls = cands.map(c => {
+            document.getElementById("hoa_oxh_in").value = c; hoa_tinhOxh();
+            return document.getElementById("hoa_oxh_kq").innerHTML;
+          }).join("<hr class='ke'>");
+          hop.innerHTML = `<span class="badge-dang">DẠNG 11: XÁC ĐỊNH SỐ OXI HÓA (CHƯƠNG 4)</span>` + htmls;
+          return;
+        }
+      }
+
+      // 10. Phân loại liên kết (hiệu độ âm điện)
+      if (low.includes("loại liên kết") || low.includes("liên kết ion") || low.includes("phân cực")) {
+        const cands = goc.match(/\b([A-Z][a-z]?\d*[A-Z][a-z]?\d*)\b/g) || [];
+        const kqs = [];
+        for (const f of cands) {
+          const p = hoa_parseFormula(f);
+          if (p && Object.keys(p.counts).length === 2) {
+            const [s1, s2] = Object.keys(p.counts);
+            const e1 = hoa_timNT(s1), e2 = hoa_timNT(s2);
+            if (e1 && e2 && e1.chi !== null && e2.chi !== null) {
+              const d = Math.abs(e1.chi - e2.chi);
+              const loai = d < 0.4 ? "CHT không phân cực" : (d < 1.7 ? "CHT phân cực" : "Liên kết ion");
+              kqs.push(`• <strong>${hoa_sub(f)}</strong>: |Δχ| = |${e1.chi} − ${e2.chi}| = <strong>${lamTron(d, 2)}</strong> ⇒ <strong>${loai}</strong>`);
+            }
+          }
+        }
+        if (kqs.length) {
+          hop.innerHTML = `<span class="badge-dang">DẠNG 9: PHÂN LOẠI LIÊN KẾT THEO Δχ (CHƯƠNG 3)</span><div class="ket-luan">${kqs.join("<br>")}</div>`;
+          return;
+        }
+      }
+
+      // 11. So sánh bán kính / độ âm điện
+      if (low.includes("sắp xếp") || low.includes("so sánh")) {
+        const syms = (goc.match(/\b[A-Z][a-z]?\b/g) || []).filter(s => hoa_timNT(s));
+        const uniq = [...new Set(syms)];
+        if (uniq.length >= 2) {
+          document.getElementById("hoa_ss_mode").value = "day";
+          document.getElementById("hoa_ss_list").value = uniq.join(", ");
+          hoa_tinhSoSanh();
+          hop.innerHTML = `<span class="badge-dang">DẠNG 8: SO SÁNH TÍNH CHẤT TUẦN HOÀN (CHƯƠNG 2)</span>` + document.getElementById("hoa_ss_kq").innerHTML;
+          return;
+        }
+      }
+
+      // 12. Cấu hình electron / Vị trí BTH từ Z = ...
+      const mZ = clean.match(/z\s*=\s*(\d+)/);
+      if (mZ || low.includes("cấu hình electron") || low.includes("vị trí")) {
+        const target = mZ ? mZ[1] : ((goc.match(/\b[A-Z][a-z]?\b/g) || []).find(s => hoa_timNT(s)) || nums[0]);
+        if (target && hoa_timNT(target)) {
+          document.getElementById("hoa_ch_in").value = target;
+          document.getElementById("hoa_ch_ion").value = "0";
+          hoa_tinhCauHinh();
+          hop.innerHTML = `<span class="badge-dang">DẠNG 5–6: CẤU HÌNH ELECTRON, Ô AO & VỊ TRÍ BTH</span>` + document.getElementById("hoa_ch_kq").innerHTML;
+          return;
+        }
+      }
+
+      hop.innerHTML = `<strong>Chưa nhận diện đủ dữ kiện của đề Hóa học này.</strong><br>Mẹo: Hãy bấm thử 14 nút đề mẫu phía trên hoặc chọn trực tiếp công cụ theo từng Chương ở thanh menu nhé!`;
+    }
+
   </script>
 </body>
 </html>
