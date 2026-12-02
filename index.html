@@ -796,6 +796,171 @@
       .node-row.off-l { transform: translateX(-32px); }
       .node-row.off-r { transform: translateX(32px); }
     }
+
+    /* ================= UPDATE 2.2.0 BETA: LAB 3-IN-1, CHẤM BÀI, RADAR & THI 15 PHÚT ================= */
+    .nav-bar { max-width: 520px; grid-template-columns: repeat(5, 1fr); gap: 2px; }
+    .nav-item { font-size: 10.5px; padding: 7px 1px 6px; }
+
+    /* 3 thẻ nhanh 2.2.0 beta trên Trang chủ */
+    .studio-quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .sq-card {
+      padding: 12px 10px; text-align: left; border-radius: 16px; cursor: pointer;
+      background: var(--surface); border: 1.5px solid var(--line); color: var(--ink);
+      display: flex; flex-direction: column; gap: 4px;
+      transition: transform 0.15s, border-color 0.15s, background-color 0.15s;
+    }
+    .sq-card:hover { transform: translateY(-2px); border-color: var(--toan); background: var(--toan-soft); }
+    .sq-card:active { transform: scale(0.97); }
+    .sq-ico { font-size: 20px; line-height: 1; }
+    .sq-t { font-size: 12.8px; font-weight: 800; line-height: 1.25; }
+    .sq-s { font-size: 11px; color: var(--ink-3); line-height: 1.3; }
+
+    /* Studio switcher */
+    .studio-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+      padding: 5px; margin-bottom: 14px; background: var(--surface);
+      border: 1px solid var(--line); border-radius: 16px;
+    }
+    .st-tab {
+      padding: 10px 4px; border: 0; border-radius: 12px; background: transparent;
+      color: var(--ink-2); font-size: 12.5px; font-weight: 800; cursor: pointer;
+      transition: background-color 0.15s, color 0.15s;
+    }
+    .st-tab.on { background: var(--ink); color: var(--paper); }
+    .st-panel { display: none; }
+    .st-panel.hien { display: block; }
+
+    /* ---------- MẪU 2: CHẤM BÀI (LÀM THẦY GIÁO) ---------- */
+    .tc-paper {
+      position: relative; overflow: hidden; margin-top: 12px;
+      padding: 16px 16px 16px 34px; border-radius: 16px;
+      background-color: #fffef5;
+      background-image: repeating-linear-gradient(to bottom, transparent 0 31px, rgba(59,130,246,0.14) 31px 32px);
+      border: 1.5px solid #e2dcc4; color: #1e293b;
+      box-shadow: 0 8px 20px -12px rgba(15,23,42,0.18);
+    }
+    .tc-paper::before {
+      content: ""; position: absolute; top: 0; bottom: 0; left: 24px; width: 2px;
+      background: rgba(239,68,68,0.38);
+    }
+    body.dark .tc-paper {
+      background-color: #151e33;
+      background-image: repeating-linear-gradient(to bottom, transparent 0 31px, rgba(148,163,184,0.12) 31px 32px);
+      border-color: #2b3957; color: #e2e8f0;
+    }
+    .tc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+    .tc-stu { font-size: 12.5px; font-weight: 700; opacity: 0.82; }
+    .tc-prob { font-size: 14.5px; font-weight: 800; line-height: 1.5; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1.5px dashed rgba(100,116,139,0.35); }
+    .tc-lines { display: flex; flex-direction: column; gap: 7px; }
+    .tc-line {
+      width: 100%; text-align: left; padding: 9px 11px; border-radius: 10px;
+      border: 1.5px solid transparent; background: rgba(255,255,255,0.55);
+      color: inherit; font-size: 14px; font-weight: 600; line-height: 1.45; cursor: pointer;
+      display: flex; align-items: flex-start; gap: 8px; transition: all 0.14s;
+    }
+    body.dark .tc-line { background: rgba(15,23,42,0.45); }
+    .tc-line:hover:not(:disabled) { border-color: #dc2626; background: rgba(220,38,38,0.08); }
+    .tc-ln-num { flex-shrink: 0; font-size: 11.5px; font-weight: 800; opacity: 0.65; margin-top: 2px; }
+    .tc-line.checked-ok { border-color: #16a34a; background: rgba(22,163,74,0.12); opacity: 0.85; }
+    .tc-line.caught-err {
+      border-color: #dc2626; background: rgba(220,38,38,0.14);
+      text-decoration: line-through; text-decoration-color: #dc2626; text-decoration-thickness: 2px;
+    }
+    .tc-stamp {
+      position: absolute; top: 12px; right: 12px; padding: 4px 10px;
+      border: 2.5px solid #dc2626; border-radius: 10px; color: #dc2626;
+      font-size: 12px; font-weight: 900; letter-spacing: 0.04em;
+      transform: rotate(-8deg); background: rgba(255,255,255,0.85);
+      animation: popIn 0.25s ease-out;
+    }
+    body.dark .tc-stamp { background: rgba(17,26,46,0.9); color: #f87171; border-color: #f87171; }
+    .tc-fix-box { margin-top: 12px; padding: 13px; border-radius: 14px; background: var(--surface); border: 1.5px solid var(--toan-line); }
+
+    /* ---------- MẪU 3: PHÒNG LAB KÉO-THẢ 3-TRONG-1 ---------- */
+    .lab-canvas-wrap {
+      position: relative; width: 100%; border-radius: 16px; overflow: hidden;
+      border: 1.5px solid var(--line-2); background: var(--paper); margin-top: 10px;
+      touch-action: none;
+    }
+    .lab-canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; }
+    .lab-ctrl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+    .lab-slider-box { padding: 9px 11px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+    .lab-slider-hdr { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+    .lab-slider-hdr b { color: var(--accent-ink); }
+    .lab-slider-box input[type="range"] { width: 100%; min-height: 24px; margin: 4px 0 0; padding: 0; border: 0; background: transparent; accent-color: var(--accent); box-shadow: none; }
+    .e-bars { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; padding: 11px 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+    .e-bar-row { display: grid; grid-template-columns: 72px 1fr 68px; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; }
+    .e-track { height: 10px; border-radius: 999px; background: var(--line); overflow: hidden; }
+    .e-fill { height: 100%; border-radius: 999px; transition: width 0.06s linear; }
+    .e-fill.wd { background: #ef4444; }
+    .e-fill.wt { background: #3b82f6; }
+    .e-fill.w  { background: #10b981; }
+
+    /* Hóa AO Interactive Sandbox */
+    .ao-lab-board { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; padding: 16px 10px; margin-top: 10px; border-radius: 16px; background: var(--surface); border: 1.5px solid var(--line); }
+    .ao-lab-sub { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .ao-lab-boxes { display: flex; gap: 4px; }
+    .ao-lab-box {
+      width: 44px; height: 44px; border-radius: 10px; border: 2px solid var(--hoa);
+      background: var(--paper); color: var(--hoa-ink); font-size: 18px; font-weight: 900;
+      display: grid; place-items: center; cursor: pointer;
+      transition: transform 0.1s, background-color 0.15s, border-color 0.15s;
+    }
+    .ao-lab-box:hover { background: var(--hoa-soft); transform: translateY(-2px); }
+    .ao-lab-box.filled { background: var(--hoa-soft); }
+    .ao-lab-box.err-shake { border-color: #dc2626; background: rgba(220,38,38,0.16); animation: shake 0.38s; }
+    .ao-lab-lbl { font-size: 12px; font-weight: 800; color: var(--ink-2); }
+    .spin-toggle { display: flex; gap: 6px; margin-top: 10px; }
+    .spin-btn {
+      flex: 1; min-height: 40px; border-radius: 12px; border: 1.5px solid var(--line-2);
+      background: var(--paper); color: var(--ink); font-size: 13.5px; font-weight: 800; cursor: pointer;
+    }
+    .spin-btn.on { background: var(--hoa); border-color: var(--hoa); color: #fff; }
+    body.dark .spin-btn.on { color: #07101f; }
+
+    /* ---------- MẪU 5: RADAR ĐIỂM YẾU & PHÒNG THI 15 PHÚT ---------- */
+    .radar-card {
+      padding: 14px; border-radius: 18px; background: var(--surface);
+      border: 1px solid var(--line); margin-bottom: 16px;
+    }
+    .radar-canvas-box { display: flex; justify-content: center; margin: 6px 0; }
+    .exam-card {
+      padding: 15px; border-radius: 18px; background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .code-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
+      border-radius: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px; font-weight: 900; letter-spacing: 0.06em;
+      background: var(--toan-soft); color: var(--toan-ink); border: 1.5px solid var(--toan-line);
+    }
+    .exam-timer {
+      padding: 4px 10px; border-radius: 999px; font-family: ui-monospace, monospace;
+      font-size: 14px; font-weight: 900; background: var(--surface); border: 1.5px solid var(--line-2);
+    }
+    .exam-timer.warn { background: rgba(245,158,11,0.16); color: #b45309; border-color: #f59e0b; }
+    .exam-timer.crit { background: rgba(220,38,38,0.16); color: #dc2626; border-color: #dc2626; }
+    .exam-dots { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-bottom: 14px; }
+    .exam-dot {
+      height: 30px; border-radius: 8px; border: 1.5px solid var(--line-2);
+      background: var(--paper); color: var(--ink-2); font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .exam-dot.cur { border-color: var(--toan); box-shadow: 0 0 0 2px var(--toan-soft); color: var(--toan-ink); }
+    .exam-dot.ans { background: var(--toan); border-color: var(--toan); color: #fff; }
+    .exam-dot.ok  { background: #16a34a; border-color: #16a34a; color: #fff; }
+    .exam-dot.bad { background: #dc2626; border-color: #dc2626; color: #fff; }
+    .exam-hist-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 9px 12px; margin-top: 8px; border-radius: 12px;
+      background: var(--paper); border: 1px solid var(--line); font-size: 13px;
+    }
+    @media (max-width: 440px) {
+      .lab-ctrl-grid { grid-template-columns: 1fr; }
+      .sq-t { font-size: 12px; }
+      .sq-s { font-size: 10.5px; }
+      .exam-dots { grid-template-columns: repeat(5, 1fr); }
+    }
+
   </style>
 </head>
 <body>
@@ -805,18 +970,18 @@
     <div class="update-box">
       <div class="update-header">
         <div class="update-title-wrap">
-          <span class="update-badge">2.1.0</span>
-          <span class="update-title" data-i18n="upd_title">📣 Update 2.1.0 – Lộ Trình Duolingo A00 & Tài Khoản Offline 🎉</span>
+          <span class="update-badge">2.2.0 β</span>
+          <span class="update-title" data-i18n="upd_title">📣 Update 2.2.0 beta – Làm Thầy Giáo, Lab 3-1 & Thi 15 Phút 🎉</span>
         </div>
         <button class="update-close" onclick="dongUpdate()" title="Đóng">✕</button>
       </div>
       <div class="update-body">
-        <p class="update-intro" data-i18n="upd_intro">Bản cập nhật 2.1.0 mới nhất có gì hay:</p>
+        <p class="update-intro" data-i18n="upd_intro">Bản cập nhật 2.2.0 beta có thêm 3 siêu tính năng mới:</p>
         <ul class="update-list">
-          <li data-i18n="upd_1">MỚI: Lộ trình học 3 môn Toán – Lý – Hóa 10 kiểu Duolingo (35 chặng chuẩn SGK KNTT, Streak, XP, 5 Tim & Sổ tay chương)</li>
-          <li data-i18n="upd_2">Phát hiện & chẩn đoán lỗi sai cụ thể (soi bẫy đơn vị, dấu, công thức), tự đưa câu sai vào Ôn lỗi sai & sinh bài tập mới vô hạn</li>
-          <li data-i18n="upd_3">Sửa triệt để lỗi Đăng nhập (hỗ trợ tạo/đăng nhập tài khoản Offline ngay lập tức + xuất/nhập file sao lưu .json)</li>
-          <li data-i18n="upd_4">Sửa sạch lỗi Xóa lịch sử (xóa từng bài, xóa theo lọc, xóa toàn bộ kèm nút Hoàn tác 5 giây, tương thích tốt iOS/PWA)</li>
+          <li data-i18n="upd_1">🕵️ Chế độ Làm Thầy Giáo (15 bài A00): Cầm bút đỏ khoanh lỗi sai ẩn trong tờ bài làm học sinh và chọn lời phê chuẩn (+15 XP)</li>
+          <li data-i18n="upd_2">🧪 Phòng Lab kéo-thả 3-trong-1: Kéo đỉnh ΔABC trên Oxy (G, H, R trực tiếp) • Phóng vật Ném xiên/ngang + thanh Cơ năng • Tự thả e vào ô Orbital AO (soát Pauli & Hund)</li>
+          <li data-i18n="upd_3">🕸️ Radar điểm yếu từng chương + Phòng thi 15 phút (thang điểm 10) tạo Mã đề chia sẻ qua Zalo/Messenger không cần server</li>
+          <li data-i18n="upd_4">Giữ trọn bộ Lộ trình Duolingo 35 chặng, 3 Gia sư Pro, Tài khoản Offline + Sao lưu .json & Xóa lịch sử có Hoàn tác</li>
           <li data-i18n="upd_5">Gộp trọn bộ A00 (Toán + Lý + Hóa 10) trong duy nhất 1 file index.html — chạy Offline 100%</li>
         </ul>
         <label class="update-check">
@@ -888,6 +1053,23 @@
         </div>
         <div class="duo-banner-pill" id="home-duo-pill">Bắt đầu →</div>
       </button>
+      <div class="studio-quick">
+        <button type="button" class="sq-card" data-go="screen-studio" data-st="teacher">
+          <span class="sq-ico">🕵️</span>
+          <span class="sq-t">Làm Thầy Giáo</span>
+          <span class="sq-s">Chấm bài &amp; săn lỗi</span>
+        </button>
+        <button type="button" class="sq-card" data-go="screen-studio" data-st="lab">
+          <span class="sq-ico">🧪</span>
+          <span class="sq-t">Phòng Lab 3-1</span>
+          <span class="sq-s">Oxy • Ném • AO</span>
+        </button>
+        <button type="button" class="sq-card" data-go="screen-studio" data-st="exam">
+          <span class="sq-ico">🕸️</span>
+          <span class="sq-t">Radar &amp; Thi 15p</span>
+          <span class="sq-s">Điểm yếu &amp; mã đề</span>
+        </button>
+      </div>
     </div>
 
     <!-- ==================== MÀN HÌNH 2: MÔN TOÁN 10 ==================== -->
@@ -1995,6 +2177,187 @@
       <div id="lr-map"></div>
     </div>
 
+    <!-- ==================== MÀN HÌNH: STUDIO 2.2.0 (CHẤM BÀI • PHÒNG LAB • RADAR & THI 15P) ==================== -->
+    <div id="screen-studio" class="screen">
+      <div class="studio-tabs" id="st-tabs">
+        <button type="button" class="st-tab on" data-st="teacher">🕵️ Chấm bài</button>
+        <button type="button" class="st-tab" data-st="lab">🧪 Phòng Lab</button>
+        <button type="button" class="st-tab" data-st="exam">🕸️ Radar &amp; Thi 15p</button>
+      </div>
+
+      <!-- ===== TAB 1: MẪU 2 — LÀM THẦY GIÁO CHẤM BÀI & SĂN LỖI ẨN ===== -->
+      <div id="st-teacher" class="st-panel hien">
+        <h2 class="page-title" style="font-size:21px;">🕵️ Làm Thầy Giáo — Chấm bài &amp; Săn lỗi</h2>
+        <p class="page-sub" style="margin-bottom:10px;">Bấm trực tiếp bằng bút đỏ vào <strong>dòng bị sai</strong> trong tờ bài làm học sinh, rồi chọn cách sửa chuẩn SGK (+15 XP mỗi bài)!</p>
+        <div class="chips" id="tc-chips">
+          <button type="button" class="chip on" data-tf="all">Tất cả (15 bài)</button>
+          <button type="button" class="chip" data-tf="toan">📐 Toán</button>
+          <button type="button" class="chip" data-tf="ly">⚡ Lý</button>
+          <button type="button" class="chip" data-tf="hoa">🧪 Hóa</button>
+        </div>
+        <div class="stats" style="margin-top:8px;">
+          <div class="stat"><b id="tc-st-done">0/15</b><span>Đã chấm</span></div>
+          <div class="stat"><b id="tc-st-acc">0</b><span>🎯 Bắt trúng ngay</span></div>
+          <div class="stat"><b id="tc-st-xp">+0</b><span>⚡ XP kiếm được</span></div>
+        </div>
+        <div id="tc-stage"></div>
+        <div class="hang-2" style="margin-top:12px;">
+          <button type="button" class="auth-btn" style="margin-top:0;" id="tc-prev">← Bài trước</button>
+          <button type="button" class="nut-tinh" style="margin-top:0;" id="tc-next">Bài tiếp theo →</button>
+        </div>
+      </div>
+
+      <!-- ===== TAB 2: MẪU 3 — PHÒNG THÍ NGHIỆM KÉO-THẢ 3-TRONG-1 ===== -->
+      <div id="st-lab" class="st-panel">
+        <div class="sub-menu cols-3" id="lab-sub-tabs">
+          <button type="button" class="sub-tab-btn active" data-lb="math">📐 Toán Oxy</button>
+          <button type="button" class="sub-tab-btn" data-lb="phys">⚡ Vật lí Ném</button>
+          <button type="button" class="sub-tab-btn" data-lb="chem">🧪 Hóa AO</button>
+        </div>
+
+        <!-- LAB 1: TOÁN OXY INTERACTIVE CANVAS -->
+        <div id="lab-math" class="st-panel hien">
+          <h3 style="margin-top:0;">📐 Kéo đỉnh tam giác A, B, C trên mặt phẳng Oxy</h3>
+          <div class="ghi-chu">Chạm &amp; kéo 3 đỉnh A, B, C ngay trên hình để xem <strong>Trọng tâm G</strong>, <strong>Trực tâm H</strong> và <strong>Đường tròn ngoại tiếp (O', R)</strong> biến đổi trực tiếp:</div>
+          <div class="mau-de-wrap">
+            <button type="button" class="nut-mau" data-opreset="right">Vuông cân</button>
+            <button type="button" class="nut-mau" data-opreset="equi">Gần đều</button>
+            <button type="button" class="nut-mau" data-opreset="obtuse">Góc tù (H ngoài Δ)</button>
+            <button type="button" class="nut-mau" data-opreset="rand">🎲 Ngẫu nhiên</button>
+          </div>
+          <div class="check-inline" style="margin-top:4px;">
+            <label><input type="checkbox" id="oxy-show-g" checked> Trọng tâm G</label>
+            <label><input type="checkbox" id="oxy-show-h" checked> Trực tâm H</label>
+            <label><input type="checkbox" id="oxy-show-r" checked> Ngoại tiếp R</label>
+            <label><input type="checkbox" id="oxy-snap" checked> Bám lưới 0,5</label>
+          </div>
+          <div class="lab-canvas-wrap">
+            <canvas id="cv-oxy" class="lab-canvas" width="560" height="440"></canvas>
+          </div>
+          <div id="oxy-readout" class="hop-kq" style="margin-top:10px;"></div>
+        </div>
+
+        <!-- LAB 2: VẬT LÍ NÉM XIÊN / NGANG & CƠ NĂNG -->
+        <div id="lab-phys" class="st-panel">
+          <h3 style="margin-top:0;">⚡ Phóng vật Ném xiên / Ném ngang &amp; Bảo toàn Cơ năng</h3>
+          <div class="ghi-chu">Chỉnh góc ném α (0° = ném ngang), vận tốc v₀ rồi bấm <strong>🚀 Bắn</strong>. So sánh nhiều đường bay để thấy vì sao 45° xa nhất!</div>
+          <div class="lab-canvas-wrap">
+            <canvas id="cv-phys" class="lab-canvas" width="560" height="310"></canvas>
+          </div>
+          <div class="e-bars">
+            <div class="e-bar-row"><span>Động năng</span><div class="e-track"><div id="pb-wd" class="e-fill wd" style="width:0%"></div></div><span id="pv-wd">0 J</span></div>
+            <div class="e-bar-row"><span>Thế năng</span><div class="e-track"><div id="pb-wt" class="e-fill wt" style="width:0%"></div></div><span id="pv-wt">0 J</span></div>
+            <div class="e-bar-row"><span>Cơ năng W</span><div class="e-track"><div id="pb-w" class="e-fill w" style="width:0%"></div></div><span id="pv-w">0 J</span></div>
+          </div>
+          <div class="lab-ctrl-grid">
+            <div class="lab-slider-box">
+              <div class="lab-slider-hdr"><span>Vận tốc v₀</span><b id="ph-v0-lbl">22 m/s</b></div>
+              <input type="range" id="ph-v0" min="6" max="38" step="1" value="22">
+            </div>
+            <div class="lab-slider-box">
+              <div class="lab-slider-hdr"><span>Góc ném α</span><b id="ph-ang-lbl">45°</b></div>
+              <input type="range" id="ph-ang" min="0" max="85" step="1" value="45">
+            </div>
+            <div class="lab-slider-box">
+              <div class="lab-slider-hdr"><span>Độ cao bệ H₀</span><b id="ph-h0-lbl">0 m</b></div>
+              <input type="range" id="ph-h0" min="0" max="35" step="1" value="0">
+            </div>
+            <div class="lab-slider-box">
+              <div class="lab-slider-hdr"><span>Khối lượng m &amp; g</span><b id="ph-m-lbl">2 kg • 9,8</b></div>
+              <div class="hang-2" style="margin-top:4px;">
+                <select id="ph-m" style="min-height:32px;padding:4px 24px 4px 8px;margin-top:0;font-size:12.5px;">
+                  <option value="1">m = 1 kg</option><option value="2" selected>m = 2 kg</option><option value="5">m = 5 kg</option>
+                </select>
+                <select id="ph-g" style="min-height:32px;padding:4px 24px 4px 8px;margin-top:0;font-size:12.5px;">
+                  <option value="9.8" selected>g = 9,8 (Trái Đất)</option><option value="10">g = 10</option><option value="1.62">g = 1,62 (Mặt Trăng)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="hang-3" style="margin-top:10px;">
+            <button type="button" class="nut-tinh" style="margin-top:0;flex:2;" id="ph-fire">🚀 Bắn!</button>
+            <button type="button" class="auth-btn" style="margin-top:0;" id="ph-pause">⏸️ Dừng</button>
+            <button type="button" class="auth-btn" style="margin-top:0;" id="ph-clear">🗑️ Xóa vết</button>
+          </div>
+          <div id="ph-readout" class="hop-kq" style="margin-top:10px;"></div>
+        </div>
+
+        <!-- LAB 3: HÓA HỌC — TỰ TAY THẢ ELECTRON VÀO Ô ORBITAL AO -->
+        <div id="lab-chem" class="st-panel">
+          <h3 style="margin-top:0;">🧪 Phòng Lab điền Electron vào Ô Orbital (AO)</h3>
+          <div class="ghi-chu">Chọn nguyên tố rồi bấm vào từng ô AO để thả electron theo đúng <strong>Nguyên lí vững bền</strong>, <strong>Pauli</strong> và <strong>Quy tắc Hund</strong>!</div>
+          <div class="hang-2" style="margin-top:8px;">
+            <select id="ao-target-sel" style="margin-top:0;"></select>
+            <button type="button" class="btn-mini" style="min-height:46px;border-radius:12px;flex:0 0 120px;" id="ao-rand-btn">🎲 Ngẫu nhiên</button>
+          </div>
+          <div class="spin-toggle" id="ao-spin-toggle">
+            <button type="button" class="spin-btn on" data-spin="up">⬆️ Thả spin lên (↑)</button>
+            <button type="button" class="spin-btn" data-spin="down">⬇️ Thả spin xuống (↓)</button>
+            <button type="button" class="spin-btn" data-spin="del">🧹 Xóa 1e</button>
+          </div>
+          <div class="ao-lab-board" id="ao-board"></div>
+          <div class="hang-2" style="margin-top:10px;">
+            <button type="button" class="auth-btn" style="margin-top:0;" id="ao-reset">↺ Làm trống</button>
+            <button type="button" class="nut-tinh" style="margin-top:0;background:var(--hoa);" id="ao-check">✅ Chấm cấu hình (+15 XP)</button>
+          </div>
+          <div id="ao-feedback" class="hop-kq" style="margin-top:10px;"></div>
+        </div>
+      </div>
+
+      <!-- ===== TAB 3: MẪU 5 — RADAR ĐIỂM YẾU & PHÒNG THI 15 PHÚT CHIA SẺ BẰNG MÃ ===== -->
+      <div id="st-exam" class="st-panel">
+        <div class="radar-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h3 style="margin:0;">🕸️ Radar năng lực &amp; Soi chương yếu</h3>
+            <div class="lang-switch" id="rd-subj-sw">
+              <button type="button" class="lang-btn active" data-rs="toan">Toán</button>
+              <button type="button" class="lang-btn" data-rs="ly">Lý</button>
+              <button type="button" class="lang-btn" data-rs="hoa">Hóa</button>
+            </div>
+          </div>
+          <div class="radar-canvas-box">
+            <canvas id="cv-radar" width="340" height="290" style="max-width:100%;height:auto;"></canvas>
+          </div>
+          <div id="rd-diag"></div>
+        </div>
+
+        <div class="exam-card">
+          <h3 style="margin-top:0;">📝 Phòng thi 15 phút &amp; Chia sẻ Mã đề (Offline)</h3>
+          <p class="ghi-chu" style="margin-top:0;">Tạo đề 10 câu (thang điểm 10, đếm ngược 15:00) kèm <strong>Mã đề ngắn</strong>. Gửi mã qua Zalo/Messenger — bạn bè dán vào sẽ nhận <strong>đúng bộ 10 câu giống hệt nhau</strong> để đọ điểm không cần máy chủ!</p>
+          <label for="ex-subj">1. Tạo đề mới:</label>
+          <div class="hang-2">
+            <select id="ex-subj" style="margin-top:4px;">
+              <option value="A00">⚡ Tổ hợp A00 (Toán + Lý + Hóa)</option>
+              <option value="TOAN">📐 Riêng Toán 10 – Tập 1</option>
+              <option value="LY">⚡ Riêng Vật lí 10</option>
+              <option value="HOA">🧪 Riêng Hóa học 10</option>
+            </select>
+            <button type="button" class="nut-tinh" style="margin-top:4px;flex:0 0 135px;" id="ex-create-btn">⚡ Tạo đề 15p</button>
+          </div>
+          <label for="ex-code-in">2. Hoặc nhập Mã đề bạn cùng lớp gửi:</label>
+          <div class="hang-2">
+            <input type="text" id="ex-code-in" style="margin-top:4px;text-transform:uppercase;font-weight:700;" placeholder="VD: A00-7K4M9 hoặc TOAN-3P8X2">
+            <button type="button" class="auth-btn" style="margin-top:4px;flex:0 0 135px;" id="ex-join-btn">🚀 Vào thi mã này</button>
+          </div>
+          <div id="ex-recent" style="margin-top:12px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= POPUP PHÒNG THI 15 PHÚT ================= -->
+    <div id="examModal" class="lesson-overlay da-tat">
+      <div class="lesson-shell" role="dialog" aria-modal="true">
+        <div class="lesson-top">
+          <button type="button" class="update-close" id="exm-close" title="Thoát phòng thi">✕</button>
+          <span class="code-badge" id="exm-code-lbl">A00-00000</span>
+          <button type="button" class="btn-mini" id="exm-copy-code" style="min-height:30px;padding:0 10px;font-size:11.5px;">📋 Copy mã</button>
+          <span class="exam-timer" id="exm-timer">15:00</span>
+        </div>
+        <div class="lesson-body" id="exm-body"></div>
+        <div class="lesson-foot" id="exm-foot"></div>
+      </div>
+    </div>
+
     <!-- ==================== MÀN HÌNH: LỊCH SỬ ==================== -->
     <div id="screen-history" class="screen">
       <h2 class="page-title">Lịch sử bài giải</h2>
@@ -2171,6 +2534,9 @@
     <button class="nav-item" data-go="screen-learn" data-on="screen-learn">
       <span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>Lộ trình
     </button>
+    <button class="nav-item" data-go="screen-studio" data-on="screen-studio">
+      <span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v5.5L5 18.5A1.6 1.6 0 0 0 6.4 21h11.2A1.6 1.6 0 0 0 19 18.5L14 8.5V3"/><path d="M8 15h8"/></svg></span>Lab &amp; Thi
+    </button>
     <button class="nav-item" data-go="screen-history" data-on="screen-history">
       <span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Lịch sử
     </button>
@@ -2181,7 +2547,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-txt"></span><button type="button" class="toast-btn an" id="toast-undo">Hoàn tác</button></div>
 <script>
     const BAT_THONG_BAO_UPDATE = true;
-    const PHIEN_BAN_HIEN_TAI = "2.1.0";
+    const PHIEN_BAN_HIEN_TAI = "2.2.0-beta";
 
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
@@ -2192,12 +2558,12 @@
     const TU_DIEN = {
       vi: {
         brand: "CÔNG CỤ A00",
-        upd_title: "📣 Update 2.1.0 – Lộ Trình Duolingo A00 & Tài Khoản Offline 🎉",
-        upd_intro: "Bản cập nhật 2.1.0 mới nhất có gì hay:",
-        upd_1: "MỚI: Lộ trình học 3 môn Toán – Lý – Hóa 10 kiểu Duolingo (35 chặng chuẩn SGK KNTT, Streak, XP, 5 Tim & Sổ tay chương)",
-        upd_2: "Phát hiện & chẩn đoán lỗi sai cụ thể (soi bẫy đơn vị, dấu, công thức), tự đưa câu sai vào Ôn lỗi sai & sinh bài tập mới vô hạn",
-        upd_3: "Sửa triệt để lỗi Đăng nhập (hỗ trợ tạo/đăng nhập tài khoản Offline ngay lập tức + xuất/nhập file sao lưu .json)",
-        upd_4: "Sửa sạch lỗi Xóa lịch sử (xóa từng bài, xóa theo lọc, xóa toàn bộ kèm nút Hoàn tác 5 giây, tương thích tốt iOS/PWA)",
+        upd_title: "📣 Update 2.2.0 beta – Làm Thầy Giáo, Lab 3-1 & Thi 15 Phút 🎉",
+        upd_intro: "Bản cập nhật 2.2.0 beta có thêm 3 siêu tính năng mới:",
+        upd_1: "🕵️ Chế độ Làm Thầy Giáo (15 bài A00): Cầm bút đỏ khoanh lỗi sai ẩn trong tờ bài làm học sinh và chọn lời phê chuẩn (+15 XP)",
+        upd_2: "🧪 Phòng Lab kéo-thả 3-trong-1: Kéo đỉnh ΔABC trên Oxy (G, H, R trực tiếp) • Phóng vật Ném xiên/ngang + thanh Cơ năng • Tự thả e vào ô Orbital AO (soát Pauli & Hund)",
+        upd_3: "🕸️ Radar điểm yếu từng chương + Phòng thi 15 phút (thang điểm 10) tạo Mã đề chia sẻ qua Zalo/Messenger không cần server",
+        upd_4: "Giữ trọn bộ Lộ trình Duolingo 35 chặng, 3 Gia sư Pro, Tài khoản Offline + Sao lưu .json & Xóa lịch sử có Hoàn tác",
         upd_5: "Gộp trọn bộ A00 (Toán + Lý + Hóa 10) trong duy nhất 1 file index.html — chạy Offline 100%",
         upd_dont_show: "Không hiện lại thông báo phiên bản này",
         upd_start: "Bắt đầu ngay",
@@ -7338,6 +7704,25 @@
         localStorage.removeItem(learnKey("guest"));
       } catch {}
     },
+    addXp: pts => {
+      if (!state) loadState();
+      touchStreak();
+      state.xp = (state.xp || 0) + (pts || 0);
+      saveState();
+      if ($("screen-learn").classList.contains("hien")) renderHud();
+    },
+    getFullData: () => {
+      if (!state) loadState();
+      return { units: ALL_UNITS, nodes: ALL_NODES, state };
+    },
+    openNode: nodeId => openNodeLesson(nodeId, false),
+    recordChapterScore: (unitId, ok, total) => {
+      if (!state) loadState();
+      if (!state.examStats) state.examStats = {};
+      const prev = state.examStats[unitId] || { ok: 0, total: 0 };
+      state.examStats[unitId] = { ok: prev.ok + ok, total: prev.total + total };
+      saveState();
+    },
     getStats: () => ({
       xp: state ? (state.xp || 0) : 0,
       streak: state ? (state.streak || 0) : 0,
@@ -7355,6 +7740,1299 @@
   updateHomeBanner();
 })();
 
+  </script>
+  <script>
+/* ============ UPDATE 2.2.0 BETA: LÀM THẦY GIÁO • PHÒNG LAB 3-TRONG-1 • RADAR & THI 15 PHÚT ============ */
+(() => {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const rnd = (x, d = 2) => { const v = Number(x.toFixed(d)); return Object.is(v, -0) ? 0 : v; };
+  const toast = m => { if (window.A00Core && window.A00Core.toast) window.A00Core.toast(m); };
+  const addXp = pts => { if (window.A00Learn && window.A00Learn.addXp) window.A00Learn.addXp(pts); };
+
+  // ================= ĐIỀU HƯỚNG TAB TRONG STUDIO =================
+  let curStudioTab = "teacher";
+  let curLabTab = "math";
+
+  function switchStudioTab(tab) {
+    curStudioTab = tab;
+    document.querySelectorAll("#st-tabs .st-tab").forEach(b => b.classList.toggle("on", b.dataset.st === tab));
+    ["teacher", "lab", "exam"].forEach(k => $("st-" + k).classList.toggle("hien", k === tab));
+    if (tab === "lab") { switchLabTab(curLabTab); }
+    if (tab === "exam") { drawRadar(); renderRecentExams(); }
+  }
+  function switchLabTab(lb) {
+    curLabTab = lb;
+    document.querySelectorAll("#lab-sub-tabs .sub-tab-btn").forEach(b => b.classList.toggle("active", b.dataset.lb === lb));
+    ["math", "phys", "chem"].forEach(k => $("lab-" + k).classList.toggle("hien", k === lb));
+    if (lb === "math") drawOxy();
+    if (lb === "phys") drawPhys();
+    if (lb === "chem") renderAOLab();
+  }
+  $("st-tabs").onclick = e => { const b = e.target.closest("[data-st]"); if (b) switchStudioTab(b.dataset.st); };
+  $("lab-sub-tabs").onclick = e => { const b = e.target.closest("[data-lb]"); if (b) switchLabTab(b.dataset.lb); };
+
+  // =========================================================================
+  // 🕵️ MẪU 2: CHẾ ĐỘ "LÀM THẦY GIÁO — CHẤM BÀI & SĂN LỖI ẨN" (15 BÀI A00)
+  // =========================================================================
+  const TC_PAPERS = [
+    { id: "tc1", subj: "toan", stu: "Nguyễn Minh Khôi – 10A2", tag: "📐 Toán • Ch. I: Mệnh đề",
+      prob: "Lập mệnh đề phủ định của P: '∀x ∈ ℝ, x² + 2 > 0' và xác định tính đúng sai của P̄.",
+      lines: [
+        "Ta có mệnh đề P khẳng định mọi số thực đều có x² + 2 dương.",
+        "Đổi kí hiệu '∀' thành '∃' và đảo chiều bất đẳng thức '>' thành '<'.",
+        "Suy ra mệnh đề phủ định là P̄: '∃x ∈ ℝ, x² + 2 < 0'.",
+        "Vì x² ≥ 0 nên x² + 2 ≥ 2 > 0 với mọi x ∈ ℝ ⇒ P̄ là mệnh đề SAI."
+      ],
+      errLine: 1,
+      fixes: [
+        "Phủ định của dấu '>' phải là '≤' (gồm cả dấu bằng), nên P̄ đúng là: '∃x ∈ ℝ, x² + 2 ≤ 0'.",
+        "Không được đổi kí hiệu '∀' thành '∃', giữ nguyên '∀'.",
+        "P̄ là mệnh đề ĐÚNG vì x² + 2 luôn lớn hơn 0."
+      ],
+      okFix: 0,
+      note: "Lỗi rất hay gặp: Phủ định của '>' là '≤' (không phải '<'), phủ định của '<' là '≥'!"
+    },
+    { id: "tc2", subj: "toan", stu: "Trần Gia Hân – 10A1", tag: "📐 Toán • Ch. I: Tập hợp",
+      prob: "Cho tập hợp B = (1; +∞). Tìm phần bù của B trong tập số thực ℝ (C_ℝ B).",
+      lines: [
+        "Phần bù của B trong ℝ là tập hợp C_ℝ B = ℝ \\ B.",
+        "Gồm các số thực x không thuộc khoảng (1; +∞), tức là x ≤ 1.",
+        "Biểu diễn dưới dạng khoảng trên trục số ta được C_ℝ B = (−∞; 1)."
+      ],
+      errLine: 2,
+      fixes: [
+        "Vì 1 ∉ B nên 1 PHẢI thuộc C_ℝ B ⇒ dùng ngoặc vuông: C_ℝ B = (−∞; 1].",
+        "Phần bù phải là [1; +∞) mới đúng.",
+        "Vì B là khoảng mở nên phần bù luôn là tập rỗng ∅."
+      ],
+      okFix: 0,
+      note: "Khi lấy phần bù: ngoặc tròn '(' đổi thành ngoặc vuông ']' và ngược lại!"
+    },
+    { id: "tc3", subj: "toan", stu: "Lê Hoàng Nam – 10A3", tag: "📐 Toán • Ch. III: Định lí Côsin",
+      prob: "Cho tam giác ABC có AB = 5, AC = 8 và góc A = 120°. Tính độ dài cạnh BC.",
+      lines: [
+        "Áp dụng Định lí Côsin: BC² = AB² + AC² − 2·AB·AC·cos A.",
+        "Thay số: BC² = 5² + 8² − 2·5·8·cos 120°.",
+        "Ta có cos 120° = 1/2 nên BC² = 25 + 64 − 80·(1/2) = 49.",
+        "Suy ra độ dài cạnh BC = √49 = 7."
+      ],
+      errLine: 2,
+      fixes: [
+        "Góc 120° là góc tù nên cos 120° = −1/2 (ÂM!), do đó BC² = 25 + 64 + 40 = 129 ⇒ BC = √129.",
+        "Định lí Côsin phải là dấu cộng +2·AB·AC·cos A.",
+        "cos 120° = √3/2 nên BC² = 89 − 40√3."
+      ],
+      okFix: 0,
+      note: "Hai góc bù nhau (120° và 60°): sin bằng nhau nhưng cos ĐỐI NHAU (cos 120° = −1/2)!"
+    },
+    { id: "tc4", subj: "toan", stu: "Phạm Bảo Ngọc – 10A4", tag: "📐 Toán • Ch. IV: Tọa độ Oxy",
+      prob: "Trong Oxy cho A(1; −2) và B(3; 2). Tính tọa độ vectơ AB⃗ và độ dài AB.",
+      lines: [
+        "Áp dụng công thức tọa độ vectơ từ hai điểm A và B.",
+        "Ta có AB⃗ = (x_A − x_B ; y_A − y_B) = (1 − 3 ; −2 − 2) = (−2; −4).",
+        "Độ dài đoạn thẳng AB = √((−2)² + (−4)²) = √20 = 2√5."
+      ],
+      errLine: 1,
+      fixes: [
+        "Bị ngược đầu–cuối! Phải lấy điểm cuối TRỪ điểm đầu: AB⃗ = (x_B − x_A; y_B − y_A) = (2; 4).",
+        "Phải cộng tọa độ: AB⃗ = (x_A + x_B; y_A + y_B) = (4; 0).",
+        "Độ dài AB phải là √(2 + 4) = √6."
+      ],
+      okFix: 0,
+      note: "Luôn nhớ: AB⃗ = B − A (sau trừ trước)! May mắn độ dài không đổi nhưng tọa độ vectơ bị ngược dấu hoàn toàn."
+    },
+    { id: "tc5", subj: "toan", stu: "Đỗ Tuấn Kiệt – 10A2", tag: "📐 Toán • Ch. V: Số gần đúng",
+      prob: "Cho số gần đúng a = 581 268 với độ chính xác d = 200. Hãy viết số quy tròn của a.",
+      lines: [
+        "Ta thấy độ chính xác d = 200 nằm ở hàng trăm.",
+        "Do đó ta làm tròn số a = 581 268 đến hàng trăm.",
+        "Vì chữ số hàng chục là 6 ≥ 5 nên tăng hàng trăm thêm 1 ⇒ số quy tròn là 581 300."
+      ],
+      errLine: 1,
+      fixes: [
+        "Khi d ở hàng trăm (200), phải làm tròn lên hàng CAO HƠN 1 bậc là HÀNG NGHÌN ⇒ 581 000.",
+        "Phải làm tròn xuống hàng chục ⇒ 581 270.",
+        "Chữ số 6 < 5 nên giữ nguyên ⇒ 581 200."
+      ],
+      okFix: 0,
+      note: "Quy tắc vàng Bài 12 SGK: d = 200 < 1 000 nên phải quy tròn đến hàng NGHÌN (581 000)!"
+    },
+    { id: "tc6", subj: "ly", stu: "Võ Gia Bảo – 10A1", tag: "⚡ Lý • Ch. II: Cộng vận tốc",
+      prob: "Ca nô chạy trong hồ yên lặng với v₁₂ = 18 km/h, chạy vuông góc qua sông có nước chảy v₂₃ = 5 m/s. Tính vận tốc tổng hợp v₁₃.",
+      lines: [
+        "Ta có v⃗₁₃ = v⃗₁₂ + v⃗₂₃ với v⃗₁₂ ⊥ v⃗₂₃.",
+        "Áp dụng định lí Pythagore: v₁₃ = √(v₁₂² + v₂₃²).",
+        "Thay số: v₁₃ = √(18² + 5²) = √349 ≈ 18,68 m/s."
+      ],
+      errLine: 2,
+      fixes: [
+        "Quên đổi đơn vị! Phải đổi v₁₂ = 18 km/h = 5 m/s trước ⇒ v₁₃ = √(5² + 5²) ≈ 7,07 m/s.",
+        "Phải cộng thẳng 18 + 5 = 23 m/s.",
+        "Phải trừ 18 − 5 = 13 m/s."
+      ],
+      okFix: 0,
+      note: "Bẫy kinh điển Vật lí 10: Luôn đồng nhất đơn vị hệ SI (km/h ÷ 3,6 = m/s) trước khi bấm máy!"
+    },
+    { id: "tc7", subj: "ly", stu: "Bùi Thảo Vy – 10A5", tag: "⚡ Lý • Ch. II: Thẳng BĐĐ",
+      prob: "Vận động viên xe đạp qua vạch đích ở 10 m/s rồi chậm dần đều thêm 20 m mới dừng hẳn. Tính gia tốc a.",
+      lines: [
+        "Chọn chiều dương là chiều chuyển động: v₀ = 10 m/s, v_t = 0 m/s, d = 20 m.",
+        "Áp dụng công thức độc lập thời gian: v_t² − v₀² = a·d.",
+        "Thay số: 0² − 10² = a·20 ⇒ a = −100 / 20 = −5 m/s²."
+      ],
+      errLine: 1,
+      fixes: [
+        "Thiếu hệ số 2! Công thức đúng là v_t² − v₀² = 2·a·d ⇒ a = −100 / (2·20) = −2,5 m/s².",
+        "Phải dùng v_t − v₀ = a·d ⇒ a = −0,5 m/s².",
+        "Gia tốc phải mang dấu dương +5 m/s²."
+      ],
+      okFix: 0,
+      note: "Công thức độc lập thời gian luôn có số 2: v_t² − v₀² = 2ad!"
+    },
+    { id: "tc8", subj: "ly", stu: "Ngô Đức Anh – 10A3", tag: "⚡ Lý • Ch. IV: Động năng",
+      prob: "Một mũi tên có khối lượng 48 g bay với tốc độ 10 m/s. Tính động năng W_đ của mũi tên.",
+      lines: [
+        "Công thức tính động năng: W_đ = ½ · m · v².",
+        "Thay m = 48 và v = 10 m/s vào công thức:",
+        "W_đ = ½ · 48 · 10² = 2 400 J."
+      ],
+      errLine: 1,
+      fixes: [
+        "Quên đổi gam sang kg! m = 48 g = 0,048 kg ⇒ W_đ = ½ · 0,048 · 10² = 2,4 J.",
+        "Không cần bình phương vận tốc v = 10.",
+        "Đơn vị kết quả phải là W (oát) thay vì J."
+      ],
+      okFix: 0,
+      note: "Đơn vị chuẩn SI của khối lượng là kg (chia 1 000 khi đổi từ gam)!"
+    },
+    { id: "tc9", subj: "ly", stu: "Huỳnh Ngọc Linh – 10A2", tag: "⚡ Lý • Ch. III: Ma sát",
+      prob: "Đẩy thùng hàng 50 kg trên sàn ngang bằng lực F = 180 N, hệ số ma sát trượt μ = 0,25 (g = 9,8 m/s²). Tính gia tốc a.",
+      lines: [
+        "Trên mặt phẳng ngang, áp lực N = P = m·g = 50 · 9,8 = 490 N.",
+        "Độ lớn lực ma sát trượt: F_ms = μ·N = 0,25 · 490 = 122,5 N.",
+        "Theo Định luật 2 Newton: a = F / m = 180 / 50 = 3,6 m/s²."
+      ],
+      errLine: 2,
+      fixes: [
+        "Quên trừ lực ma sát trong hợp lực! Đúng phải là a = (F − F_ms)/m = (180 − 122,5)/50 = 1,15 m/s².",
+        "Phải cộng thêm ma sát: a = (180 + 122,5)/50 = 6,05 m/s².",
+        "Áp lực N phải bằng 180 N."
+      ],
+      okFix: 0,
+      note: "Hợp lực theo phương ngang là F_hl = F − F_ms, tính F_ms xong đừng quên trừ đi nhé!"
+    },
+    { id: "tc10", subj: "ly", stu: "Trương Quốc Khánh – 10A4", tag: "⚡ Lý • Ch. VII: Lò xo Hooke",
+      prob: "Treo vật m = 500 g vào lò xo độ cứng k = 100 N/m (g = 10 m/s²). Tính độ dãn Δl của lò xo khi cân bằng.",
+      lines: [
+        "Đổi khối lượng m = 500 g = 0,5 kg.",
+        "Khi vật cân bằng: F_đh = P ⇔ k · |Δl| = m · g.",
+        "Suy ra |Δl| = (m·g)/k = (0,5 · 10)/100 = 0,05 cm."
+      ],
+      errLine: 2,
+      fixes: [
+        "Ghi nhầm đơn vị! Vì k có đơn vị N/m nên kết quả 0,05 phải là MÉT (0,05 m = 5 cm).",
+        "Phải tính |Δl| = k / (m·g) = 20 m.",
+        "Không cần đổi 500 g sang kg."
+      ],
+      okFix: 0,
+      note: "k tính theo N/m thì Δl ra theo MÉT (0,05 m = 5 cm), ghi 0,05 cm là sai lệch tới 100 lần!"
+    },
+    { id: "tc11", subj: "hoa", stu: "Phan Thanh Trúc – 10A1", tag: "🧪 Hóa • Ch. 4: Số oxi hóa",
+      prob: "Xác định số oxi hóa của nguyên tử N trong ion ammonium NH₄⁺.",
+      lines: [
+        "Gọi số oxi hóa của N trong NH₄⁺ là x; biết số oxi hóa của H là +1.",
+        "Tổng số oxi hóa của các nguyên tử trong NH₄⁺ bằng 0: x + 4·(+1) = 0.",
+        "Giải ra x = −4. Vậy số oxi hóa của N trong NH₄⁺ là −4."
+      ],
+      errLine: 1,
+      fixes: [
+        "Đây là ION mang điện tích +1! Tổng số oxi hóa phải bằng +1: x + 4·(+1) = +1 ⇒ x = −3.",
+        "Số oxi hóa của H trong NH₄⁺ là −1.",
+        "Tổng số oxi hóa của ion dương luôn bằng −1."
+      ],
+      okFix: 0,
+      note: "Quy tắc 4 Bài 15: Trong ion đa nguyên tử, tổng số oxi hóa bằng ĐIỆN TÍCH ION (không phải 0)!"
+    },
+    { id: "tc12", subj: "hoa", stu: "Đặng Minh Quân – 10A2", tag: "🧪 Hóa • Ch. 5: Enthalpy ΔH",
+      prob: "Tính Δ_r H°₂₉₈ của phản ứng SO₂(g) + ½O₂(g) → SO₃(l), biết Δ_f H°(SO₂) = −296,8 và Δ_f H°(SO₃) = −441,0 kJ/mol.",
+      lines: [
+        "Biết nhiệt tạo thành chuẩn của đơn chất bền O₂(g) bằng 0 kJ/mol.",
+        "Áp dụng công thức: Δ_r H° = ΣΔ_f H°(chất đầu) − ΣΔ_f H°(sản phẩm).",
+        "Thay số: Δ_r H° = (−296,8 + 0) − (−441,0) = +144,2 kJ (thu nhiệt)."
+      ],
+      errLine: 1,
+      fixes: [
+        "Đảo ngược công thức! Theo nhiệt tạo thành phải là SẢN PHẨM trừ CHẤT ĐẦU ⇒ −441,0 − (−296,8) = −144,2 kJ (tỏa nhiệt).",
+        "Nhiệt tạo thành của O₂(g) phải bằng −100 kJ/mol.",
+        "Phải cộng cả hai vế lại với nhau."
+      ],
+      okFix: 0,
+      note: "Mẹo nhớ tránh nhầm: Nhiệt tạo thành (Δ_f H°) = SAU − TRƯỚC; Năng lượng liên kết (E_b) = TRƯỚC − SAU!"
+    },
+    { id: "tc13", subj: "hoa", stu: "Lý Gia Huy – 10A3", tag: "🧪 Hóa • Ch. 1: Cấu hình e",
+      prob: "Viết cấu hình electron của nguyên tử potassium (K, Z = 19) ở trạng thái cơ bản.",
+      lines: [
+        "Nguyên tử K có Z = 19 nên có 19 electron ở vỏ nguyên tử.",
+        "Điền 18 electron đầu tiên: 1s² 2s² 2p⁶ 3s² 3p⁶.",
+        "Electron thứ 19 điền tiếp vào phân lớp 3d: 1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹."
+      ],
+      errLine: 2,
+      fixes: [
+        "Vi phạm nguyên lí vững bền! Mức năng lượng 4s THẤP HƠN 3d nên e thứ 19 vào 4s¹: [Ar]4s¹.",
+        "Phân lớp 3p có thể chứa tới 7 electron nên viết 3p⁷.",
+        "Electron thứ 19 phải vào phân lớp 4p¹."
+      ],
+      okFix: 0,
+      note: "Thứ tự mức năng lượng SGK Bài 3: 1s 2s 2p 3s 3p 4s 3d... Luôn điền 4s trước 3d!"
+    },
+    { id: "tc14", subj: "hoa", stu: "Nguyễn Hà My – 10A5", tag: "🧪 Hóa • Ch. 6: Van't Hoff",
+      prob: "Ở 20°C tốc độ phản ứng là 0,05 mol/(L·min); ở 30°C là 0,15 mol/(L·min). Dự đoán tốc độ ở 40°C.",
+      lines: [
+        "Khi tăng nhiệt độ từ 20°C lên 30°C (tăng 10°C), tốc độ tăng thêm 0,15 − 0,05 = 0,10.",
+        "Từ 30°C lên 40°C cũng tăng thêm 10°C nên tốc độ tăng thêm 0,10 nữa.",
+        "Vậy ở 40°C tốc độ phản ứng là 0,15 + 0,10 = 0,25 mol/(L·min)."
+      ],
+      errLine: 0,
+      fixes: [
+        "Theo Van't Hoff tốc độ tăng theo CẤP SỐ NHÂN (γ = 0,15/0,05 = 3 lần), nên ở 40°C: 0,15 × 3 = 0,45 mol/(L·min)!",
+        "Tốc độ phản ứng không đổi khi tăng nhiệt độ.",
+        "Ở 40°C tốc độ giảm đi 3 lần còn 0,05 mol/(L·min)."
+      ],
+      okFix: 0,
+      note: "Cứ tăng 10°C thì tốc độ NHÂN thêm γ lần (không phải cộng thêm)!"
+    },
+    { id: "tc15", subj: "hoa", stu: "Phạm Anh Tuấn – 10A4", tag: "🧪 Hóa • Ch. 1: Tổng số hạt",
+      prob: "Tổng số hạt p, n, e trong nguyên tử X là 58. Hạt mang điện nhiều hơn không mang điện là 18. Tìm Z.",
+      lines: [
+        "Trong nguyên tử trung hòa điện, số proton bằng số electron (p = e = Z).",
+        "Theo đề bài ta lập hệ phương trình: { Z + N = 58 ; 2Z − N = 18 }.",
+        "Cộng hai phương trình được 3Z = 76 ⇒ Z ≈ 25,33 (vô lí)."
+      ],
+      errLine: 1,
+      fixes: [
+        "Tổng 3 loại hạt (p + e + n) phải là 2Z + N = 58 (quên hệ số 2 trước Z!) ⇒ 4Z = 76 ⇒ Z = 19 (K).",
+        "Hiệu số hạt phải là Z − N = 18.",
+        "Phải trừ hai phương trình chứ không được cộng."
+      ],
+      okFix: 0,
+      note: "Tổng hạt cơ bản S = p + e + n = 2Z + N (rất nhiều bạn viết nhầm thành Z + N)!"
+    }
+  ];
+
+  let tcFilter = "all", tcIdx = 0;
+  let tcState = { done: {}, firstTryOk: 0, xp: 0 };
+  try { const s = JSON.parse(localStorage.getItem("a00_tc_v22") || "null"); if (s) tcState = { ...tcState, ...s }; } catch {}
+  const saveTc = () => { try { localStorage.setItem("a00_tc_v22", JSON.stringify(tcState)); } catch {} };
+
+  let tcCurStatus = { caught: false, fixed: false, wrongClicks: 0, checkedOk: new Set() };
+
+  function getTcList() { return tcFilter === "all" ? TC_PAPERS : TC_PAPERS.filter(p => p.subj === tcFilter); }
+
+  function renderTeacher() {
+    const list = getTcList();
+    if (tcIdx >= list.length) tcIdx = 0;
+    if (tcIdx < 0) tcIdx = list.length - 1;
+    const p = list[tcIdx];
+
+    $("tc-st-done").textContent = `${Object.keys(tcState.done).length}/${TC_PAPERS.length}`;
+    $("tc-st-acc").textContent = tcState.firstTryOk;
+    $("tc-st-xp").textContent = `+${tcState.xp}`;
+
+    const alreadyGraded = !!tcState.done[p.id];
+    const linesHtml = p.lines.map((ln, i) => {
+      let cls = "";
+      if (tcCurStatus.checkedOk.has(i)) cls = "checked-ok";
+      if ((tcCurStatus.caught || alreadyGraded) && i === p.errLine) cls = "caught-err";
+      return `<button type="button" class="tc-line ${cls}" data-tcline="${i}" ${(tcCurStatus.caught || alreadyGraded) ? "disabled" : ""}>
+        <span class="tc-ln-num">Dòng ${i + 1}:</span><span>${esc(ln)}</span>
+      </button>`;
+    }).join("");
+
+    let bottomHtml = "";
+    if (tcCurStatus.fixed || alreadyGraded) {
+      bottomHtml = `<div class="fb-box ok" style="margin-top:12px;margin-bottom:0;">
+        <div class="fb-title">✅ Đã chấm chuẩn xác! (Sửa Dòng ${p.errLine + 1})</div>
+        <div class="fb-diag">✍️ <strong>Lời phê chuẩn:</strong> ${esc(p.fixes[p.okFix])}</div>
+        <div class="fb-diag">💡 <strong>Ghi nhớ tránh bẫy:</strong> ${esc(p.note)}</div>
+      </div>`;
+    } else if (tcCurStatus.caught) {
+      const shufFixes = p._shufFixes || (p._shufFixes = p.fixes.map((t, i) => ({ t, i })).sort(() => Math.random() - 0.5));
+      bottomHtml = `<div class="tc-fix-box">
+        <div style="font-weight:800;font-size:14px;margin-bottom:8px;color:#dc2626;">🎯 Bắt trúng lỗi ở Dòng ${p.errLine + 1}! Hãy chọn lời phê sửa đúng:</div>
+        <div class="opt-list" id="tc-fix-opts">${shufFixes.map((f, idx) => `
+          <button type="button" class="opt-btn" data-tcfix="${f.i}"><span class="opt-key">${["A","B","C"][idx]}</span><span>${esc(f.t)}</span></button>`).join("")}
+        </div>
+      </div>`;
+    } else {
+      bottomHtml = `<div class="ghi-chu" style="margin-top:10px;text-align:center;">🔴 Chạm vào <strong>1 dòng bị sai</strong> trong tờ bài làm phía trên để khoanh lỗi!</div>`;
+    }
+
+    $("tc-stage").innerHTML = `
+      <div class="tc-paper">
+        ${(tcCurStatus.fixed || alreadyGraded) ? `<div class="tc-stamp">ĐÃ CHẤM ✓</div>` : `<div class="tc-stamp" style="opacity:0.45;">Bài ${tcIdx + 1}/${list.length}</div>`}
+        <div class="tc-head">
+          <div>
+            <span class="badge-dang" style="margin-bottom:4px;">${esc(p.tag)}</span>
+            <div class="tc-stu">👤 Bài làm của: ${esc(p.stu)}</div>
+          </div>
+        </div>
+        <div class="tc-prob">Đề bài: ${esc(p.prob)}</div>
+        <div class="tc-lines" id="tc-lines-box">${linesHtml}</div>
+      </div>
+      ${bottomHtml}`;
+
+    const lbox = $("tc-lines-box");
+    if (lbox) lbox.onclick = e => {
+      const b = e.target.closest("[data-tcline]"); if (!b || tcCurStatus.caught || alreadyGraded) return;
+      const idx = parseInt(b.dataset.tcline, 10);
+      if (idx === p.errLine) {
+        tcCurStatus.caught = true;
+        renderTeacher();
+      } else {
+        tcCurStatus.wrongClicks++;
+        tcCurStatus.checkedOk.add(idx);
+        toast("Dòng này học sinh làm ĐÚNG rồi thầy/cô ơi — soi dòng khác nhé!");
+        renderTeacher();
+      }
+    };
+
+    const fbox = $("tc-fix-opts");
+    if (fbox) fbox.onclick = e => {
+      const b = e.target.closest("[data-tcfix]"); if (!b) return;
+      const picked = parseInt(b.dataset.tcfix, 10);
+      if (picked === p.okFix) {
+        tcCurStatus.fixed = true;
+        if (!tcState.done[p.id]) {
+          tcState.done[p.id] = true;
+          if (tcCurStatus.wrongClicks === 0) tcState.firstTryOk++;
+          tcState.xp += 15;
+          saveTc();
+          addXp(15);
+          toast("Chấm bài chuẩn xác! +15 XP 🎉");
+        }
+        renderTeacher();
+      } else {
+        b.classList.add("bad");
+        toast("Lời phê này chưa đúng bản chất — thầy/cô chọn lại nhé!");
+      }
+    };
+  }
+
+  $("tc-chips").onclick = e => {
+    const b = e.target.closest("[data-tf]"); if (!b) return;
+    tcFilter = b.dataset.tf; tcIdx = 0;
+    tcCurStatus = { caught: false, fixed: false, wrongClicks: 0, checkedOk: new Set() };
+    document.querySelectorAll("#tc-chips .chip").forEach(c => c.classList.toggle("on", c === b));
+    renderTeacher();
+  };
+  $("tc-prev").onclick = () => { tcIdx--; tcCurStatus = { caught: false, fixed: false, wrongClicks: 0, checkedOk: new Set() }; renderTeacher(); };
+  $("tc-next").onclick = () => { tcIdx++; tcCurStatus = { caught: false, fixed: false, wrongClicks: 0, checkedOk: new Set() }; renderTeacher(); };
+
+  // =========================================================================
+  // 🧪 MẪU 3A: SANDBOX TOÁN OXY (KÉO ĐỈNH A, B, C TRỰC TIẾP TRÊN CANVAS)
+  // =========================================================================
+  const oxyPts = [
+    { name: "A", x: -3, y: -2, col: "#2563eb" },
+    { name: "B", x: 4, y: -2, col: "#7c3aed" },
+    { name: "C", x: 0.5, y: 3.5, col: "#059669" }
+  ];
+  let oxyDrag = null;
+
+  function drawOxy() {
+    const cv = $("cv-oxy"); if (!cv) return;
+    const ctx = cv.getContext("2d");
+    const W = cv.width, H = cv.height, isDark = document.body.classList.contains("dark");
+    const cx = W / 2, cy = H / 2, sc = 34; // 34px per unit
+    const toPx = (x, y) => [cx + x * sc, cy - y * sc];
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = isDark ? "#0f172a" : "#ffffff";
+    ctx.fillRect(0, 0, W, H);
+
+    // Lưới tọa độ
+    ctx.strokeStyle = isDark ? "rgba(148,163,184,0.13)" : "rgba(37,99,235,0.09)";
+    ctx.lineWidth = 1;
+    for (let x = -8; x <= 8; x++) {
+      const [px] = toPx(x, 0);
+      ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, H); ctx.stroke();
+    }
+    for (let y = -6; y <= 6; y++) {
+      const [, py] = toPx(0, y);
+      ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(W, py); ctx.stroke();
+    }
+
+    // Trục Ox, Oy
+    ctx.strokeStyle = isDark ? "#64748b" : "#94a3b8";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(W, cy); ctx.moveTo(cx, 0); ctx.lineTo(cx, H); ctx.stroke();
+    ctx.fillStyle = isDark ? "#94a3b8" : "#64748b";
+    ctx.font = "bold 11px system-ui";
+    for (let x = -7; x <= 7; x++) if (x !== 0) { const [px] = toPx(x, 0); ctx.fillText(x, px - 4, cy + 14); }
+    for (let y = -5; y <= 5; y++) if (y !== 0) { const [, py] = toPx(0, y); ctx.fillText(y, cx + 6, py + 4); }
+    ctx.fillText("O", cx + 4, cy + 13); ctx.fillText("x", W - 14, cy - 6); ctx.fillText("y", cx + 8, 14);
+
+    const [A, B, C] = oxyPts;
+    const pA = toPx(A.x, A.y), pB = toPx(B.x, B.y), pC = toPx(C.x, C.y);
+    const abx = B.x - A.x, aby = B.y - A.y, acx = C.x - A.x, acy = C.y - A.y, bcx = C.x - B.x, bcy = C.y - B.y;
+    const det = abx * acy - aby * acx;
+    const ab = Math.hypot(abx, aby), ac = Math.hypot(acx, acy), bc = Math.hypot(bcx, bcy);
+
+    // Vẽ tam giác
+    ctx.fillStyle = isDark ? "rgba(108,143,255,0.16)" : "rgba(42,80,216,0.10)";
+    ctx.strokeStyle = isDark ? "#6c8fff" : "#2a50d8";
+    ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(...pA); ctx.lineTo(...pB); ctx.lineTo(...pC); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // Nhãn độ dài 3 cạnh
+    ctx.fillStyle = isDark ? "#cbd5e1" : "#334155";
+    ctx.font = "bold 11.5px system-ui";
+    ctx.fillText(rnd(ab, 2), (pA[0] + pB[0]) / 2 + 4, (pA[1] + pB[1]) / 2 - 4);
+    ctx.fillText(rnd(bc, 2), (pB[0] + pC[0]) / 2 + 4, (pB[1] + pC[1]) / 2 - 4);
+    ctx.fillText(rnd(ac, 2), (pA[0] + pC[0]) / 2 - 22, (pA[1] + pC[1]) / 2 - 4);
+
+    let infoHtml = "";
+    if (Math.abs(det) < 1e-4) {
+      infoHtml = `<strong>Ba điểm A, B, C đang thẳng hàng!</strong> Hãy kéo 1 đỉnh ra khỏi đường thẳng để tạo tam giác.`;
+    } else {
+      const S = Math.abs(det) / 2, P = ab + ac + bc, p = P / 2, r = S / p, R = (ab * bc * ac) / (4 * S);
+      const gx = (A.x + B.x + C.x) / 3, gy = (A.y + B.y + C.y) / 3;
+      const rhs1 = bcx * A.x + bcy * A.y, rhs2 = acx * B.x + acy * B.y, D = bcx * acy - acx * bcy;
+      const hx = (rhs1 * acy - rhs2 * bcy) / D, hy = (bcx * rhs2 - acx * rhs1) / D;
+      // Tâm đường tròn ngoại tiếp O'
+      const dO = 2 * (A.x * (B.y - C.y) + B.x * (C.y - A.y) + C.x * (A.y - B.y));
+      const ox = ((A.x*A.x+A.y*A.y)*(B.y-C.y) + (B.x*B.x+B.y*B.y)*(C.y-A.y) + (C.x*C.x+C.y*C.y)*(A.y-B.y)) / dO;
+      const oy = ((A.x*A.x+A.y*A.y)*(C.x-B.x) + (B.x*B.x+B.y*B.y)*(A.x-C.x) + (C.x*C.x+C.y*C.y)*(B.x-A.x)) / dO;
+
+      // Đường tròn ngoại tiếp (O', R)
+      if ($("oxy-show-r").checked) {
+        const pO = toPx(ox, oy);
+        ctx.save(); ctx.setLineDash([6, 5]); ctx.strokeStyle = isDark ? "rgba(165,131,255,0.65)" : "rgba(112,64,217,0.5)";
+        ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(pO[0], pO[1], R * sc, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+        ctx.fillStyle = "#7c3aed"; ctx.beginPath(); ctx.arc(pO[0], pO[1], 4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillText("O'", pO[0] + 6, pO[1] - 4);
+      }
+      // Trọng tâm G
+      if ($("oxy-show-g").checked) {
+        const pG = toPx(gx, gy), mBC = toPx((B.x + C.x) / 2, (B.y + C.y) / 2);
+        ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = "rgba(16,185,129,0.55)"; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(...pA); ctx.lineTo(...mBC); ctx.stroke(); ctx.restore();
+        ctx.fillStyle = "#10b981"; ctx.beginPath(); ctx.arc(pG[0], pG[1], 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = isDark ? "#6ee7b7" : "#047857"; ctx.font = "bold 12px system-ui"; ctx.fillText("G", pG[0] + 7, pG[1] - 4);
+      }
+      // Trực tâm H
+      if ($("oxy-show-h").checked) {
+        const pH = toPx(hx, hy);
+        ctx.save(); ctx.setLineDash([3, 4]); ctx.strokeStyle = "rgba(239,68,68,0.55)"; ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(...pA); ctx.lineTo(...pH); ctx.moveTo(...pB); ctx.lineTo(...pH); ctx.moveTo(...pC); ctx.lineTo(...pH); ctx.stroke(); ctx.restore();
+        ctx.fillStyle = "#ef4444"; ctx.beginPath(); ctx.arc(pH[0], pH[1], 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = isDark ? "#fca5a5" : "#b91c1c"; ctx.font = "bold 12px system-ui"; ctx.fillText("H", pH[0] + 7, pH[1] - 4);
+      }
+
+      const gA = Math.acos(Math.max(-1, Math.min(1, (abx*acx+aby*acy)/(ab*ac)))) * 180 / Math.PI;
+      const gB = Math.acos(Math.max(-1, Math.min(1, ((-abx)*bcx+(-aby)*bcy)/(ab*bc)))) * 180 / Math.PI;
+      const gC = 180 - gA - gB;
+      const maxG = Math.max(gA, gB, gC);
+      const dang = Math.abs(maxG - 90) < 0.8 ? "Tam giác VUÔNG" : (maxG > 90.8 ? "Tam giác TÙ (H nằm ngoài Δ)" : "Tam giác NHỌN");
+      infoHtml = `<div class="buoc"><strong>Tọa độ:</strong> A(${rnd(A.x,1)}; ${rnd(A.y,1)}) | B(${rnd(B.x,1)}; ${rnd(B.y,1)}) | C(${rnd(C.x,1)}; ${rnd(C.y,1)}) → <strong>${dang}</strong></div>
+        <div class="buoc">• 3 góc: Â ≈ ${rnd(gA,1)}°, B̂ ≈ ${rnd(gB,1)}°, Ĉ ≈ ${rnd(gC,1)}° | Chu vi = ${rnd(P,2)} | <strong>S = ${rnd(S,2)}</strong></div>
+        <div class="ket-luan">• <strong style="color:#059669;">Trọng tâm G(${rnd(gx,2)}; ${rnd(gy,2)})</strong> &nbsp;|&nbsp; <strong style="color:#dc2626;">Trực tâm H(${rnd(hx,2)}; ${rnd(hy,2)})</strong><br>• Ngoại tiếp R ≈ <strong>${rnd(R,2)}</strong> (O'(${rnd(ox,2)}; ${rnd(oy,2)})) | Nội tiếp r ≈ <strong>${rnd(r,2)}</strong></div>`;
+    }
+
+    // Vẽ 3 đỉnh kéo thả
+    oxyPts.forEach(pt => {
+      const [px, py] = toPx(pt.x, pt.y);
+      ctx.fillStyle = pt.col; ctx.beginPath(); ctx.arc(px, py, 9.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.fillStyle = "#ffffff"; ctx.font = "bold 11px system-ui"; ctx.textAlign = "center"; ctx.fillText(pt.name, px, py + 4); ctx.textAlign = "left";
+    });
+    $("oxy-readout").innerHTML = infoHtml;
+  }
+
+  function oxyEventPos(e) {
+    const cv = $("cv-oxy"), rect = cv.getBoundingClientRect();
+    const px = (e.clientX - rect.left) * (cv.width / rect.width);
+    const py = (e.clientY - rect.top) * (cv.height / rect.height);
+    return { px, py, x: (px - cv.width / 2) / 34, y: (cv.height / 2 - py) / 34 };
+  }
+  const cvOxy = $("cv-oxy");
+  cvOxy.addEventListener("pointerdown", e => {
+    const p = oxyEventPos(e);
+    let best = null, bestD = 26;
+    oxyPts.forEach(pt => {
+      const d = Math.hypot((pt.x * 34 + cvOxy.width / 2) - p.px, (cvOxy.height / 2 - pt.y * 34) - p.py);
+      if (d < bestD) { bestD = d; best = pt; }
+    });
+    if (best) { oxyDrag = best; cvOxy.setPointerCapture(e.pointerId); }
+  });
+  cvOxy.addEventListener("pointermove", e => {
+    if (!oxyDrag) return;
+    const p = oxyEventPos(e);
+    const snap = $("oxy-snap").checked;
+    let nx = Math.max(-7.5, Math.min(7.5, p.x)), ny = Math.max(-5.5, Math.min(5.5, p.y));
+    if (snap) { nx = Math.round(nx * 2) / 2; ny = Math.round(ny * 2) / 2; }
+    oxyDrag.x = nx; oxyDrag.y = ny;
+    drawOxy();
+  });
+  cvOxy.addEventListener("pointerup", () => { oxyDrag = null; });
+  cvOxy.addEventListener("pointercancel", () => { oxyDrag = null; });
+  ["oxy-show-g", "oxy-show-h", "oxy-show-r"].forEach(id => $(id).onchange = drawOxy);
+  document.querySelectorAll("[data-opreset]").forEach(b => b.onclick = () => {
+    const t = b.dataset.opreset;
+    if (t === "right") { oxyPts[0].x = -3; oxyPts[0].y = -2; oxyPts[1].x = 3; oxyPts[1].y = -2; oxyPts[2].x = -3; oxyPts[2].y = 4; }
+    else if (t === "equi") { oxyPts[0].x = -3; oxyPts[0].y = -2; oxyPts[1].x = 3; oxyPts[1].y = -2; oxyPts[2].x = 0; oxyPts[2].y = 3.2; }
+    else if (t === "obtuse") { oxyPts[0].x = -4; oxyPts[0].y = -2; oxyPts[1].x = 4; oxyPts[1].y = -2; oxyPts[2].x = -1; oxyPts[2].y = 0.5; }
+    else { oxyPts.forEach(pt => { pt.x = Math.round((Math.random() * 11 - 5.5) * 2) / 2; pt.y = Math.round((Math.random() * 8 - 4) * 2) / 2; }); }
+    drawOxy();
+  });
+
+  // =========================================================================
+  // ⚡ MẪU 3B: SANDBOX VẬT LÍ — NÉM XIÊN / NGANG & BẢO TOÀN CƠ NĂNG
+  // =========================================================================
+  let physTrails = [], physAnim = null, physPaused = false;
+  let physCur = null; // { v0, ang, h0, m, g, t, tMax, xMax, yMax, pts: [] }
+
+  function getPhysParams() {
+    return {
+      v0: parseFloat($("ph-v0").value),
+      ang: parseFloat($("ph-ang").value),
+      h0: parseFloat($("ph-h0").value),
+      m: parseFloat($("ph-m").value),
+      g: parseFloat($("ph-g").value)
+    };
+  }
+  function updatePhysLabels() {
+    const p = getPhysParams();
+    $("ph-v0-lbl").textContent = p.v0 + " m/s";
+    $("ph-ang-lbl").textContent = p.ang === 0 ? "0° (Ném ngang)" : p.ang + "°";
+    $("ph-h0-lbl").textContent = p.h0 + " m";
+    $("ph-m-lbl").textContent = `${p.m} kg • g=${p.g}`;
+    if (!physAnim) drawPhys();
+  }
+  ["ph-v0", "ph-ang", "ph-h0", "ph-m", "ph-g"].forEach(id => $(id).oninput = updatePhysLabels);
+
+  function computePhysFlight(p) {
+    const rad = p.ang * Math.PI / 180;
+    const vx = p.v0 * Math.cos(rad), vy0 = p.v0 * Math.sin(rad);
+    const tMax = (vy0 + Math.sqrt(vy0 * vy0 + 2 * p.g * p.h0)) / p.g;
+    const L = vx * tMax;
+    const tApex = vy0 > 0 ? vy0 / p.g : 0;
+    const hMax = p.h0 + (vy0 > 0 ? (vy0 * vy0) / (2 * p.g) : 0);
+    const vImpact = Math.hypot(vx, vy0 - p.g * tMax);
+    const W = 0.5 * p.m * p.v0 * p.v0 + p.m * p.g * p.h0;
+    return { ...p, vx, vy0, tMax, L, tApex, hMax, vImpact, W };
+  }
+
+  function updateEnergyBars(wd, wt, W) {
+    const maxW = Math.max(1, W);
+    $("pb-wd").style.width = Math.min(100, (wd / maxW) * 100) + "%";
+    $("pb-wt").style.width = Math.min(100, (wt / maxW) * 100) + "%";
+    $("pb-w").style.width = "100%";
+    $("pv-wd").textContent = rnd(wd, 1) + " J";
+    $("pv-wt").textContent = rnd(wt, 1) + " J";
+    $("pv-w").textContent = rnd(W, 1) + " J";
+  }
+
+  function drawPhys() {
+    const cv = $("cv-phys"); if (!cv) return;
+    const ctx = cv.getContext("2d"), Wc = cv.width, Hc = cv.height;
+    const isDark = document.body.classList.contains("dark");
+    const padL = 42, padB = 30, padT = 22, padR = 18;
+    const plotW = Wc - padL - padR, plotH = Hc - padT - padB;
+
+    const preview = computePhysFlight(getPhysParams());
+    let maxX = Math.max(40, preview.L * 1.15);
+    let maxY = Math.max(25, preview.hMax * 1.2);
+    physTrails.forEach(tr => { maxX = Math.max(maxX, tr.L * 1.12); maxY = Math.max(maxY, tr.hMax * 1.18); });
+    if (physCur) { maxX = Math.max(maxX, physCur.L * 1.12); maxY = Math.max(maxY, physCur.hMax * 1.18); }
+
+    const sx = x => padL + (x / maxX) * plotW;
+    const sy = y => (Hc - padB) - (y / maxY) * plotH;
+
+    ctx.clearRect(0, 0, Wc, Hc);
+    ctx.fillStyle = isDark ? "#0f172a" : "#f8fafc";
+    ctx.fillRect(0, 0, Wc, Hc);
+
+    // Nền đất
+    ctx.fillStyle = isDark ? "#1e293b" : "#dcfce7";
+    ctx.fillRect(0, Hc - padB, Wc, padB);
+    ctx.strokeStyle = isDark ? "#475569" : "#16a34a";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, Hc - padB); ctx.lineTo(Wc, Hc - padB); ctx.stroke();
+
+    // Lưới mờ + mốc trục
+    ctx.strokeStyle = isDark ? "rgba(148,163,184,0.12)" : "rgba(100,116,139,0.14)";
+    ctx.lineWidth = 1; ctx.fillStyle = isDark ? "#94a3b8" : "#64748b"; ctx.font = "10.5px system-ui";
+    for (let i = 1; i <= 4; i++) {
+      const xv = (maxX / 4) * i, yv = (maxY / 4) * i;
+      ctx.beginPath(); ctx.moveTo(sx(xv), padT); ctx.lineTo(sx(xv), Hc - padB); ctx.stroke();
+      ctx.fillText(Math.round(xv) + "m", sx(xv) - 10, Hc - 10);
+      ctx.beginPath(); ctx.moveTo(padL, sy(yv)); ctx.lineTo(Wc - padR, sy(yv)); ctx.stroke();
+      ctx.fillText(Math.round(yv) + "m", 4, sy(yv) + 4);
+    }
+
+    // Vết các lần bắn trước (để so sánh góc 30°, 45°, 60°...)
+    const trailCols = ["#94a3b8", "#f59e0b", "#ec4899", "#06b6d4", "#10b981"];
+    physTrails.forEach((tr, idx) => {
+      ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = trailCols[idx % trailCols.length]; ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      tr.pts.forEach((pt, i) => i === 0 ? ctx.moveTo(sx(pt[0]), sy(pt[1])) : ctx.lineTo(sx(pt[0]), sy(pt[1])));
+      ctx.stroke(); ctx.restore();
+      ctx.fillStyle = trailCols[idx % trailCols.length]; ctx.font = "bold 10px system-ui";
+      ctx.fillText(`${tr.ang}° (${rnd(tr.L, 1)}m)`, sx(tr.L) - 24, Hc - padB - 5);
+    });
+
+    // Bệ phóng & hướng nòng pháo dự kiến
+    const baseP = physCur || preview;
+    if (baseP.h0 > 0) {
+      ctx.fillStyle = isDark ? "#334155" : "#cbd5e1";
+      ctx.fillRect(padL - 12, sy(baseP.h0), 24, Hc - padB - sy(baseP.h0));
+    }
+    const rad = baseP.ang * Math.PI / 180;
+    const x0 = sx(0), y0 = sy(baseP.h0);
+    ctx.strokeStyle = "#7c3aed"; ctx.lineWidth = 4; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + Math.cos(rad) * 28, y0 - Math.sin(rad) * 28); ctx.stroke();
+
+    // Vẽ đường bay hiện tại & quả bóng
+    if (physCur) {
+      ctx.strokeStyle = "#7c3aed"; ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      physCur.pts.forEach((pt, i) => i === 0 ? ctx.moveTo(sx(pt[0]), sy(pt[1])) : ctx.lineTo(sx(pt[0]), sy(pt[1])));
+      ctx.stroke();
+      const last = physCur.pts[physCur.pts.length - 1] || [0, physCur.h0];
+      const bx = sx(last[0]), by = sy(last[1]);
+      ctx.fillStyle = "#ef4444"; ctx.beginPath(); ctx.arc(bx, by, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
+
+      // Mũi tên vận tốc tức thời
+      const vy = physCur.vy0 - physCur.g * physCur.t;
+      ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + physCur.vx * 1.1, by - vy * 1.1); ctx.stroke();
+
+      const wd = 0.5 * physCur.m * (physCur.vx * physCur.vx + vy * vy);
+      const wt = physCur.m * physCur.g * Math.max(0, last[1]);
+      updateEnergyBars(wd, wt, physCur.W);
+    } else {
+      const wd0 = 0.5 * preview.m * preview.v0 * preview.v0, wt0 = preview.m * preview.g * preview.h0;
+      updateEnergyBars(wd0, wt0, preview.W);
+    }
+
+    const show = physCur || preview;
+    $("ph-readout").innerHTML = `<div class="buoc"><strong>Thông số bay (${show.ang === 0 ? "Ném ngang" : `Ném xiên ${show.ang}°`}):</strong> v₀ = ${show.v0} m/s | H₀ = ${show.h0} m | g = ${show.g} m/s²</div>
+      <div class="ket-luan">• Tầm cao cực đại: <strong>H_max = ${rnd(show.hMax, 2)} m</strong> | Thời gian bay: <strong>t = ${rnd(show.tMax, 2)} s</strong><br>
+      • Tầm bay xa: <strong>L = ${rnd(show.L, 2)} m</strong> | Vận tốc chạm đất: <strong>v ≈ ${rnd(show.vImpact, 2)} m/s</strong></div>`;
+  }
+
+  $("ph-fire").onclick = () => {
+    if (physAnim) cancelAnimationFrame(physAnim);
+    if (physCur && physCur.pts.length > 2) {
+      physTrails.push({ ang: physCur.ang, L: physCur.L, hMax: physCur.hMax, pts: physCur.pts });
+      if (physTrails.length > 5) physTrails.shift();
+    }
+    const fl = computePhysFlight(getPhysParams());
+    physCur = { ...fl, t: 0, pts: [[0, fl.h0]] };
+    physPaused = false;
+    $("ph-pause").textContent = "⏸️ Dừng";
+    let lastTs = performance.now();
+    function step(ts) {
+      if (!physPaused) {
+        const dt = Math.min(0.04, (ts - lastTs) / 1000) * Math.max(1, physCur.tMax / 2.2);
+        physCur.t = Math.min(physCur.tMax, physCur.t + dt);
+        const x = physCur.vx * physCur.t;
+        const y = Math.max(0, physCur.h0 + physCur.vy0 * physCur.t - 0.5 * physCur.g * physCur.t * physCur.t);
+        physCur.pts.push([x, y]);
+        drawPhys();
+        if (physCur.t >= physCur.tMax) { physAnim = null; return; }
+      }
+      lastTs = ts;
+      physAnim = requestAnimationFrame(step);
+    }
+    physAnim = requestAnimationFrame(step);
+  };
+  $("ph-pause").onclick = () => {
+    if (!physAnim) return;
+    physPaused = !physPaused;
+    $("ph-pause").textContent = physPaused ? "▶️ Tiếp" : "⏸️ Dừng";
+  };
+  $("ph-clear").onclick = () => {
+    if (physAnim) { cancelAnimationFrame(physAnim); physAnim = null; }
+    physTrails = []; physCur = null; drawPhys();
+  };
+
+  // =========================================================================
+  // 🧪 MẪU 3C: SANDBOX HÓA — THẢ ELECTRON VÀO Ô ORBITAL AO (PAULI & HUND)
+  // =========================================================================
+  const AO_ELEMS = [
+    { Z: 1, sym: "H", name: "Hydrogen" }, { Z: 2, sym: "He", name: "Helium" },
+    { Z: 3, sym: "Li", name: "Lithium" }, { Z: 4, sym: "Be", name: "Beryllium" },
+    { Z: 5, sym: "B", name: "Boron" }, { Z: 6, sym: "C", name: "Carbon" },
+    { Z: 7, sym: "N", name: "Nitrogen" }, { Z: 8, sym: "O", name: "Oxygen" },
+    { Z: 9, sym: "F", name: "Fluorine" }, { Z: 10, sym: "Ne", name: "Neon" },
+    { Z: 11, sym: "Na", name: "Sodium" }, { Z: 12, sym: "Mg", name: "Magnesium" },
+    { Z: 13, sym: "Al", name: "Aluminium" }, { Z: 14, sym: "Si", name: "Silicon" },
+    { Z: 15, sym: "P", name: "Phosphorus" }, { Z: 16, sym: "S", name: "Sulfur" },
+    { Z: 17, sym: "Cl", name: "Chlorine" }, { Z: 18, sym: "Ar", name: "Argon" }
+  ];
+  const AO_SUBS = [
+    { name: "1s", boxes: 1 }, { name: "2s", boxes: 1 }, { name: "2p", boxes: 3 },
+    { name: "3s", boxes: 1 }, { name: "3p", boxes: 3 }
+  ];
+  let aoSpinMode = "up"; // up | down | del
+  let aoData = AO_SUBS.map(s => Array.from({ length: s.boxes }, () => []));
+  let aoTargetZ = 7; // Mặc định Nitrogen (Z=7) rất trực quan quy tắc Hund!
+  let aoRewarded = new Set();
+
+  $("ao-target-sel").innerHTML = AO_ELEMS.map(e => `<option value="${e.Z}"${e.Z === 7 ? " selected" : ""}>Z = ${e.Z} — ${e.sym} (${e.name})</option>`).join("");
+
+  function resetAOData() { aoData = AO_SUBS.map(s => Array.from({ length: s.boxes }, () => [])); }
+
+  function renderAOLab(warnMsg = "", okMsg = "") {
+    const el = AO_ELEMS.find(x => x.Z === aoTargetZ) || AO_ELEMS[6];
+    const placed = aoData.flat().reduce((s, b) => s + b.length, 0);
+    const cfgStr = AO_SUBS.map((s, si) => {
+      const cnt = aoData[si].reduce((sum, b) => sum + b.length, 0);
+      return cnt > 0 ? `${s.name}<sup>${cnt}</sup>` : "";
+    }).filter(Boolean).join(" ") || "(chưa điền electron nào)";
+    const unpaired = aoData.flat().filter(b => b.length === 1).length;
+
+    $("ao-board").innerHTML = AO_SUBS.map((s, si) => `
+      <div class="ao-lab-sub">
+        <div class="ao-lab-boxes">${aoData[si].map((b, bi) => `
+          <button type="button" class="ao-lab-box ${b.length ? "filled" : ""}" data-si="${si}" data-bi="${bi}">${b.map(sp => sp === "up" ? "↑" : "↓").join("")}</button>`).join("")}
+        </div>
+        <div class="ao-lab-lbl">${s.name}</div>
+      </div>`).join("");
+
+    $("ao-feedback").innerHTML = `
+      ${warnMsg ? `<div class="fb-box bad" style="margin-bottom:8px;"><strong>⚠️ Cảnh báo quy tắc:</strong> ${warnMsg}</div>` : ""}
+      ${okMsg ? `<div class="fb-box ok" style="margin-bottom:8px;">${okMsg}</div>` : ""}
+      <div class="buoc"><strong>Mục tiêu:</strong> ${el.sym} (${el.name}, Z = ${el.Z}) — Đã thả: <strong>${placed}/${el.Z} electron</strong> (còn thiếu ${Math.max(0, el.Z - placed)}e)</div>
+      <div class="ket-luan">Cấu hình hiện tại: <strong>${cfgStr}</strong> &nbsp;|&nbsp; Electron độc thân: <strong>${unpaired}</strong></div>`;
+  }
+
+  $("ao-spin-toggle").onclick = e => {
+    const b = e.target.closest("[data-spin]"); if (!b) return;
+    aoSpinMode = b.dataset.spin;
+    document.querySelectorAll("#ao-spin-toggle .spin-btn").forEach(x => x.classList.toggle("on", x === b));
+  };
+  $("ao-target-sel").onchange = () => { aoTargetZ = parseInt($("ao-target-sel").value, 10); resetAOData(); renderAOLab(); };
+  $("ao-rand-btn").onclick = () => {
+    aoTargetZ = AO_ELEMS[Math.floor(Math.random() * AO_ELEMS.length)].Z;
+    $("ao-target-sel").value = String(aoTargetZ);
+    resetAOData(); renderAOLab();
+  };
+  $("ao-reset").onclick = () => { resetAOData(); renderAOLab(); };
+
+  $("ao-board").onclick = e => {
+    const btn = e.target.closest(".ao-lab-box"); if (!btn) return;
+    const si = parseInt(btn.dataset.si, 10), bi = parseInt(btn.dataset.bi, 10);
+    const box = aoData[si][bi];
+    const shakeWarn = msg => {
+      renderAOLab(msg);
+      const nb = document.querySelector(`.ao-lab-box[data-si="${si}"][data-bi="${bi}"]`);
+      if (nb) nb.classList.add("err-shake");
+    };
+
+    if (aoSpinMode === "del") {
+      if (box.length) { box.pop(); renderAOLab(); }
+      return;
+    }
+    // 1. Kiểm tra vượt quá Z
+    const total = aoData.flat().reduce((s, b) => s + b.length, 0);
+    if (total >= aoTargetZ) return shakeWarn(`Bạn đã thả đủ ${aoTargetZ} electron rồi! Hãy bấm '✅ Chấm cấu hình' hoặc dùng '🧹 Xóa 1e'.`);
+
+    // 2. Kiểm tra Nguyên lí vững bền (các phân lớp thấp hơn phải đầy trước!)
+    for (let prev = 0; prev < si; prev++) {
+      const cap = AO_SUBS[prev].boxes * 2;
+      const cur = aoData[prev].reduce((s, b) => s + b.length, 0);
+      if (cur < cap) return shakeWarn(`Vi phạm <strong>Nguyên lí vững bền</strong>! Phân lớp <strong>${AO_SUBS[prev].name}</strong> (mức năng lượng thấp hơn) chưa bão hòa (${cur}/${cap}e) nên chưa được nhảy lên ${AO_SUBS[si].name}!`);
+    }
+
+    // 3. Kiểm tra Nguyên lí Pauli (tối đa 2e và phải ngược chiều spin)
+    if (box.length >= 2) return shakeWarn(`Vi phạm <strong>Nguyên lí Pauli</strong>! Mỗi ô orbital chỉ chứa tối đa <strong>2 electron</strong>.`);
+    if (box.length === 1 && box[0] === aoSpinMode) return shakeWarn(`Vi phạm <strong>Nguyên lí Pauli</strong>! Hai electron trong cùng 1 ô orbital phải có <strong>chiều tự quay ngược nhau (↑↓)</strong>. Hãy chuyển sang nút '${box[0] === "up" ? "⬇️ Thả spin xuống (↓)" : "⬆️ Thả spin lên (↑)"}'!`);
+
+    // 4. Kiểm tra Quy tắc Hund (trong cùng phân lớp p, không được ghép đôi khi còn ô trống!)
+    if (box.length === 1) {
+      const hasEmpty = aoData[si].some(b => b.length === 0);
+      if (hasEmpty) return shakeWarn(`Vi phạm <strong>Quy tắc Hund</strong>! Trong phân lớp <strong>${AO_SUBS[si].name}</strong> vẫn còn ô orbital trống — hãy điền tối đa electron độc thân trước khi ghép đôi!`);
+    }
+    // Quy ước SGK: electron độc thân đầu tiên viết mũi tên đi lên (↑)
+    if (box.length === 0 && aoSpinMode === "down") {
+      return shakeWarn(`Theo quy ước SGK Bài 3 & <strong>Quy tắc Hund</strong>: Electron đầu tiên vào ô trống nên để mũi tên đi lên (<strong>↑</strong>) và các electron độc thân cùng chiều nhau!`);
+    }
+
+    box.push(aoSpinMode);
+    renderAOLab();
+  };
+
+  $("ao-check").onclick = () => {
+    const el = AO_ELEMS.find(x => x.Z === aoTargetZ);
+    const total = aoData.flat().reduce((s, b) => s + b.length, 0);
+    if (total < aoTargetZ) return renderAOLab(`Chưa đủ electron! Nguyên tử ${el.sym} cần tổng cộng <strong>${aoTargetZ} electron</strong> (bạn mới thả ${total}e).`);
+    const reward = !aoRewarded.has(aoTargetZ);
+    if (reward) { aoRewarded.add(aoTargetZ); addXp(15); toast(`Hoàn hảo! Cấu hình AO của ${el.sym} chuẩn 100% (+15 XP) 🎉`); }
+    renderAOLab("", `<strong>🏆 CHÍNH XÁC 100%!</strong> Bạn đã điền chuẩn xác cấu hình electron & sơ đồ ô orbital của <strong>${el.sym} (${el.name}, Z = ${el.Z})</strong> tuân thủ cả 3 nguyên lí vững bền, Pauli và Hund${reward ? " (+15 XP)" : ""}!`);
+  };
+
+  // =========================================================================
+  // 🕸️ MẪU 5A: BIỂU ĐỒ RADAR ĐIỂM YẾU (CANVAS SPIDER CHART TỪ DỮ LIỆU THẬT)
+  // =========================================================================
+  let radarSubj = "toan";
+
+  function getChapterScores(subj) {
+    const full = window.A00Learn && window.A00Learn.getFullData ? window.A00Learn.getFullData() : null;
+    if (!full) return [];
+    const units = full.units[subj] || [], nodes = full.nodes[subj] || [], st = full.state || {};
+    const done = st.done || {}, mistakes = st.mistakes || [], exStats = st.examStats || {};
+    return units.map((u, idx) => {
+      const uNodes = nodes.filter(n => n.unit === u.id);
+      let base = 0;
+      if (uNodes.length) {
+        const sumPct = uNodes.reduce((s, n) => s + (done[n.id] ? (done[n.id].bestPct || (done[n.id].stars * 33)) : 0), 0);
+        base = sumPct / uNodes.length;
+      }
+      // Kết hợp điểm từ bài thi 15 phút nếu có
+      const ex = exStats[u.id];
+      if (ex && ex.total > 0) {
+        const exPct = (ex.ok / ex.total) * 100;
+        base = base > 0 ? (base * 0.65 + exPct * 0.35) : exPct;
+      }
+      // Trừ nhẹ nếu còn tồn đọng nhiều lỗi sai ở chương này
+      const errCnt = mistakes.filter(m => uNodes.some(n => n.id === m.nodeId)).length;
+      const score = Math.max(0, Math.min(100, Math.round(base - errCnt * 8)));
+      return { unit: u, shortLbl: `Ch.${idx + 1}`, score, firstNodeId: uNodes[0] ? uNodes[0].id : null, errCnt };
+    });
+  }
+
+  function drawRadar() {
+    const cv = $("cv-radar"); if (!cv) return;
+    const ctx = cv.getContext("2d"), W = cv.width, H = cv.height;
+    const isDark = document.body.classList.contains("dark");
+    const data = getChapterScores(radarSubj);
+    const n = data.length;
+    ctx.clearRect(0, 0, W, H);
+    if (n < 3) return;
+
+    const cx = W / 2, cy = H / 2 + 4, R = Math.min(W, H) * 0.36;
+    const accent = radarSubj === "toan" ? (isDark ? "#6c8fff" : "#2a50d8") : (radarSubj === "ly" ? (isDark ? "#a583ff" : "#7040d9") : (isDark ? "#34d1a0" : "#087f66"));
+
+    // Vẽ 4 vòng lưới đa giác (25%, 50%, 75%, 100%)
+    for (let lv = 1; lv <= 4; lv++) {
+      const r = (R * lv) / 4;
+      ctx.beginPath();
+      for (let i = 0; i < n; i++) {
+        const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+        const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = isDark ? "rgba(148,163,184,0.22)" : "rgba(100,116,139,0.22)";
+      ctx.lineWidth = 1; ctx.stroke();
+    }
+
+    // Các trục nan hoa & nhãn chương
+    ctx.font = "bold 11.5px system-ui"; ctx.textAlign = "center";
+    data.forEach((d, i) => {
+      const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+      const x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
+      ctx.strokeStyle = isDark ? "rgba(148,163,184,0.25)" : "rgba(100,116,139,0.25)";
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.stroke();
+      const lx = cx + (R + 24) * Math.cos(a), ly = cy + (R + 22) * Math.sin(a) + 4;
+      ctx.fillStyle = isDark ? "#e2e8f0" : "#0f172a";
+      ctx.fillText(`${d.shortLbl} (${d.score}%)`, lx, ly);
+    });
+
+    // Đa giác năng lực người dùng
+    ctx.beginPath();
+    data.forEach((d, i) => {
+      const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+      const r = Math.max(8, (R * d.score) / 100);
+      const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+    ctx.fillStyle = accent + "38"; ctx.fill();
+    ctx.strokeStyle = accent; ctx.lineWidth = 2.6; ctx.stroke();
+
+    // Chấm các đỉnh
+    data.forEach((d, i) => {
+      const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+      const r = Math.max(8, (R * d.score) / 100);
+      ctx.fillStyle = d.score < 50 ? "#ef4444" : accent;
+      ctx.beginPath(); ctx.arc(cx + r * Math.cos(a), cy + r * Math.sin(a), 4.5, 0, Math.PI * 2); ctx.fill();
+    });
+
+    // Chẩn đoán chương yếu nhất
+    const weakest = [...data].sort((a, b) => a.score - b.score || b.errCnt - a.errCnt)[0];
+    const avg = Math.round(data.reduce((s, d) => s + d.score, 0) / n);
+    $("rd-diag").innerHTML = `
+      <div class="ket-luan" style="margin-top:6px;">
+        <strong>📊 Năng lực trung bình: ${avg}%</strong><br>
+        ⚠️ <strong>Chương cần ưu tiên ôn nhất:</strong> ${esc(weakest.unit.num)} — ${esc(weakest.unit.title)} (<strong>${weakest.score}%</strong>${weakest.errCnt ? `, còn ${weakest.errCnt} lỗi sai` : ""}).
+        <div style="margin-top:8px;">
+          <button type="button" class="btn-mini" id="rd-jump-weak">🎯 Luyện ngay chương này →</button>
+        </div>
+      </div>`;
+    $("rd-jump-weak").onclick = () => {
+      if (weakest.firstNodeId && window.A00Learn && window.A00Learn.openNode) {
+        window.moMon("screen-learn");
+        window.A00Learn.openNode(weakest.firstNodeId);
+      }
+    };
+  }
+
+  $("rd-subj-sw").onclick = e => {
+    const b = e.target.closest("[data-rs]"); if (!b) return;
+    radarSubj = b.dataset.rs;
+    document.querySelectorAll("#rd-subj-sw .lang-btn").forEach(x => x.classList.toggle("active", x === b));
+    drawRadar();
+  };
+
+  // =========================================================================
+  // 📝 MẪU 5B: PHÒNG THI 15 PHÚT & MÃ ĐỀ CHIA SẺ DETERMINISTIC (OFFLINE)
+  // =========================================================================
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function seededShuffle(arr, rng) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  const sInt = (rng, a, b) => Math.floor(rng() * (b - a + 1)) + a;
+  const sPick = (rng, arr) => arr[Math.floor(rng() * arr.length)];
+
+  // Sinh các câu hỏi trắc nghiệm tính toán có seed cố định để 2 bạn nhập cùng mã đề luôn ra đúng 100% cùng bộ số!
+  function seededCalcQuestions(subj, rng) {
+    const out = [];
+    if (subj === "toan") {
+      // 1. Tập con 2^n
+      const n = sInt(rng, 3, 6), a1 = Math.pow(2, n);
+      out.push({ subj: "toan", unitId: "tu1", q: `Tập hợp X có đúng ${n} phần tử phân biệt. Số tập hợp con của X là:`, opts: [String(a1), String(2*n), String(n*n), String(a1-1)], ans: 0, exp: `Số tập con là 2^${n} = ${a1}.` });
+      // 2. Ven
+      const nA = sInt(rng, 18, 34), nB = sInt(rng, 16, 30), g = sInt(rng, 5, 12), h = nA + nB - g;
+      out.push({ subj: "toan", unitId: "tu1", q: `Lớp có ${nA} bạn giỏi Toán, ${nB} bạn giỏi Lý, trong đó ${g} bạn giỏi cả hai. Hỏi có bao nhiêu bạn giỏi ít nhất 1 trong 2 môn?`, opts: [String(h), String(nA+nB), String(nA+nB+g), String(Math.abs(nA-nB))], ans: 0, exp: `n(A ∪ B) = ${nA} + ${nB} − ${g} = ${h}.` });
+      // 3. Diện tích tam giác
+      const b = sInt(rng, 4, 10), c = sInt(rng, 4, 10), goc = sPick(rng, [30, 150]), S = 0.25 * b * c;
+      out.push({ subj: "toan", unitId: "tu3", q: `Tam giác ABC có b = ${b}, c = ${c}, góc A = ${goc}°. Diện tích S bằng:`, opts: [String(S), String(2*S), String(b*c), String(rnd(S*1.73, 2))], ans: 0, exp: `S = ½·b·c·sin ${goc}° = ½·${b}·${c}·(1/2) = ${S}.` });
+      // 4. Tích vô hướng vuông góc
+      const x1 = sInt(rng, 1, 5), y1 = sInt(rng, 2, 5), x2 = y1 * sPick(rng, [-2, -1, 1, 2]), mAns = -(x1 * x2) / y1;
+      out.push({ subj: "toan", unitId: "tu4", q: `Trong Oxy cho u⃗ = (${x1}; ${y1}) và v⃗ = (${x2}; m). Giá trị m để u⃗ ⊥ v⃗ là:`, opts: [String(mAns), String(-mAns), String(mAns + 2), String(0)], ans: 0, exp: `${x1}·(${x2}) + ${y1}·m = 0 ⇔ m = ${mAns}.` });
+      // 5. Quy tròn
+      const base = sInt(rng, 12, 48) * 1000 + sInt(rng, 120, 880), d = sPick(rng, [20, 30, 50]), qr = Math.round(base / 100) * 100;
+      out.push({ subj: "toan", unitId: "tu5", q: `Số quy tròn của số gần đúng a = ${base} với độ chính xác d = ${d} là:`, opts: [String(qr), String(Math.round(base/10)*10), String(Math.round(base/1000)*1000), String(base)], ans: 0, exp: `d = ${d} (hàng chục) ⇒ quy tròn đến hàng trăm: ${qr}.` });
+    } else if (subj === "ly") {
+      // 1. Đổi đơn vị
+      const kmh = sPick(rng, [18, 36, 54, 72, 90, 108]), ms = kmh / 3.6;
+      out.push({ subj: "ly", unitId: "lu2", q: `Vận tốc ${kmh} km/h đổi sang hệ đơn vị chuẩn SI (m/s) bằng:`, opts: [`${ms} m/s`, `${rnd(kmh*3.6, 1)} m/s`, `${ms*2} m/s`, `${rnd(kmh/10, 1)} m/s`], ans: 0, exp: `${kmh} / 3,6 = ${ms} m/s.` });
+      // 2. BĐĐ
+      const v0 = sInt(rng, 2, 8), a = sInt(rng, 1, 4), t = sInt(rng, 3, 6), d = v0 * t + 0.5 * a * t * t;
+      out.push({ subj: "ly", unitId: "lu2", q: `Xe chạy thẳng nhanh dần đều với v₀ = ${v0} m/s, gia tốc a = ${a} m/s². Quãng đường đi sau ${t} s là:`, opts: [`${d} m`, `${v0*t + a*t*t} m`, `${v0 + a*t} m`, `${v0*t} m`], ans: 0, exp: `d = v₀t + ½at² = ${v0}·${t} + ½·${a}·${t}² = ${d} m.` });
+      // 3. Ma sát
+      const m = sInt(rng, 4, 15), mu = sPick(rng, [0.1, 0.2, 0.25, 0.3]), fms = rnd(mu * m * 10, 1);
+      out.push({ subj: "ly", unitId: "lu3", q: `Vật m = ${m} kg trượt trên mặt ngang có μ = ${mu} (lấy g = 10 m/s²). Lực ma sát trượt có độ lớn:`, opts: [`${fms} N`, `${rnd(mu*m, 2)} N`, `${m*10} N`, `${rnd(fms*2, 1)} N`], ans: 0, exp: `F_ms = μmg = ${mu}·${m}·10 = ${fms} N.` });
+      // 4. Động năng
+      const mk = sInt(rng, 2, 8), vk = sInt(rng, 2, 10), wd = 0.5 * mk * vk * vk;
+      out.push({ subj: "ly", unitId: "lu4", q: `Vật khối lượng ${mk} kg chuyển động với tốc độ ${vk} m/s có động năng bằng:`, opts: [`${wd} J`, `${mk*vk*vk} J`, `${0.5*mk*vk} J`, `${mk*vk} J`], ans: 0, exp: `W_đ = ½mv² = ½·${mk}·${vk}² = ${wd} J.` });
+      // 5. Lò xo
+      const k = sPick(rng, [50, 100, 200]), dl = sInt(rng, 2, 8), F = rnd(k * dl / 100, 2);
+      out.push({ subj: "ly", unitId: "lu7", q: `Lò xo độ cứng k = ${k} N/m bị kéo dãn thêm ${dl} cm. Lực đàn hồi có độ lớn:`, opts: [`${F} N`, `${k*dl} N`, `${rnd(k/dl, 2)} N`, `${rnd(F*10, 1)} N`], ans: 0, exp: `Đổi ${dl} cm = ${dl/100} m ⇒ F_đh = ${k}·${dl/100} = ${F} N.` });
+    } else {
+      // 1. Tổng hạt
+      const pool = [{ Z: 11, N: 12, s: "Na" }, { Z: 12, N: 12, s: "Mg" }, { Z: 13, N: 14, s: "Al" }, { Z: 17, N: 18, s: "Cl" }, { Z: 19, N: 20, s: "K" }, { Z: 20, N: 20, s: "Ca" }];
+      const el = sPick(rng, pool), S = 2 * el.Z + el.N, D = 2 * el.Z - el.N;
+      out.push({ subj: "hoa", unitId: "hu1", q: `Nguyên tử X có tổng số hạt p, n, e là ${S}; số hạt mang điện nhiều hơn không mang điện là ${D}. Số hiệu nguyên tử Z của X là:`, opts: [`Z = ${el.Z} (${el.s})`, `Z = ${el.Z - 1}`, `Z = ${el.Z + 1}`, `Z = ${el.N}`], ans: 0, exp: `4Z = ${S} + ${D} = ${S+D} ⇒ Z = ${el.Z} (${el.s}).` });
+      // 2. 2 nguyên tố kế tiếp
+      const z1 = sPick(rng, [6, 7, 11, 12, 13, 15, 16]), sm = 2 * z1 + 1;
+      out.push({ subj: "hoa", unitId: "hu2", q: `Hai nguyên tố kế tiếp trong cùng một chu kì có Z_A + Z_B = ${sm} (Z_A < Z_B). Cặp (Z_A, Z_B) là:`, opts: [`${z1} và ${z1+1}`, `${z1-1} và ${z1}`, `${z1+1} và ${z1+2}`, `${z1-1} và ${z1+2}`], ans: 0, exp: `2Z_A + 1 = ${sm} ⇒ Z_A = ${z1}, Z_B = ${z1+1}.` });
+      // 3. Số oxi hóa
+      const oxList = [
+        { f: "H₂SO₄", e: "S", a: "+6", w: ["+4", "+2", "−2"] },
+        { f: "KMnO₄", e: "Mn", a: "+7", w: ["+5", "+4", "+8"] },
+        { f: "HNO₃", e: "N", a: "+5", w: ["+3", "−3", "+4"] },
+        { f: "NH₄⁺", e: "N", a: "−3", w: ["−4", "+3", "+5"] }
+      ];
+      const ox = sPick(rng, oxList);
+      out.push({ subj: "hoa", unitId: "hu4", q: `Số oxi hóa của nguyên tử ${ox.e} trong ${ox.f} là:`, opts: [ox.a, ...ox.w], ans: 0, exp: `Áp dụng 4 quy tắc xác định số oxi hóa (Bài 15) ⇒ ${ox.e} có số oxi hóa ${ox.a}.` });
+      // 4. Enthalpy Q
+      const n = sPick(rng, [0.5, 2, 3]), dh = sPick(rng, [-890, -283, -572]), Q = Math.abs(dh) * n;
+      out.push({ subj: "hoa", unitId: "hu5", q: `Phản ứng đốt 1 mol nhiên liệu có Δ_r H° = ${dh} kJ. Đốt cháy ${n} mol nhiên liệu này tỏa ra nhiệt lượng:`, opts: [`${Q} kJ`, `${Math.abs(dh)} kJ`, `${rnd(Math.abs(dh)/n, 1)} kJ`, `${Q*2} kJ`], ans: 0, exp: `Q = ${n} × ${Math.abs(dh)} = ${Q} kJ.` });
+      // 5. Van't Hoff
+      const gm = sPick(rng, [2, 3]), stp = sPick(rng, [2, 3]), fac = Math.pow(gm, stp);
+      out.push({ subj: "hoa", unitId: "hu6", q: `Phản ứng có hệ số Van't Hoff γ = ${gm}. Tăng nhiệt độ thêm ${stp*10}°C thì tốc độ phản ứng tăng:`, opts: [`${fac} lần`, `${gm*stp} lần`, `${gm+stp} lần`, `${fac*gm} lần`], ans: 0, exp: `v₂/v₁ = γ^(${stp}) = ${gm}^${stp} = ${fac} lần.` });
+    }
+    return out;
+  }
+
+  function buildExamFromCode(codeRaw) {
+    const cleanCode = String(codeRaw || "").trim().toUpperCase().replace(/\s+/g, "");
+    const m = cleanCode.match(/^(A00|TOAN|LY|HOA)-([A-Z0-9]{4,7})$/);
+    if (!m) return null;
+    const prefix = m[1], seedStr = m[2];
+    const seedNum = parseInt(seedStr, 36);
+    if (!Number.isFinite(seedNum)) return null;
+    const rng = mulberry32(seedNum);
+
+    const full = window.A00Learn && window.A00Learn.getFullData ? window.A00Learn.getFullData() : null;
+    const subjs = prefix === "A00" ? ["toan", "ly", "hoa"] : [prefix.toLowerCase()];
+
+    // Thu thập câu MCQ/TF chuẩn SGK từ lộ trình + câu tính toán có seed
+    let pool = [];
+    subjs.forEach(s => {
+      if (full && full.nodes[s]) {
+        full.nodes[s].forEach(nd => {
+          nd.qs.forEach(q => {
+            if (q.type === "mcq") pool.push({ subj: s, unitId: nd.unit, q: q.q, opts: [...q.opts], ans: q.ans, exp: q.exp });
+            else if (q.type === "tf") pool.push({ subj: s, unitId: nd.unit, q: `${q.q} ("${q.claim}")`, opts: ["Đúng hoàn toàn", "Sai — Có lỗi"], ans: q.ans ? 0 : 1, exp: q.exp });
+          });
+        });
+      }
+      pool.push(...seededCalcQuestions(s, rng));
+    });
+
+    const chosen = seededShuffle(pool, rng).slice(0, 10).map(item => {
+      const idxed = item.opts.map((text, oldIdx) => ({ text, oldIdx }));
+      const sh = seededShuffle(idxed, rng);
+      return { ...item, opts: sh.map(x => x.text), ans: sh.findIndex(x => x.oldIdx === item.ans) };
+    });
+    return { code: `${prefix}-${seedStr}`, prefix, questions: chosen };
+  }
+
+  function randomExamCode(prefix) {
+    const n = Math.floor(Math.random() * 60466175) + 1679616; // 5-char base36
+    return `${prefix}-${n.toString(36).toUpperCase().slice(0, 5)}`;
+  }
+
+  let examSess = null, examTick = null;
+  const EX_HIST_KEY = "a00_exams_v22";
+  const loadExamHist = () => { try { return JSON.parse(localStorage.getItem(EX_HIST_KEY) || "[]"); } catch { return []; } };
+  const saveExamHist = arr => { try { localStorage.setItem(EX_HIST_KEY, JSON.stringify(arr.slice(0, 15))); } catch {} };
+
+  function renderRecentExams() {
+    const list = loadExamHist(), box = $("ex-recent");
+    if (!box) return;
+    if (!list.length) { box.innerHTML = ""; return; }
+    box.innerHTML = `<label style="margin-top:4px;">Lịch sử phòng thi 15 phút gần đây:</label>` + list.slice(0, 5).map(r => `
+      <div class="exam-hist-row">
+        <div><strong>${esc(r.code)}</strong> • <span style="color:var(--toan-ink);font-weight:800;">${r.score}/10 điểm</span> <span class="ghi-chu" style="display:inline;">(${r.timeUsed})</span></div>
+        <button type="button" class="btn-mini" style="min-height:30px;padding:0 10px;font-size:12px;" data-reexam="${esc(r.code)}">Thi lại</button>
+      </div>`).join("");
+    box.onclick = e => { const b = e.target.closest("[data-reexam]"); if (b) launchExam(b.dataset.reexam); };
+  }
+
+  function launchExam(code) {
+    const built = buildExamFromCode(code);
+    if (!built || !built.questions.length) {
+      toast("Mã đề không hợp lệ! Định dạng chuẩn: A00-7K4M9 hoặc TOAN-3P8X2");
+      return;
+    }
+    if (examTick) clearInterval(examTick);
+    examSess = {
+      ...built,
+      idx: 0,
+      answers: Array(built.questions.length).fill(null),
+      secLeft: 15 * 60,
+      startedAt: Date.now(),
+      submitted: false
+    };
+    $("exm-code-lbl").textContent = built.code;
+    $("examModal").classList.remove("da-tat");
+    updateExamTimer();
+    examTick = setInterval(() => {
+      if (!examSess || examSess.submitted) return clearInterval(examTick);
+      examSess.secLeft--;
+      updateExamTimer();
+      if (examSess.secLeft <= 0) submitExam(true);
+    }, 1000);
+    renderExamView();
+  }
+
+  function updateExamTimer() {
+    if (!examSess) return;
+    const m = Math.floor(Math.max(0, examSess.secLeft) / 60), s = Math.max(0, examSess.secLeft) % 60;
+    const el = $("exm-timer");
+    el.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    el.classList.toggle("warn", examSess.secLeft <= 180 && examSess.secLeft > 60);
+    el.classList.toggle("crit", examSess.secLeft <= 60);
+  }
+
+  function renderExamView() {
+    if (!examSess) return;
+    const qs = examSess.questions, i = examSess.idx, q = qs[i];
+    const subBadge = q.subj === "toan" ? "📐 Toán 10" : (q.subj === "ly" ? "⚡ Vật lí 10" : "🧪 Hóa 10");
+    const dotsHtml = `<div class="exam-dots" id="exm-dots">${qs.map((_, k) => {
+      let cls = k === i ? "cur" : "";
+      if (examSess.submitted) cls += examSess.answers[k] === qs[k].ans ? " ok" : " bad";
+      else if (examSess.answers[k] !== null) cls += " ans";
+      return `<button type="button" class="exam-dot ${cls}" data-ek="${k}">${k + 1}</button>`;
+    }).join("")}</div>`;
+
+    if (examSess.submitted) {
+      const correct = qs.filter((qq, k) => examSess.answers[k] === qq.ans).length;
+      const score = rnd((correct / qs.length) * 10, 1);
+      const secUsed = Math.max(1, 15 * 60 - Math.max(0, examSess.secLeft));
+      const timeStr = `${Math.floor(secUsed / 60)}p${String(secUsed % 60).padStart(2, "0")}s`;
+      const reviewList = qs.map((qq, k) => {
+        const isOk = examSess.answers[k] === qq.ans;
+        const yourT = examSess.answers[k] !== null ? qq.opts[examSess.answers[k]] : "(bỏ trống)";
+        return `<div class="mistake-card" style="border-left-color:${isOk ? "#16a34a" : "#dc2626"};">
+          <strong>Câu ${k + 1} (${isOk ? "✅ Đúng" : "❌ Sai"}):</strong> ${esc(qq.q)}<br>
+          <span>• Bạn chọn: <strong>${esc(yourT)}</strong>${!isOk ? ` → Đáp án đúng: <strong style="color:#16a34a;">${esc(qq.opts[qq.ans])}</strong>` : ""}</span><br>
+          <span class="ghi-chu">💡 ${qq.exp}</span>
+        </div>`;
+      }).join("");
+
+      $("exm-body").innerHTML = `
+        <div class="summary-box">
+          <div class="summary-trophy">${score >= 8 ? "🏆" : (score >= 5 ? "🎉" : "📚")}</div>
+          <h3 style="margin:0;font-size:21px;">Điểm kiểm tra 15 phút: <span style="color:var(--toan);">${score} / 10</span></h3>
+          <p class="ghi-chu">Mã đề: <strong>${esc(examSess.code)}</strong> • Đúng ${correct}/${qs.length} câu • Thời gian: ${timeStr}</p>
+          <div style="text-align:left;margin-top:12px;">${reviewList}</div>
+        </div>`;
+      $("exm-foot").innerHTML = `<div class="hang-2">
+        <button type="button" class="auth-btn" style="margin-top:0;" id="exm-share-res">📤 Copy kết quả khoe lớp</button>
+        <button type="button" class="nut-tinh" style="margin-top:0;" id="exm-finish">Xong &amp; Xem Radar</button>
+      </div>`;
+      $("exm-share-res").onclick = () => {
+        const txt = `📝 Mình vừa làm đề 15 phút A00 (Mã: ${examSess.code}) đạt ${score}/10 điểm trong ${timeStr}!\nBạn nhập mã ${examSess.code} vào tab 'Lab & Thi' trên Công Cụ A00 để đọ điểm cùng bộ đề này nhé! 🔥`;
+        navigator.clipboard && navigator.clipboard.writeText(txt).then(() => toast("Đã copy bảng điểm gửi Zalo/Messenger!")).catch(() => toast("Mã đề: " + examSess.code));
+      };
+      $("exm-finish").onclick = () => { $("examModal").classList.add("da-tat"); drawRadar(); renderRecentExams(); };
+      return;
+    }
+
+    const keys = ["A", "B", "C", "D"];
+    const answeredCnt = examSess.answers.filter(x => x !== null).length;
+    $("exm-body").innerHTML = `
+      ${dotsHtml}
+      <div class="q-type-row"><span class="q-type-tag">${subBadge} • Câu ${i + 1}/${qs.length}</span><span class="ghi-chu" style="margin:0;">Đã làm ${answeredCnt}/${qs.length}</span></div>
+      <div class="q-text">${esc(q.q)}</div>
+      <div class="opt-list" id="exm-opts">${q.opts.map((t, oi) => `
+        <button type="button" class="opt-btn ${examSess.answers[i] === oi ? "sel" : ""}" data-eo="${oi}">
+          <span class="opt-key">${keys[oi]}</span><span>${esc(t)}</span>
+        </button>`).join("")}</div>`;
+
+    $("exm-foot").innerHTML = `<div class="hang-3">
+      <button type="button" class="auth-btn" style="margin-top:0;" id="exm-prev" ${i === 0 ? "disabled" : ""}>← Trước</button>
+      <button type="button" class="auth-btn" style="margin-top:0;" id="exm-next" ${i === qs.length - 1 ? "disabled" : ""}>Sau →</button>
+      <button type="button" class="nut-tinh" style="margin-top:0;background:#16a34a;" id="exm-submit">Nộp bài ✓</button>
+    </div>`;
+
+    $("exm-dots").onclick = e => { const b = e.target.closest("[data-ek]"); if (!b) return; examSess.idx = parseInt(b.dataset.ek, 10); renderExamView(); };
+    $("exm-opts").onclick = e => { const b = e.target.closest("[data-eo]"); if (!b) return; examSess.answers[i] = parseInt(b.dataset.eo, 10); renderExamView(); };
+    $("exm-prev").onclick = () => { if (examSess.idx > 0) { examSess.idx--; renderExamView(); } };
+    $("exm-next").onclick = () => { if (examSess.idx < qs.length - 1) { examSess.idx++; renderExamView(); } };
+    $("exm-submit").onclick = async () => {
+      const left = examSess.answers.filter(x => x === null).length;
+      if (left > 0 && window.A00Core && window.A00Core.askConfirm) {
+        const ok = await window.A00Core.askConfirm("Nộp bài ngay?", `Bạn còn ${left} câu chưa chọn đáp án. Bạn vẫn muốn nộp bài và chấm điểm?`, "Nộp bài", false);
+        if (!ok) return;
+      }
+      submitExam(false);
+    };
+  }
+
+  function submitExam(autoTimeout) {
+    if (!examSess || examSess.submitted) return;
+    examSess.submitted = true;
+    if (examTick) clearInterval(examTick);
+    const qs = examSess.questions;
+    const correct = qs.filter((q, k) => examSess.answers[k] === q.ans).length;
+    const score = rnd((correct / qs.length) * 10, 1);
+    const secUsed = Math.max(1, 15 * 60 - Math.max(0, examSess.secLeft));
+    const timeUsed = `${Math.floor(secUsed / 60)}p${String(secUsed % 60).padStart(2, "0")}s`;
+
+    // Cập nhật điểm từng chương vào Radar năng lực!
+    if (window.A00Learn && window.A00Learn.recordChapterScore) {
+      const byUnit = {};
+      qs.forEach((q, k) => {
+        if (!q.unitId) return;
+        byUnit[q.unitId] = byUnit[q.unitId] || { ok: 0, total: 0 };
+        byUnit[q.unitId].total++;
+        if (examSess.answers[k] === q.ans) byUnit[q.unitId].ok++;
+      });
+      Object.entries(byUnit).forEach(([uid, v]) => window.A00Learn.recordChapterScore(uid, v.ok, v.total));
+    }
+    const gainXp = Math.round(score * 5);
+    if (gainXp > 0) addXp(gainXp);
+
+    const hist = loadExamHist();
+    hist.unshift({ code: examSess.code, score, timeUsed, t: Date.now() });
+    saveExamHist(hist);
+    toast(autoTimeout ? `Hết giờ! Tự động nộp bài: ${score}/10 điểm` : `Đã chấm xong: ${score}/10 điểm (+${gainXp} XP)`);
+    renderExamView();
+  }
+
+  $("ex-create-btn").onclick = () => {
+    const code = randomExamCode($("ex-subj").value);
+    $("ex-code-in").value = code;
+    launchExam(code);
+  };
+  $("ex-join-btn").onclick = () => launchExam($("ex-code-in").value);
+  $("exm-copy-code").onclick = () => {
+    if (!examSess) return;
+    navigator.clipboard && navigator.clipboard.writeText(examSess.code)
+      .then(() => toast(`Đã copy mã đề ${examSess.code} — gửi cho bạn bè cùng thi nhé!`))
+      .catch(() => toast("Mã đề: " + examSess.code));
+  };
+  $("exm-close").onclick = async () => {
+    if (examSess && !examSess.submitted && window.A00Core && window.A00Core.askConfirm) {
+      const ok = await window.A00Core.askConfirm("Thoát phòng thi?", "Bài làm 15 phút đang dở sẽ bị hủy.", "Thoát", true);
+      if (!ok) return;
+    }
+    if (examTick) clearInterval(examTick);
+    $("examModal").classList.add("da-tat");
+    drawRadar(); renderRecentExams();
+  };
+
+  // ================= KẾT NỐI VỚI ĐIỀU HƯỚNG & DARK MODE =================
+  const prevMoMon = window.moMon;
+  window.moMon = id => {
+    prevMoMon(id);
+    if (id === "screen-studio") {
+      renderTeacher();
+      if (curStudioTab === "lab") switchLabTab(curLabTab);
+      if (curStudioTab === "exam") { drawRadar(); renderRecentExams(); }
+    }
+  };
+  document.addEventListener("click", e => {
+    const sq = e.target.closest("[data-go='screen-studio'][data-st]");
+    if (sq) switchStudioTab(sq.dataset.st);
+  });
+
+  // Vẽ lại Canvas ngay khi đổi Sáng/Tối
+  const prevTheme = window.doiCheDoMau;
+  if (typeof prevTheme === "function") {
+    window.doiCheDoMau = () => {
+      prevTheme();
+      if ($("screen-studio").classList.contains("hien")) {
+        if (curStudioTab === "lab" && curLabTab === "math") drawOxy();
+        if (curStudioTab === "lab" && curLabTab === "phys") drawPhys();
+        if (curStudioTab === "exam") drawRadar();
+      }
+    };
+  }
+
+  window.A00Studio = {
+    openTab: tab => { window.moMon("screen-studio"); switchStudioTab(tab); }
+  };
+
+  // Khởi tạo sẵn nội dung
+  renderTeacher();
+  updatePhysLabels();
+  renderAOLab();
+  renderRecentExams();
+})();
   </script>
 </body>
 </html>
